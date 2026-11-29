@@ -1,6 +1,8 @@
 ; KERNEL/L4-LIB/lib_n.uva — ветвь N библиотеки L4: числа (SPEC/14 п. 4)
 ; Кирпичи: K4-N001 u64_to_dec_rev / K4-N002 print_u64 / K4-N003
-;          print_i64. Карточки — MAP/M4-LIB.md; ABI — SPEC/14 п. 3.
+;          print_i64 / K4-N004 u64_to_hex_rev / K4-N005 print_hex
+;          (hex-пара — рост LIB-1, срез E8.4a). Карточки —
+;          MAP/M4-LIB.md; ABI — SPEC/14 п. 3.
 ; Часть (SPEC/14 п. 2): только инструкции, метки и комментарии; .mem/.data
 ; принадлежат программе-потребителю; !include — ПОСЛЕ кода программы.
 ; ЗАВИСИМОСТЬ ВЕТВИ: N002/N003 вызывают кирпичи ветви C (lib_chr_out,
@@ -72,6 +74,51 @@ lib_print_i64_neg:
     ldq r1, r13+0
     call lib_buf_out_rev
 lib_print_i64_out:
+    const r3, 8
+    add r13, r13, r3              ; sp += 8 (снять слот)
+    ret
+
+; --- E8.4a: hex-кирпичи (SPEC/14 п. 4; рост LIB-1) ---------------------
+; K4-N004/N005 — как N001/N002, но основание 16: цифра = v AND 15,
+; ASCII = цифра + 48 (0..9) или цифра + 55 (A..F; 10+55=65='A').
+; Зависимость ветви та же: N005 вызывает lib_buf_out_rev (ветвь C).
+
+lib_u64_to_hex_rev:               ; K4-N004: r1 = значение, r2 = addr
+    const r3, 8                   ; размер слота стека (8 Б — слово stq)
+    sub r13, r13, r3              ; sp -= 8 (слот для addr)
+    stq r13+0, r2                 ; сохранить addr — r2 затирается ниже
+lib_u64_to_hex_rev_loop:
+    const r3, 15                  ; маска младшей hex-цифры
+    and r4, r1, r3                ; r4 = цифра = v AND 15
+    const r3, 4                   ; шаг сдвига — разряд = 4 бита
+    shr r1, r1, r3                ; v = v >> 4 (следующая цифра)
+    const r3, 9                   ; граница букв: 9 < цифра -> A..F
+    lt r3, r3, r4                 ; r3 = 1 <=> 9 < r4 (знаковый lt, оба < 16)
+    jnz r3, lib_u64_to_hex_rev_alpha
+    const r3, 48                  ; ASCII '0' (цифры 0..9)
+    jmp lib_u64_to_hex_rev_put
+lib_u64_to_hex_rev_alpha:
+    const r3, 55                  ; 'A' - 10 (цифры 10..15 -> A..F)
+lib_u64_to_hex_rev_put:
+    add r4, r4, r3                ; r4 = ASCII-код hex-цифры
+    stb r2+0, r4                  ; buf[p] = цифра (реверс: buf[0] = младшая)
+    const r3, 1                   ; шаг
+    add r2, r2, r3                ; p = p + 1
+    jnz r1, lib_u64_to_hex_rev_loop   ; v != 0 — следующая цифра (0 -> одна '0')
+    ldq r4, r13+0                 ; r4 = сохранённый addr
+    sub r1, r2, r4                ; r1 = len = p - addr
+    const r3, 8
+    add r13, r13, r3              ; sp += 8 (снять слот)
+    ret
+
+lib_print_hex:                    ; K4-N005: r1 = значение, r2 = addr
+    const r3, 8
+    sub r13, r13, r3              ; слот для addr (N004 затирает r1..r4)
+    stq r13+0, r2
+    call lib_u64_to_hex_rev        ; r1 = len; RAM[addr..addr+len) = hex-цифры
+    mov r2, r1                    ; r2 = len
+    ldq r1, r13+0                 ; r1 = addr (слот — сразу в аргумент)
+    call lib_buf_out_rev          ; K4-C004: консоль += цифры (старшая слева)
     const r3, 8
     add r13, r13, r3              ; sp += 8 (снять слот)
     ret

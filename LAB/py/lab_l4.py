@@ -72,6 +72,22 @@ def print_i64(value):
     return b"-" + str((1 << 64) - v).encode("ascii")
 
 
+def u64_to_hex_rev(value):
+    """K4-N004: r1=len; RAM[buf..buf+len) = hex-цифры, buf[0]=младшая.
+
+    Возвращает (hex_rev, length): цифры от МЛАДШЕЙ к старшей, 0..9A-F
+    (заглавные, без префикса), length >= 1; value=0 -> (b"0", 1).
+    Ведущих нулей нет (len = число значащих цифр; максимум 16).
+    """
+    s = "%X" % (value & M64)            # hex-запись u64, старшая слева
+    return s[::-1].encode("ascii"), len(s)
+
+
+def print_hex(value):
+    """K4-N005: консоль += hex-запись u64 (старшая слева, 0..9A-F)."""
+    return u64_to_hex_rev(value)[0][::-1]
+
+
 # --- ветвь S: строки (байты до NUL) -----------------------------------
 
 def str_len(data):

@@ -62,7 +62,7 @@ rol al, порядок проверок copy_word). Все ошибки E1/E2 п
 | UNIVM (оракул) | `TESTS/T-L3-UNIVM.md` | T-E7-01 .. T-E7-08 |
 | M3-UNIVM (ядро) | `TESTS/T-L3-UNIVM.md` | T-E7-09 .. T-E7-18 |
 | M3-UVA (ассемблер) | `TESTS/T-L3-UVA.md` | T-E7-19 .. T-E7-24 |
-| M4-LIB (библиотека) | `TESTS/T-L4-LIB.md` | T-E8-01 .. T-E8-26 |
+| M4-LIB (библиотека) | `TESTS/T-L4-LIB.md` | T-E8-01 .. T-E8-29 |
 | Проекты (L6) | `TESTS/T-PROJECTS.md` | T-P-01 .. T-P-02 |
 | Мост BRIDGE v1 (оракул + M5-BRIDGE) | `TESTS/T-L5-BRIDGE.md` | T-E9-01 .. T-E9-21 |
 
