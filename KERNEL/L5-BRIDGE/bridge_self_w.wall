@@ -1,10 +1,12 @@
-; bridge_self_w.wall — спуск от входа: проход кода, тени, target/bss (E9.2-2/3a/4-4a/4-4b-1; пределы — E9.5-1b)
+; bridge_self_w.wall — спуск от входа: проход кода, тени, target/bss (E9.2-2/3a/4-4a/4-4b-1; пределы — E9.5-1b; развилка raw>bss — E9.5-3b)
 ; Паспорт: KERNEL/L5-BRIDGE/bridge_self_w.wall | слой: L5 (исходник — WALL)
 ; | роль: ветвь W моста — СЛОВАРЬ спуска оракула _walk/_sweep/
 ; parse_family/parse_foreign (SPEC/15 п. 3, п. 7; E9.4-4b-1: старт —
 ; entryrva - codevaddr (RVA секции кода — семья 4096), вилка target —
 ; falign ОБРАЗА (семья 512), границы — глобали секции кода от ветви
-; P/P2): K5-W001 walk_code — стек целей
+; P/P2; E9.5-3b: calc_target — РАЗВИЛКА isfg «семья | чужой» —
+; тело эмиссии чужого = ВСЯ raw-область (порт оракула E9.5-3a;
+; глобаль isfg — «иностранец», 0 семья / 1 чужой, ставит main): K5-W001 walk_code — стек целей
 ; (куча GlobalAlloc 8388616 — 1048577 qword, доказуемый предел
 ; 1 + rawlim: каждый офсет тела — в стеке РОВНО один раз, карта
 ; дедупликации pushmap 1048577 — K5-W005; прямые цели/кандидаты
@@ -28,10 +30,12 @@
 ; каждая занимает >= 1 байт); K5-W003 calc_target — длина тела:
 ; max(последний ненулевой байт + 1, концы выживших, 1); выравнивающая
 ; вилка: align_up(target) != rawsize -> target = rawsize - 511
-; (минимальная длина той же вилки); target > vsize — ERR=FAMILY;
-; bss = vsize - target. Факты INS/TARGET/BSS — факты оракула
-; parse_family (диффтест T-E9-18/21); raw-эмиссия по sdump —
-; T-E9-22/23 (ветвь E).
+; (минимальная длина той же вилки); РАЗВИЛКА isfg (E9.5-3b): семья —
+; target > vsize — ERR=FAMILY, bss = vsize - target; чужой — тело
+; ВСЯ raw-область: target > rawsize — ERR=FAMILY, bss = max(0,
+; vsize - target). Факты INS/TARGET/BSS — факты оракула
+; parse_family/parse_foreign (диффтест T-E9-18/21/34); raw-эмиссия
+; по sdump — T-E9-22/23 (ветвь E).
 
 ; цель в стек — ДЕДУПЛИКАЦИЯ по значению (K5-W005, E9.4-4a):
 ; каждый офсет тела — в стеке РОВНО один раз (карта pushmap;
@@ -206,8 +210,15 @@ end
 ; длина тела: target = max(последний ненулевой байт + 1, концы
 ; выживших, 1); выравнивающая вилка (E9.4-4b-1 — falign ОБРАЗА,
 ; семья: 512): align_up(target, falign) != rawsize — target =
-; rawsize - (falign - 1) (та же вилка минимальной длины); target >
-; vsize — ERR=FAMILY; bss = vsize - target (SPEC/15 п. 7)
+; rawsize - (falign - 1) (та же вилка минимальной длины);
+; E9.5-3b (порт развилки raw>bss оракула E9.5-3a, SPEC/15 п. 7):
+; СЕМЬЯ (isfg == 0) — отказ target > vsize «длина тела больше
+; VirtualSize», bss = vsize - target; ЧУЖОЙ (isfg != 0) — тело
+; эмиссии ВСЯ raw-область: отказ target > rawsize «длина тела
+; больше raw-области» (реальные компиляторы выравнивают raw ВВЕРХ,
+; хвост — ПАДДИНГ 0xCC/0x90 — НЕ нули), bss = max(0, vsize -
+; target) — при raw > vsize виртуальных нулей НЕТ; спуск и границы
+; инструкций — по-прежнему vsize (walk_code/sweep_ins НЕ менялись)
 func calc_target
   var k
   var nz
@@ -232,9 +243,19 @@ func calc_target
   if fork != rawsize
     target = rawsize - (falign - 1)
   end
-  if target > vsize
-    fail_family()
+  if isfg == 0
+    if target > vsize
+      fail_family()
+    end
+    bss = vsize - target
+  else
+    if target > rawsize
+      fail_family()
+    end
+    bss = 0
+    if target < vsize
+      bss = vsize - target
+    end
   end
-  bss = vsize - target
   return 0
 end

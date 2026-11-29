@@ -2,9 +2,9 @@
 raw > vsize (E9.5-3a; SPEC/15 п. 7 «вилка raw>bss» — обобщение
 оракула под образы, собранные настоящими компиляторами).
 
-Вход:  колбэк check из lab_verify (инструмент bridge.exe на этом
-       срезе НЕ трогается — порт обобщения — следующий срез
-       E9.5-3b; здесь истина семантики оракула, прецедент E9.4-3b).
+Вход:  колбэк check из lab_verify + kpath (артефакты KERNEL/ под
+       эмуляцией lab_run). E9.5-3b: ПОРТ развилки в bridge.exe —
+       инструмент ПРОГОНЯЕТСЯ на realpad-крафте (прецедент T-E9-29).
 Выход: проверка T-E9-34: крафт realpad_image
        (lab_t_bridge_corpus — .text vsize 0x40 < raw 0x200, хвост —
        ПАДДИНГ 0xCC int3-заливки, как mingw/MSVC; файл = край raw):
@@ -22,11 +22,18 @@ raw > vsize (E9.5-3a; SPEC/15 п. 7 «вилка raw>bss» — обобщени�
          ключи parse_family / parse_foreign СОВПАДАЮТ (обобщение
          не задело семейную вилку vsize > raw); крафты foreign /
          foreign2 (E9.4-3a/3b) — факты == прежним якорям
-         (FOREIGN2_FACTS: target 73 / bss 38D).
+         (FOREIGN2_FACTS: target 73 / bss 38D);
+         (4) E9.5-3b ПОРТ В ИНСТРУМЕНТ: bridge.exe на realpad —
+         чужая факт-строка FOREIGN (TARGET=200 BSS=0) + M=/H= ==
+         оракулу, t.b2 == emit_b2_foreign, t.peg == emit_peg_v2,
+         код 0 (до порта — ложный ERR=FAMILY); ИНСТРУМЕНТАЛЬНЫЙ
+         КРУГ: t.b2 -> enc -> brick -> pegen(t.bin, t.peg) ==
+         образу БАЙТ-В-БАЙТ (паддинг 0xCC — часть тела).
 Функция: «сначала истина семантики» (прецедент E9.1/E9.4-3b):
          реальный конфликт образов mingw/MSVC (raw > vsize, паддинг
-         НЕ нули) закрыт в ОРАКУЛЕ до порта в bridge.exe (E9.5-3b).
-         Число проверок: 1.
+         НЕ нули) закрыт в ОРАКУЛЕ (E9.5-3a) и ПОРТИРОВАН в
+         bridge.exe (E9.5-3b: развилка isfg в calc_target — SPEC/15
+         п. 7). Число проверок: 2.
 """
 import os
 import sys
@@ -37,6 +44,8 @@ import lab_bridge                         # noqa: E402
 import lab_brick                          # noqa: E402
 import lab_enc                            # noqa: E402
 import lab_pegen                          # noqa: E402
+import lab_run                            # noqa: E402
+import lab_t_bridge_corpus as K           # noqa: E402
 import lab_t_bridge_corpus as K           # noqa: E402 — данные E9.4-3a/3b
 from lab_t_bridge_realpad import (REALPAD_FACTS, REALPAD_INS,   # noqa: E402
                                   REALPAD_SECTIONS, realpad_image)
@@ -49,8 +58,9 @@ ARTIFACTS = ["L0-SEED/seed", "L0-SEED2/seed2", "L0-HXDUMP/hxdump",
              "L3-UNIVM/kernel", "L3-UVA/uva", "L5-BRIDGE/bridge"]
 
 
-def run(check, kfile):
-    """Секция 18k: T-E9-34 — реальный паддинг raw > vsize (E9.5-3a)."""
+def run(check, kfile, kpath):
+    """Секция 18k: T-E9-34 — реальный паддинг raw > vsize (E9.5-3a
+    + ПОРТ E9.5-3b: инструмент bridge.exe + инструментальный круг)."""
     bad = []
     img = realpad_image()
 
@@ -102,6 +112,47 @@ def run(check, kfile):
           not bad, "; ".join(bad[:3]) if bad else
           "круг зелёный: ins=%d target=%X bss=0; семья 12/12; "
           "foreign2 73/38D" % (len(f["ins"]), f["target"]))
+
+    # (4) E9.5-3b ПОРТ В ИНСТРУМЕНТ: bridge.exe на realpad — факты +
+    # оба выхода == оракулу; ИНСТРУМЕНТАЛЬНЫЙ КРУГ == образу
+    bad = []
+    bexe = kpath("L5-BRIDGE/bridge.exe")
+    want_fact = K.foreign_line(img)
+    want_b2, _st = lab_bridge.emit_b2_foreign(img)
+    want_peg = lab_bridge.emit_peg_v2(img)
+    r = lab_run.run_kv(bexe, ["in.exe", "t.b2", "t.peg"], {"in.exe": img})
+    if (r.exit_code != 0 or r.stdout != want_fact
+            or r.files.get("t.b2") != want_b2.encode("utf-8")
+            or r.files.get("t.peg") != want_peg.encode("utf-8")):
+        bad.append("ПОРТ (код %s, факт %r, b2 %s Б, peg %s Б)"
+                   % (r.exit_code, r.stdout[:60],
+                      len(r.files.get("t.b2") or b""),
+                      len(r.files.get("t.peg") or b"")))
+    r1 = lab_run.run_kv(kpath("L1-ENC/enc.exe"), ["t.b2", "t.brick"],
+                        {"t.b2": r.files.get("t.b2", b"")})
+    r2 = lab_run.run_kv(kpath("L1-BRICK/brick.exe"), ["t.brick", "t.bin"],
+                        {"t.brick": r1.files.get("t.brick", b"")})
+    r3 = lab_run.run_kv(kpath("L0-PEGEN/pegen.exe"),
+                        ["t.bin", "t.peg", "t.exe"],
+                        {"t.bin": r2.files.get("t.bin", b""),
+                         "t.peg": r.files.get("t.peg", b"")})
+    made = r3.files.get("t.exe")
+    if (r1.exit_code != 0 or r2.exit_code != 0 or r3.exit_code != 0
+            or made != img):
+        bad.append("круг (код %s/%s/%s, t.exe %s/%d Б)"
+                   % (r1.exit_code, r2.exit_code, r3.exit_code,
+                      len(made or b""), len(img)))
+    check("T-E9-34 ПОРТ raw>bss В bridge.exe (E9.5-3b: развилка isfg"
+          " в calc_target — тело чужого = ВСЯ raw-область, bss ="
+          " max(0, vsize-target)): realpad через ИНСТРУМЕНТ — чужая"
+          " факт-строка (TARGET=200 BSS=0) + M=/H= == оракулу,"
+          " t.b2 + t.peg == оракулу байт-в-байт (до порта — ложный"
+          " ERR=FAMILY), ИНСТРУМЕНТАЛЬНЫЙ КРУГ bridge -> enc ->"
+          " brick -> pegen == образу байт-в-байт (паддинг 0xCC —"
+          " часть тела; спуск/границы — по-прежнему VirtualSize)",
+          not bad, "; ".join(bad[:2]) if bad else
+          "порт + круг зелёные: шаги моста %d + enc %d + brick %d +"
+          " pegen %d" % (r.steps, r1.steps, r2.steps, r3.steps))
     return not bad
 
 
@@ -112,9 +163,13 @@ if __name__ == "__main__":
         ok.append(is_ok)
         print("[%s] %s %s" % ("OK" if is_ok else "FAIL", name, note))
 
+    root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))
+
     def kfile(rel):
-        root = os.path.dirname(os.path.dirname(os.path.dirname(
-            os.path.abspath(__file__))))
         return open(os.path.join(root, "KERNEL", rel), "rb").read()
 
-    sys.exit(0 if run(check, kfile) and all(ok) else 1)
+    def kpath(rel):
+        return os.path.join(root, "KERNEL", rel)
+
+    sys.exit(0 if run(check, kfile, kpath) and all(ok) else 1)

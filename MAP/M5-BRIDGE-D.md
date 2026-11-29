@@ -413,13 +413,13 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 | Слой | L5 (исходник — WALL) |
 | Ветвь | W |
 | Файл | bridge_self_w.wall (RVA A667) |
-| Функция | Длина тела по SPEC/15 п. 7: target = max(последний ненулевой байт + 1, концы выживших, 1); выравнивающая вилка: align_up(target) != rawsize — target = rawsize - 511 (минимальная длина той же вилки); target > vsize — ERR=FAMILY; bss = vsize - target |
-| Вход | глобали exebuf/rawptr/rawsize/vsize/maxend |
-| Выход | глобали target/bss; 0; длина тела > vsize — ERR=FAMILY |
+| Функция | Длина тела по SPEC/15 п. 7: target = max(последний ненулевой байт + 1, концы выживших, 1); выравнивающая вилка: align_up(target) != rawsize — target = rawsize - (falign-1) (минимальная длина той же вилки; falign ОБРАЗА — E9.4-4b-1); РАЗВИЛКА isfg (E9.5-3b — порт оракула E9.5-3a): isfg == 0 (семья) — target > vsize — ERR=FAMILY, bss = vsize - target; isfg != 0 (чужой) — тело эмиссии ВСЯ raw-область: target > rawsize — ERR=FAMILY («длина тела больше raw-области»), bss = max(0, vsize - target) — при raw > vsize (реальные компиляторы: хвост-паддинг 0xCC/0x90 — НЕ нули) виртуальных нулей НЕТ; спуск/границы инструкций — по-прежнему vsize (W001/W002 не менялись) |
+| Вход | глобали exebuf/rawptr/rawsize/vsize/maxend/isfg |
+| Выход | глобали target/bss; 0; длина тела > vsize (семья) / > rawsize (чужой) — ERR=FAMILY |
 | Состоит из | K5-P003 |
 | Используется в | K5-X001 |
-| Тест | T-E9-18 (TARGET/BSS == оракулу), T-E9-19 (мутант vsize 0x40) |
-| Статус | готов |
+| Тест | T-E9-18 (TARGET/BSS == оракулу), T-E9-19 (мутант vsize 0x40), T-E9-34 (E9.5-3b: realpad raw>vsize через ИНСТРУМЕНТ + круг) |
+| Статус | готов (E9.5-3b — развилка isfg) |
 
 ### K5-W004 — jtab (E9.4-4a)
 

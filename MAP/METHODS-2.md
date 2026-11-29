@@ -83,7 +83,7 @@
 | K5-D024 | decff | D | готов (E9.4-4a) | `MAP/M5-BRIDGE-D.md` |
 | K5-W001 | walk_code | W | готов (E9.2-2/4-4a) | `MAP/M5-BRIDGE-D.md` |
 | K5-W002 | sweep_ins | W | готов (E9.2-2/3a) | `MAP/M5-BRIDGE-D.md` |
-| K5-W003 | calc_target | W | готов (E9.2-2) | `MAP/M5-BRIDGE-D.md` |
+| K5-W003 | calc_target | W | готов (E9.2-2; E9.5-3b — развилка isfg raw>bss) | `MAP/M5-BRIDGE-D.md` |
 | K5-W004 | jtab | W | готов (E9.4-4a) | `MAP/M5-BRIDGE-D.md` |
 | K5-W005 | push_tgt | W | готов (E9.4-4a) | `MAP/M5-BRIDGE-D.md` |
 | K5-X001 | main | X | готов (E9.2-1/2/3a) | `MAP/M5-BRIDGE.md` |

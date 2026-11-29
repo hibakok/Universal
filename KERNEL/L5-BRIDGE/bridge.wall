@@ -119,6 +119,20 @@
 ; порта: T-E9-29 (+t.peg == emit_peg_v2 на крафтах) + T-E9-19
 ; (перевёртыши: t.peg == оракулу); pegen.exe (wrap2) — следующий
 ; срез E9.4-4b-4+, ПЕРВЫЙ ЧУЖОЙ КРУГ.
+; Срез E9.5-3b (ПОРТ РАЗВИЛКИ raw>bss — SPEC/15 п. 7 «вилка
+; raw>bss» оракула E9.5-3a): calc_target ветви W — РАЗВИЛКА isfg
+; (0 — семья / 1 — чужой; устанавливает main ДО спуска): семья —
+; как было (target > vsize — ERR=FAMILY, bss = vsize - target);
+; чужой — тело эмиссии ВСЯ raw-область (реальные компиляторы
+; mingw/MSVC выравнивают raw ВВЕРХ от vsize до FileAlignment,
+; хвост — ПАДДИНГ 0xCC/0x90 — НЕ нули): отказ target > rawsize
+; «длина тела больше raw-области», bss = max(0, vsize - target)
+; — при raw > vsize виртуальных нулей НЕТ; спуск и границы
+; инструкций — по-прежнему vsize (walk_code/sweep_ins НЕ менялись,
+; тени НЕ пересекают vsize, паддинг не декодируется). Семейный
+; выход не меняется ПОСТРОЕНИЕМ (isf == 0 на семейном пути —
+; якоря T-E9-25 зелёные). Диффтест порта: T-E9-34 (+ИНСТРУМЕНТ
+; на realpad-крафте), нейтральность T-E9-18/21/29/33.
 ; Разрез — механизм SPEC/10 (как kernel.wall): корень держит объявления
 ; и main, части — функции по ветвям (сервис C — bridge_self_c.wall;
 ; разбор PE — bridge_self_pe.wall + bridge_self_pi.wall (импорты+цепочка+факты) +
@@ -270,6 +284,7 @@ var codevaddr
 var falign
 var fend
 var fsect
+var isfg
 var dllcnt
 var sectcnt
 var peg2h
@@ -418,8 +433,12 @@ func main
   ; (E9.4-4b-2: шапка из выводимых фактов + M/H-строки, те же ветви
   ; L/M; <выход>.peg — PEG v2, срезы E9.4-4b-3+, файл не создаётся)
   ; -> чужая факт-строка с ВЫХОДОМ M=/H=; отказы обеих сторон —
-  ; ERR=FAMILY
+  ; ERR=FAMILY. isf (E9.5-3b): 0 — семья / 1 — чужой; calc_target
+  ; ветви W читает её ДО спуска (тело чужого = ВСЯ raw-область,
+  ; SPEC/15 п. 7 «вилка raw>bss»); emit_body(nlen2, isfg) — та же
+  ; развилка шапки (аргумент, прецедент E9.4-4b-2)
   if fam_chain() != 0
+    isfg = 1
     foreign_front()
     fimp_walk()
     count_sects()
@@ -429,17 +448,18 @@ func main
     calc_target()
     init_tables()
     build_maps()
-    emit_body(nlen2, 1)
+    emit_body(nlen2, isfg)
     emit_peg2(nlen3)
     print_ffacts()
     ExitProcess(0)
   end
+  isfg = 0
   walk_code()
   sweep_ins()
   calc_target()
   init_tables()
   build_maps()
-  emit_body(nlen2, 0)
+  emit_body(nlen2, isfg)
   emit_peg(nlen3)
   print_facts()
   ExitProcess(0)

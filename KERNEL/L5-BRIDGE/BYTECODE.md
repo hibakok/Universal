@@ -7,19 +7,19 @@
 | Параметр | Значение |
 |---|---|
 | Файл | KERNEL/L5-BRIDGE/bridge.exe, 107008 байт (0x1A200) |
-| SHA-256 | 9B4B9CAFF17BE155826F5F5FBE2FADCF5660C06F7157027C2555DB3994CA34E1 |
-| Происхождение | ГЕНЕРИРУЕМЫЙ артефакт (E9.2-1/2/3a/3b/3c/4 + E9.4-4a + E9.4-4b-1 + E9.4-4b-2 + E9.4-4b-3 + E9.5-1b): сборка из bridge.wall — wall.exe(splice(bridge.wall)) -> bridge.b2 -> enc -> bridge.brick -> brick -> pegen + bridge.peg. Воспроизводимость закреплена в батарее (T-E9-17); bridge.b2 == оракулу LAB/py/lab_l2.py байт-в-байт |
+| SHA-256 | 959BE2915B89D4CC11CC4F9D69DFEEBB47FBBB4518C38283212696387D5F31B1 |
+| Происхождение | ГЕНЕРИРУЕМЫЙ артефакт (E9.2-1/2/3a/3b/3c/4 + E9.4-4a + E9.4-4b-1 + E9.4-4b-2 + E9.4-4b-3 + E9.5-1b + E9.5-3b): сборка из bridge.wall — wall.exe(splice(bridge.wall)) -> bridge.b2 -> enc -> bridge.brick -> brick -> pegen + bridge.peg. Воспроизводимость закреплена в батарее (T-E9-17); bridge.b2 == оракулу LAB/py/lab_l2.py байт-в-байт |
 | Исходник | KERNEL/L5-BRIDGE/bridge.wall — корень + 16 частей bridge_self_*.wall (WALL v2, разрез SPEC/10; +pi/pf — E9.4-4b-1); склейка 176751 Б (67% предела входа 256 КиБ; 5504 строк — заголовок bridge.b2) |
-| Тело секции | 106226 байт (0x19EE2), RVA 0x1000, SRD 0x1A000 |
-| VirtualSize | 0x19EF2 (одна секция); target 0x19E01, bss 0xF1 (хвост — виртуальные нули) |
+| Тело секции | 106423 байта (0x19F77), RVA 0x1000, SRD 0x1A000 |
+| VirtualSize | 0x19FB7 (одна секция); target 0x19E01, bss 0x1B6 (хвост — виртуальные нули) |
 | Точка входа | 0x1200 (:_entry — константа SPEC/11 п. 6: после фиксированной области импортов 0x200) |
 | idata / iat / intt | 0x1000 (0x28) / 0x1028 (0x48) / 0x1070 — фиксированная область импортов SPEC/11 п. 6 |
 | Импорты | kernel32.dll, 8 функций: GetStdHandle, WriteFile, ExitProcess, GetCommandLineA, CreateFile2, ReadFile, CloseHandle, GlobalAlloc |
 | DOS-заглушка | «Universal L0 bridge. No DOS support.» (имя модуля — bridge.peg) |
-| M-строк в исходнике | 22550 (bridge.b2; 100% M — H=0, круг T-E9-20: M=22550 H=0; +34 — гвард app_ch + BIG BODY + строки, E9.5-1b) |
-| Меток в исходнике | 1415 из 2048 (лимит brick; карта — LAB/ai/bridge_labelmap.py) |
+| M-строк в исходнике | 22586 (bridge.b2; 100% M — H=0, круг T-E9-20; +34 — E9.5-1b, +36 — развилка isfg calc_target, E9.5-3b) |
+| Меток в исходнике | 1419 из 2048 (лимит brick; карта — LAB/ai/bridge_labelmap.py) |
 | Функций | 131 (карта — §2; пределы E9.5-1b — внутри существующих walk_code/app_ch/main) + данные (§3) |
-| Компилятор сборки | wall.exe (M2-WALL, самосборный) — конвейер под эмуляцией LAB (T-E9-17: 822144463 + 77125450 + 85973553 + 7217 шагов; шаг wall выше лимита lab_run 200 млн — возобновляемые срезы build_bridge_resume.py, прецедент T-E6-49a) |
+| Компилятор сборки | wall.exe (M2-WALL, самосборный) — конвейер под эмуляцией LAB (T-E9-17: 825907871 + 77241613 + 86528327 + 7217 шагов; шаг wall выше лимита lab_run 200 млн — возобновляемые срезы build_bridge_resume.py, прецедент T-E6-49a) |
 
 ## 2. Карта функций (RVA — LAB/ai/bridge_labelmap.py по bridge.brick)
 
@@ -100,96 +100,96 @@
   jtab               9AAB  таблицы переходов: jmp qword [rip+X] — qword-строки «до первого non-code qword» -> кандидаты (== _jtab; чтение — тело+вирт. нули)
   walk_code          9D6D  стек целей (куча), проход, тени/нули/терминалы (dcls 5 — терминал + jtab; цели — push_tgt); старт — entryrva-codevaddr; ПРЕДЕЛ ТЕЛА: rawlim > 1048576 — ERR=BIG BODY (11) ДО спуска — E9.5-1b
   sweep_ins          A3EC  выжившие (младший адрес), inscount/maxend; СДАМП sdump (E9.2-3a) — старты по возрастанию
-  calc_target        A667  target (вилка falign образа — E9.4-4b-1; семья 0x200) и bss
+  calc_target        A667  target (вилка falign образа — E9.4-4b-1) и bss; РАЗВИЛКА isfg (E9.5-3b): чужой — тело ВСЯ raw-область, отказ target > rawsize, bss = max(0, vsize-target)
 
 примитивы эмиссии b2 (bridge_self_e.wall — срез E9.2-3a; драйвер — ветвь L с E9.2-3b; с E9.2-4 — и вызовы ptpl_dec/gtpl_dec ветви G):
-  fill_offs          A8CB  смещения NUL-имён блоба -> массив offs
-  init_tables        AA13  таблицы мнемоник/условий/регистров + шапки b2/PEG/чужая/PEG v2 (ftpl_dec/gtpl_dec — E9.4-4b-2/3)
-  tpl_dec            AB9C  HEX-литерал s_tpl (199 Б) -> массив tplb
-  app_ch             AF92  байт в буфер вывода + ГВАРД: outcur >= 16777216 — ERR=BIG OUT (10) без частичных выходов — E9.5-1b
-  app_name           B051  имя из блоба по таблице смещений
-  app_reg            B10F  имя регистра (блоб по размеру 8/16/32/64)
-  out_hexv           B274  ЗАГЛАВНЫЙ hex без ведущих нулей (v >= 0)
-  out_hxs            B51F  знаковый hex (imm/цель/счётчик)
-  out_hxu64          B589  hex u64 (отрицательное = битовый образ)
-  out_hex2           B633  ровно 2 hex-цифры (байты H/DB)
-  out_hex4m          B77E  минимум 4 hex-цифры (@смещения)
-  out_sdec           BAEB  знаковый dec со знаком +/-
-  note_op            BB96  примечание одного операнда (== _note)
-  emit_note          BF1B  примечание H-строки (jcc/имена/[rip±d])
-  emit_h             C1D2  H-строка выжившей инструкции
-  emit_data          C3C6  данные сегмента DZ/DB (== оракул)
-  app_tpl            C891  кусок шаблона шапки из tplb
-  ftpl_dec           AD97  HEX-литерал s_ftpl (194 Б) -> массив ftplb — ЧУЖАЯ шапка (E9.4-4b-2)
-  app_ftpl           C91E  кусок ЧУЖОЙ шапки из ftplb (куски 0/51/57/94/96/106/194)
+  fill_offs          A96C  смещения NUL-имён блоба -> массив offs
+  init_tables        AAB4  таблицы мнемоник/условий/регистров + шапки b2/PEG/чужая/PEG v2 (ftpl_dec/gtpl_dec — E9.4-4b-2/3)
+  tpl_dec            AC3D  HEX-литерал s_tpl (199 Б) -> массив tplb
+  app_ch             B033  байт в буфер вывода + ГВАРД: outcur >= 16777216 — ERR=BIG OUT (10) без частичных выходов — E9.5-1b
+  app_name           B0F2  имя из блоба по таблице смещений
+  app_reg            B1B0  имя регистра (блоб по размеру 8/16/32/64)
+  out_hexv           B315  ЗАГЛАВНЫЙ hex без ведущих нулей (v >= 0)
+  out_hxs            B5C0  знаковый hex (imm/цель/счётчик)
+  out_hxu64          B62A  hex u64 (отрицательное = битовый образ)
+  out_hex2           B6D4  ровно 2 hex-цифры (байты H/DB)
+  out_hex4m          B81F  минимум 4 hex-цифры (@смещения)
+  out_sdec           BB8C  знаковый dec со знаком +/-
+  note_op            BC37  примечание одного операнда (== _note)
+  emit_note          BFBC  примечание H-строки (jcc/имена/[rip±d])
+  emit_h             C273  H-строка выжившей инструкции
+  emit_data          C467  данные сегмента DZ/DB (== оракул)
+  app_tpl            C932  кусок шаблона шапки из tplb
+  ftpl_dec           AE38  HEX-литерал s_ftpl (194 Б) -> массив ftplb — ЧУЖАЯ шапка (E9.4-4b-2)
+  app_ftpl           C9BF  кусок ЧУЖОЙ шапки из ftplb (куски 0/51/57/94/96/106/194)
 
 карты и семантика (bridge_self_l.wall — часть 1, срез E9.2-3b):
-  imp_hints          C9AB  записи INT/IAT -> hhrv/hno/hnl (rva_file — E9.4-4b-2; бит 63: v<0 -> +2^63; сравнение с 2^63 НЕВОЗМОЖНО — урок)
-  san_put            CE1A  имя функции k -> блоб snam «iat_»+san (ASCII, «_», 59, «f»)
-  imp_offs           D2BF  базы импортов: iatoff/intoff/nameoff/idtoff (DD[1] @optoff+0x78 по rva_file; минус codevaddr — E9.4-4b-2; нет дескриптора -> -1)
-  imp_labels         D4F2  метки iat_/d* (представимость!) + knownoff; impbad (hint-смещения — RVA минус codevaddr)
-  build_sstate       DC5F  карта выживших: 1 старт / 2 внутри
-  sem_add            DE49  кандидат-тройка (off, kind, h); совпадение off — замена
-  dq_base            E0F2  твонки IAT/INT: валидность значений + меток hint (base = codevaddr — E9.4-4b-2)
-  dd_idt             E526  дескриптор IDT — кандидат DD
-  sem_filter         E5C8  приёмка: сортировка + конфликты (инструкции/строки/метки внутри) -> semstate
-  ins_labels         F019  метки l*/d* по операндам (цели/rip; приоритет iat_ > l > d)
+  imp_hints          CA4C  записи INT/IAT -> hhrv/hno/hnl (rva_file — E9.4-4b-2; бит 63: v<0 -> +2^63; сравнение с 2^63 НЕВОЗМОЖНО — урок)
+  san_put            CEBB  имя функции k -> блоб snam «iat_»+san (ASCII, «_», 59, «f»)
+  imp_offs           D360  базы импортов: iatoff/intoff/nameoff/idtoff (DD[1] @optoff+0x78 по rva_file; минус codevaddr — E9.4-4b-2; нет дескриптора -> -1)
+  imp_labels         D593  метки iat_/d* (представимость!) + knownoff; impbad (hint-смещения — RVA минус codevaddr)
+  build_sstate       DD00  карта выживших: 1 старт / 2 внутри
+  sem_add            DEEA  кандидат-тройка (off, kind, h); совпадение off — замена
+  dq_base            E193  твонки IAT/INT: валидность значений + меток hint (base = codevaddr — E9.4-4b-2)
+  dd_idt             E5C7  дескриптор IDT — кандидат DD
+  sem_filter         E669  приёмка: сортировка + конфликты (инструкции/строки/метки внутри) -> semstate
+  ins_labels         F0BA  метки l*/d* по операндам (цели/rip; приоритет iat_ > l > d)
 
 рендер и драйвер (bridge_self_l2.wall — часть 2, срез E9.2-3b/c):
-  out_hexl           F3AE  СТРОЧНЫЙ hex без нулей (имена l*/d*)
-  emit_labname       F659  имя метки по labmap (d/l/iat_ из snam; RVA = off+codevaddr — E9.4-4b-2)
-  emit_cut           F850  строка разреза «:имя ; @смещ4»
-  emit_dollar        F900  dword -> «$имя» (knownoff + codevaddr) | ЗАГЛАВНЫЙ hex
-  emit_sem           FA15  строка DD (5 значений) / DQ ($имя | 0)
-  build_maps         FD7E  сборка карт: кучи + sstate + импорты + семантика + метки операндов
-  emit_body          1018B  ДРАЙВЕР (КАНОН; isf — E9.4-4b-2): шапка (семейная tplb/модуль | чужая ftplb/факты) + проход по разрезам [0, target) — выжившая сначала m_line (M), при провале emit_h; счёты mcount/hcount; запись .b2 (коды 8/9)
+  out_hexl           F44F  СТРОЧНЫЙ hex без нулей (имена l*/d*)
+  emit_labname       F6FA  имя метки по labmap (d/l/iat_ из snam; RVA = off+codevaddr — E9.4-4b-2)
+  emit_cut           F8F1  строка разреза «:имя ; @смещ4»
+  emit_dollar        F9A1  dword -> «$имя» (knownoff + codevaddr) | ЗАГЛАВНЫЙ hex
+  emit_sem           FAB6  строка DD (5 значений) / DQ ($имя | 0)
+  build_maps         FE1F  сборка карт: кучи + sstate + импорты + семантика + метки операндов
+  emit_body          1022C  ДРАЙВЕР (КАНОН; isf — E9.4-4b-2): шапка (семейная tplb/модуль | чужая ftplb/факты) + проход по разрезам [0, target) — выжившая сначала m_line (M), при провале emit_h; счёты mcount/hcount; запись .b2 (коды 8/9)
 
 примитивы ветви M (bridge_self_m.wall — срез E9.2-3c):
-  m_put              10A91  байт в буфер кодировки mbuf
-  m_put4             10AFC  dword LittleEndian в mbuf (imm32/disp32)
-  m_rex              10BF7  REX-префикс по аргументам-значениям (w==64, r/x/b — коды регистров)
-  m_enc_mem          10D5E  modrm+SIB+disp операнда-памяти (rip -> слот 4 Б в конце) — == _enc_mem
-  m_cmp              11212  СВЕРКА mbuf с телом (слот последним; значение слота == метка - конец слота) — == _template
-  m_kw               115F6  слово размера byte/word/dword/qword + пробел
-  m_dollar           11763  «$имя» ($base/-4096 | labmap; «:1» при rel8)
-  m_opmem            11883  рендер памяти [base+idx±disp] | [rip+$имя] (kw; масштаб 1)
-  m_opr              11C54  рендер одного операнда (рег/imm/cnt/cl/mem; 16 бит -> H)
+  m_put              10B32  байт в буфер кодировки mbuf
+  m_put4             10B9D  dword LittleEndian в mbuf (imm32/disp32)
+  m_rex              10C98  REX-префикс по аргументам-значениям (w==64, r/x/b — коды регистров)
+  m_enc_mem          10DFF  modrm+SIB+disp операнда-памяти (rip -> слот 4 Б в конце) — == _enc_mem
+  m_cmp              112B3  СВЕРКА mbuf с телом (слот последним; значение слота == метка - конец слота) — == _template
+  m_kw               11697  слово размера byte/word/dword/qword + пробел
+  m_dollar           11804  «$имя» ($base/-4096 | labmap; «:1» при rel8)
+  m_opmem            11924  рендер памяти [base+idx±disp] | [rip+$имя] (kw; масштаб 1)
+  m_opr              11CF5  рендер одного операнда (рег/imm/cnt/cl/mem; 16 бит -> H)
 
 кодировщики простых семейств (bridge_self_m2.wall — E9.2-3c):
-  m_bsimple          11EE3  cdqe/cqo/ret/int3 (SIMPLE)
-  m_bjmp             12036  jmp ($base/метка; EB слот 1 / E9 слот 4)
-  m_bjcc             12201  jcc (70|cc слот 1 / 0F 80|cc слот 4)
-  m_bcall            123D9  call (E8 $метка | FF 15 [rip+$имя])
-  m_bmovzx           1262A  movzx r32/r64 <- r8/mem 8/16 (0F B6/B7, kw)
-  m_bstack           12B5D  push/pop r64 (5x + REX.B)
-  m_btest            12D1E  test r,r (84/85)
-  m_blea             12FF9  lea r32/r64, mem (8D, без kw)
-  m_bimul            13242  imul r64,r64 (REX.WRB 0F AF /r)
-  m_bshift           134F9  rol/shl/shr/sar (C0/C1 imm8 | D2/D3 cl)
-  m_bf7              13AD2  neg/idiv (F7 /3 /7)
-  m_bff              13CC4  inc/dec (FF /0 /1)
+  m_bsimple          11F84  cdqe/cqo/ret/int3 (SIMPLE)
+  m_bjmp             120D7  jmp ($base/метка; EB слот 1 / E9 слот 4)
+  m_bjcc             122A2  jcc (70|cc слот 1 / 0F 80|cc слот 4)
+  m_bcall            1247A  call (E8 $метка | FF 15 [rip+$имя])
+  m_bmovzx           126CB  movzx r32/r64 <- r8/mem 8/16 (0F B6/B7, kw)
+  m_bstack           12BFE  push/pop r64 (5x + REX.B)
+  m_btest            12DBF  test r,r (84/85)
+  m_blea             1309A  lea r32/r64, mem (8D, без kw)
+  m_bimul            132E3  imul r64,r64 (REX.WRB 0F AF /r)
+  m_bshift           1359A  rol/shl/shr/sar (C0/C1 imm8 | D2/D3 cl)
+  m_bf7              13B73  neg/idiv (F7 /3 /7)
+  m_bff              13D65  inc/dec (FF /0 /1)
 
 кодировщики ALU и MOV (bridge_self_m3.wall — E9.2-3c):
-  m_alu_base         13EB6  базовый опкод ALU по dname (00/08/20/28/30/38)
-  m_alu_ext          13FC2  /ext ALU по dname (0/1/4/5/6/7)
-  m_alu_imm          140CE  форма группы imm 80/83/81 по значению/размеру (глобали mopc/mis8)
-  m_balu             14265  add/or/and/sub/xor/cmp по парам операндов (r,r/r,i/r,m/m,r/m,i)
-  m_bmov             15033  mov по парам (r,r/r,i8 B0/r,i32 B8/r64 C7/r,m 8A-8B/m,r 88-89/m,i C6-C7; imm64 -> H)
+  m_alu_base         13F57  базовый опкод ALU по dname (00/08/20/28/30/38)
+  m_alu_ext          14063  /ext ALU по dname (0/1/4/5/6/7)
+  m_alu_imm          1416F  форма группы imm 80/83/81 по значению/размеру (глобали mopc/mis8)
+  m_balu             14306  add/or/and/sub/xor/cmp по парам операндов (r,r/r,i/r,m/m,r/m,i)
+  m_bmov             150D4  mov по парам (r,r/r,i8 B0/r,i32 B8/r64 C7/r,m 8A-8B/m,r 88-89/m,i C6-C7; imm64 -> H)
 
 драйвер ветви M (bridge_self_m4.wall — E9.2-3c):
-  m_body             16246  диспетчер по dname: имя мнемоники (jcc — j+cc) + кодировщик семейства (рендер операндов)
-  m_line             16A0D  ДРАЙВЕР M-строки: decode + «M » + m_body + m_cmp + хвост « ; @смещ4»; провал — откат и 1 (H-фолбэк)
+  m_body             162E7  диспетчер по dname: имя мнемоники (jcc — j+cc) + кодировщик семейства (рендер операндов)
+  m_line             16AAE  ДРАЙВЕР M-строки: decode + «M » + m_body + m_cmp + хвост « ; @смещ4»; провал — откат и 1 (H-фолбэк)
 
 PEG-выход (bridge_self_g.wall — срез E9.2-4 семья; E9.4-4b-3 — ЧУЖОЙ ПУТЬ: PEG v2):
-  ptpl_dec           16BCB  HEX-литерал s_ptpl (72 Б) -> массив ptplb (шапка PEG)
-  emit_peg           16DC6  ДРАЙВЕР PEG v1 (семья): шапка + !module/!entry/!idata/!iat/!bss/!stackcom/!heapcom (SPEC/15 п. 8 == _peg_text; DD[1]/DD[12] по optoff); запись .peg (коды 8/9)
-  gtpl_dec           175C5  HEX-литерал s_gtpl (103 Б) -> массив gtplb — ШАПКА PEG v2 (E9.4-4b-3)
-  peg2_check         177C0  проверки PEG v2: H = min raw_ptr + файл покрывает raw ВСЕХ секций (ДО спуска; отказ ERR=FAMILY без частичных выходов — E9.4-4b-3)
-  fold_emit          179E5  сворачивание области [lo,hi) в патчи «!hdr»/«!sec» (== _fold/_chunks64: дырка >= 4 нулей обрывает, куски <= 64 Б — E9.4-4b-3)
-  emit_peg2          17E05  ДРАЙВЕР PEG v2 (чужой путь): шапка + !pev2 H + !hdr [0,H) + !body fsect + !sec прочих raw-секций (== _peg2_text); запись .peg (коды 8/9) — E9.4-4b-3
+  ptpl_dec           16C6C  HEX-литерал s_ptpl (72 Б) -> массив ptplb (шапка PEG)
+  emit_peg           16E67  ДРАЙВЕР PEG v1 (семья): шапка + !module/!entry/!idata/!iat/!bss/!stackcom/!heapcom (SPEC/15 п. 8 == _peg_text; DD[1]/DD[12] по optoff); запись .peg (коды 8/9)
+  gtpl_dec           17666  HEX-литерал s_gtpl (103 Б) -> массив gtplb — ШАПКА PEG v2 (E9.4-4b-3)
+  peg2_check         17861  проверки PEG v2: H = min raw_ptr + файл покрывает raw ВСЕХ секций (ДО спуска; отказ ERR=FAMILY без частичных выходов — E9.4-4b-3)
+  fold_emit          17A86  сворачивание области [lo,hi) в патчи «!hdr»/«!sec» (== _fold/_chunks64: дырка >= 4 нулей обрывает, куски <= 64 Б — E9.4-4b-3)
+  emit_peg2          17EA6  ДРАЙВЕР PEG v2 (чужой путь): шапка + !pev2 H + !hdr [0,H) + !body fsect + !sec прочих raw-секций (== _peg2_text); запись .peg (коды 8/9) — E9.4-4b-3
 
 вход (bridge.wall):
-  main ................. 183F8  CLI -> чтение EXE -> общий фронт -> РАЗВИЛКА
+  main ................. 18499  CLI -> чтение EXE -> общий фронт -> РАЗВИЛКА
                                «семья | чужой» (E9.4-4b-1): семья -> спуск ->
                                таблицы -> карты (L) -> эмиссия .b2 (КАНОН M/H)
                                -> PEG-выход (E9.2-4) -> факты M=/H=; чужой ->
@@ -203,59 +203,59 @@ PEG-выход (bridge_self_g.wall — срез E9.2-4 семья; E9.4-4b-3 —
 
 ```
 строки (65):
-  s_use 1888A s_long 188C0 s_oexe 188DB s_rexe 188F5
-  s_family 1890F s_big 18927 s_bbody 18940 s_bout 1895A
-  s_oout 18973 s_wout 1898D s_f1 189A8 s_f2 189BB
-  s_f3 189C2 s_f4 189C9 s_f5 189CE s_f6 189D3
-  s_f7 189D8 s_f8 189E0 s_f9 189E5 s_fa 189E8
-  s_ff1 189EB s_crlf 18A06 s_pref 18A08 s_needle 18A15
-  s_dll 18A26 s_h 18A32 s_at 18A34 s_ml 18A38
-  s_ripl 18A3A s_base 18A40 s_s1 18A44 s_kw 18A46
-  s_dz 18A60 s_db 18A63 s_iat 18A66 s_dd 18A6A
-  s_dq 18A6D s_mem 18A70 s_rip 18A75 s_cl 18A79
-  s_j 18A7B s_comma 18A7C s_mn 18A7E s_cc 18AF7
-  s_r64 18B1F s_r8 18B5D s_r16 18B9F s_r32 18BDD
-  s_tpl 18C23 s_ptpl 18DB1 s_ftpl 18E41 s_gtpl 19003
-  s_dotexe 18FC5 s_pm 18FCA s_pe 18FD2 s_pi 18FDA
-  s_pa 18FE2 s_pb 18FE8 s_ps 18FEE s_ph 18FF9
-  s_gdll 190D1 s_gpev 190D7 s_ghdr 190DF s_gbody 190E5
-  s_gsec 190EC
-глобали (97):
-  hstdout 190F2 cmdline 190FA written 19102 wlen 1910A
-  exebuf 19112 exelen 1911A entryrva 19122 vsize 1912A
-  rawsize 19132 rawptr 1913A modlen 19142 thunk 1914A
-  dllfile 19152 impn 1915A insmap 19162 lenmap 1916A
-  pend 19172 pushmap 1917A rawlim 19182 psp 1918A
-  inscount 19192 maxend 1919A swcur 191A2 target 191AA
-  bss 191B2 dlen 191BA dcls 191C2 dtgt 191CA
-  dpos 191D2 mpos 191DA mreg 191E2 dname 191EA
-  dcc 191F2 dargc 191FA da1k 19202 da2k 1920A
-  da1r 19212 da2r 1921A da1s 19222 da2s 1922A
-  da1v 19232 da2v 1923A damem 19242 ombase 1924A
-  omidx 19252 omscale 1925A omdisp 19262 omsize 1926A
-  omrip 19272 mkind 1927A mrreg 19282 mrdip 1928A
-  mripon 19292 sdump 1929A outmem 192A2 outbuf 192AA
-  outcur 192B2 iatoff 192BA intoff 192C2 nameoff 192CA
-  idtoff 192D2 impbad 192DA kn 192E2 snlen 192EA
-  semcnt 192F2 semacc 192FA hhrv 19302 hno 1930A
-  hnl 19312 snam 1931A noffs 19322 knownoff 1932A
-  semrows 19332 labmap 1933A sstate 19342 semstate 1934A
-  mblen 19352 mslot 1935A mslotz 19362 mslof 1936A
-  mopc 19372 mis8 1937A mcount 19382 hcount 1938A
-  lfanew 19392 coffoff 1939A optoff 193A2 sizopt 193AA
-  numsect 193B2 tbloff 193BA codevaddr 193C2 falign 193CA
-  fend 193D2 fsect 193DA dllcnt 193E2 sectcnt 193EA
-  peg2h 193F2
-  arg1 193FA (0x80) arg2 1947A (0x80) arg3 194FA (0x80)
-  factbuf 1957A (0xC0) o_mn 1963A (0xE8) o_cc 19722 (0x88)
-  o_r64 197AA (0x88) o_r8 19832 (0x88) o_r16 198BA (0x88)
-  o_r32 19942 (0x88) o_kw 199CA (0x28) tplb 199F2 (0xC8)
-  mbuf 19ABA (0xC0) ptplb 19B7A (0x48) ftplb 19BC2 (0xC8)
-  gtplb 19C8A (0x68) w1 19CF2 (0x200)
-конец тела: 19EE2 (vsize 0x19EF2)
+  s_use 18947 s_long 1897D s_oexe 18998 s_rexe 189B2
+  s_family 189CC s_big 189E4 s_bbody 189FD s_bout 18A17
+  s_oout 18A30 s_wout 18A4A s_f1 18A65 s_f2 18A78
+  s_f3 18A7F s_f4 18A86 s_f5 18A8B s_f6 18A90
+  s_f7 18A95 s_f8 18A9D s_f9 18AA2 s_fa 18AA5
+  s_ff1 18AA8 s_crlf 18AC3 s_pref 18AC5 s_needle 18AD2
+  s_dll 18AE3 s_h 18AEF s_at 18AF1 s_ml 18AF5
+  s_ripl 18AF7 s_base 18AFD s_s1 18B01 s_kw 18B03
+  s_dz 18B1D s_db 18B20 s_iat 18B23 s_dd 18B27
+  s_dq 18B2A s_mem 18B2D s_rip 18B32 s_cl 18B36
+  s_j 18B38 s_comma 18B39 s_mn 18B3B s_cc 18BB4
+  s_r64 18BDC s_r8 18C1A s_r16 18C5C s_r32 18C9A
+  s_tpl 18CE0 s_ptpl 18E6E s_ftpl 18EFE s_gtpl 190C0
+  s_dotexe 19082 s_pm 19087 s_pe 1908F s_pi 19097
+  s_pa 1909F s_pb 190A5 s_ps 190AB s_ph 190B6
+  s_gdll 1918E s_gpev 19194 s_ghdr 1919C s_gbody 191A2
+  s_gsec 191A9
+глобали (98):
+  hstdout 191AF cmdline 191B7 written 191BF wlen 191C7
+  exebuf 191CF exelen 191D7 entryrva 191DF vsize 191E7
+  rawsize 191EF rawptr 191F7 modlen 191FF thunk 19207
+  dllfile 1920F impn 19217 insmap 1921F lenmap 19227
+  pend 1922F pushmap 19237 rawlim 1923F psp 19247
+  inscount 1924F maxend 19257 swcur 1925F target 19267
+  bss 1926F dlen 19277 dcls 1927F dtgt 19287
+  dpos 1928F mpos 19297 mreg 1929F dname 192A7
+  dcc 192AF dargc 192B7 da1k 192BF da2k 192C7
+  da1r 192CF da2r 192D7 da1s 192DF da2s 192E7
+  da1v 192EF da2v 192F7 damem 192FF ombase 19307
+  omidx 1930F omscale 19317 omdisp 1931F omsize 19327
+  omrip 1932F mkind 19337 mrreg 1933F mrdip 19347
+  mripon 1934F sdump 19357 outmem 1935F outbuf 19367
+  outcur 1936F iatoff 19377 intoff 1937F nameoff 19387
+  idtoff 1938F impbad 19397 kn 1939F snlen 193A7
+  semcnt 193AF semacc 193B7 hhrv 193BF hno 193C7
+  hnl 193CF snam 193D7 noffs 193DF knownoff 193E7
+  semrows 193EF labmap 193F7 sstate 193FF semstate 19407
+  mblen 1940F mslot 19417 mslotz 1941F mslof 19427
+  mopc 1942F mis8 19437 mcount 1943F hcount 19447
+  lfanew 1944F coffoff 19457 optoff 1945F sizopt 19467
+  numsect 1946F tbloff 19477 codevaddr 1947F falign 19487
+  fend 1948F fsect 19497 isfg 1949F dllcnt 194A7
+  sectcnt 194AF peg2h 194B7
+  arg1 194BF (0x80) arg2 1953F (0x80) arg3 195BF (0x80)
+  factbuf 1963F (0xC0) o_mn 196FF (0xE8) o_cc 197E7 (0x88)
+  o_r64 1986F (0x88) o_r8 198F7 (0x88) o_r16 1997F (0x88)
+  o_r32 19A07 (0x88) o_kw 19A8F (0x28) tplb 19AB7 (0xC8)
+  mbuf 19B7F (0xC0) ptplb 19C3F (0x48) ftplb 19C87 (0xC8)
+  gtplb 19D4F (0x68) w1 19DB7 (0x200)
+конец тела: 19F77 (vsize 0x19FB7)
 ```
 
-Массивы объявлены ПОСЛЕ скаляров, ПОСЛЕДНИЙ — w1[64] (0x200 Б; урок E9.2-2, ОБЩЁН срезом E9.2-3b): выравнивающий хвост (0x19E01..0x19EF2, 0xF1 Б) всегда < 0x200 Б и падает внутрь w1 при ЛЮБОМ vsize (w1base = vsize-0x200 <= raw-0x1FF — БЕЗУСЛОВНЫЙ инвариант, пересчёт при росте больше не нужен); rip-ссылок внутрь хвоста нет (lea — только базы массивов, они ниже target), разбор моста над bridge.exe даёт 0 H-строк (M=22550; как kernel/uva — T-E9-20). E9.2-4: массив ptplb[9] (0x48 Б) добавлен ПЕРЕД w1 — инвариант сохранён. E9.4-4b-1: скаляры развилки — инвариант хвоста внутри w1 не задет. E9.4-4b-2: скаляры dllcnt/sectcnt и массив ftplb[25] (0xC8 Б) ПЕРЕД w1 — инвариант сохранён. E9.4-4b-3: скаляр peg2h и массив gtplb[13] (0x68 Б) ПЕРЕД w1 — тот же прецедент. E9.5-1b: строки s_bbody/s_bout (+2 str) и код гварда BIG BODY/BIG OUT — хвост 0xF1 Б < 0x200, инвариант сохранён (круг T-E9-20 зелёный, M=22550 H=0).
+Массивы объявлены ПОСЛЕ скаляров, ПОСЛЕДНИЙ — w1[64] (0x200 Б; урок E9.2-2, ОБЩЁН срезом E9.2-3b): выравнивающий хвост (0x19E01..0x19FB7, 0x1B6 Б) всегда < 0x200 Б и падает внутрь w1 при ЛЮБОМ vsize (w1base = vsize-0x200 <= raw-0x1FF — БЕЗУСЛОВНЫЙ инвариант, пересчёт при росте больше не нужен); rip-ссылок внутрь хвоста нет (lea — только базы массивов, они ниже target), разбор моста над bridge.exe даёт 0 H-строк (M=22586; как kernel/uva — T-E9-20). E9.2-4: массив ptplb[9] (0x48 Б) добавлен ПЕРЕД w1 — инвариант сохранён. E9.4-4b-1: скаляры развилки — инвариант хвоста внутри w1 не задет. E9.4-4b-2: скаляры dllcnt/sectcnt и массив ftplb[25] (0xC8 Б) ПЕРЕД w1 — инвариант сохранён. E9.4-4b-3: скаляр peg2h и массив gtplb[13] (0x68 Б) ПЕРЕД w1 — тот же прецедент. E9.5-1b: строки s_bbody/s_bout (+2 str) и код гварда BIG BODY/BIG OUT — хвост < 0x200, инвариант сохранён. E9.5-3b: скаляр isfg развилки calc_target (тело +0x95, хвост 0x1B6 < 0x200) — инвариант сохранён (круг T-E9-20 зелёный, M=22586 H=0).
 
 ## 4. Контроль воспроизведения
 
@@ -269,4 +269,4 @@ brick.exe  bridge_s.brick bridge_s.bin
 pegen.exe  bridge_s.bin bridge.peg bridge.exe   (== артефакт)
 ```
 
-SHA-256 артефактов: bridge.b2 — 4CE36C71…F1DB0905, bridge.brick — 6F9F7750…52BBBC67, bridge.exe — 9B4B9CAF…94CA34E1 (полные — VERIFY.md).
+SHA-256 артефактов: bridge.b2 — 94D112C3…EEC7DA73, bridge.brick — 5613E42F…DABF7918, bridge.exe — 959BE291…7D5F31B1 (полные — VERIFY.md).

@@ -97,7 +97,7 @@ SHA = {
                     "0A46EE1CF7",
     "L3-UNIVM/kernel": "9F5696178E26452D66B3F0FCC3BFDE0704D926AA12B61C9A0B351EFF51BE4799",
     "L3-UVA/uva": "32ABF177E0C01AA019E05244A0E12FEB18E13CE0A28DBFA4F59C3805802145EE",
-    "L5-BRIDGE/bridge": "9B4B9CAFF17BE155826F5F5FBE2FADCF5660C06F7157027C2555DB3994CA34E1",
+    "L5-BRIDGE/bridge": "959BE2915B89D4CC11CC4F9D69DFEEBB47FBBB4518C38283212696387D5F31B1",
 }
 # модули с .hex-листингами ATOM (E4); enc/splice ведут исходники в b2
 MODS = [m for m in SHA if m not in ("L1-ENC/enc", "L1-SPLICE/splice",
@@ -453,7 +453,7 @@ def main():
     lab_t_bridge_peg2e.run(check, kfile)   # 18h — PEG v2 эмиссия (3c-2)
     lab_t_bridge_b2f.run(check, kfile)   # 18i — b2 чужого тела (3c-3)
     lab_t_bridge_round.run(check, kpath)   # 18j — первый чужой круг (4b-5)
-    lab_t_bridge_real.run(check, kfile)    # 18k — реальный паддинг (E9.5-3a)
+    lab_t_bridge_real.run(check, kfile, kpath)  # 18k — реальный паддинг (E9.5-3a + порт 3b)
     n, m = len(PASS), len(PASS) + len(FAIL)
     print("\nИТОГ: %d/%d %s" % (n, m, "OK" if n == m else
                                "— ЕСТЬ ПРОВАЛЫ:"))
