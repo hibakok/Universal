@@ -1,6 +1,9 @@
 """lab_verify.py — батарея полной верификации репозитория (главный вход).
 
-Вход:  корень репозитория (текущая папка).
+Вход:  корень репозитория (текущая папка); CLI: без аргументов —
+         ПОЛНАЯ батарея; `--fast` — быстрое ядро для ИИ-сессий
+         (тяжёлые эмуляционные секции отложены до CI; замеры
+         сессии 96: полная ~25+ мин, ядро ~75 c — main()).
 Выход: отчёт [OK]/[FAIL] по всем проверкам; код возврата 0/1.
 Функция: автоматизировать три уровня SPEC/02 и круги DoD — полный
          каталог секций и проверок см. LAB/README.md (детальный
@@ -431,7 +434,23 @@ def _enc_rejects(m):
 
 
 def main():
-    print("=== UNIVERSAL / LAB: батарея верификации ===")
+    """Прогон батареи.
+
+    Режимы (CLI): без аргументов — ПОЛНАЯ батарея (все секции; CI и
+    приёмка этапов); `--fast` — БЫСТРОЕ ЯДРО для ИИ-сессий: все
+    дешёвые секции (SHA/PE/сценарии/оракулы/круги E4/E5/ENC + все
+    секции моста кроме 18j + UNIVM/uva/L4/проекты/якоря/RVA), а
+    тяжёлые эмуляционные секции (wall2/wall3/wallself/kernel/bridge/
+    round) пропускаются — по замерам сессии 96 на этой песочнице:
+    полная ~25+ мин, ядро ~75 с (см. FAST_SECTIONS/HEAVY_SECTIONS).
+    Оба режима обязаны быть зелёными: --fast не ослабляет проверки
+    внутри секций, а только откладывает тяжёлые до CI (полный прогон).
+    """
+    fast = "--fast" in sys.argv[1:]
+    if fast:
+        print("=== UNIVERSAL / LAB: батарея (БЫСТРОЕ ЯДРО, сессия 96) ===")
+    else:
+        print("=== UNIVERSAL / LAB: батарея верификации ===")
     t_integrity()
     t_pe_invariants()
     t_scenarios()
@@ -441,15 +460,19 @@ def main():
     lab_t_exe.run(check, kpath, kfile, kernel_host)
     lab_t_pegen2.run(check, kpath)      # секция 8d — порт PEG v2 (E9.4-4b-4)
     lab_t_wall.run(check, kpath, kfile, kernel_host)
-    lab_t_wall2.run(check, kpath, kfile, kernel_host)
-    lab_t_wall3.run(check, kpath, kfile, kernel_host)
-    lab_t_wallself.run(check, kpath, kfile, kernel_host)
+    if not fast:
+        # ТЯЖЁЛЫЕ секции (эмуляция больших корпусов; полный режим):
+        lab_t_wall2.run(check, kpath, kfile, kernel_host)
+        lab_t_wall3.run(check, kpath, kfile, kernel_host)
+        lab_t_wallself.run(check, kpath, kfile, kernel_host)
     lab_t_vm.run(check, kpath, kfile, kernel_host)
-    lab_t_kernel.run(check, kpath, kfile, kernel_host)
+    if not fast:
+        lab_t_kernel.run(check, kpath, kfile, kernel_host)
     lab_t_uva.run(check, kpath, kfile, kernel_host)
     lab_t_l4.run(check, kpath, kfile, kernel_host)
     lab_t_prj.run(check, kpath, kfile, kernel_host)
-    lab_t_bridge.run(check, kpath, kfile, kernel_host)
+    if not fast:
+        lab_t_bridge.run(check, kpath, kfile, kernel_host)
     lab_t_anchor.run(check, kfile)      # секция 18b — якоря (E9.3)
     lab_t_bridge_ff.run(check, kpath, kfile)   # 18c — FF /4 (+порт 4-4a)
     lab_t_bridge_jt.run(check, kpath, kfile)   # 18d — таблицы (+порт 4-4a)
@@ -458,12 +481,17 @@ def main():
     lab_t_bridge_peg2.run(check, kfile)   # 18g — PEG v2 (3c-1)
     lab_t_bridge_peg2e.run(check, kfile)   # 18h — PEG v2 эмиссия (3c-2)
     lab_t_bridge_b2f.run(check, kfile)   # 18i — b2 чужого тела (3c-3)
-    lab_t_bridge_round.run(check, kpath)   # 18j — первый чужой круг (4b-5)
+    if not fast:
+        lab_t_bridge_round.run(check, kpath)   # 18j — первый чужой круг (4b-5)
     lab_t_bridge_real.run(check, kfile, kpath)  # 18k — реальный паддинг (E9.5-3a + порт 3b)
     lab_t_rva.run(check, REPO)    # 18l — карточки MAP RVA == карте меток (E9.6-1)
+    if fast:
+        print("[--fast] тяжёлые секции (wall2/wall3/wallself/kernel/"
+              "bridge/round) ОТЛОЖЕНЫ до полного прогона (CI)")
     n, m = len(PASS), len(PASS) + len(FAIL)
-    print("\nИТОГ: %d/%d %s" % (n, m, "OK" if n == m else
-                               "— ЕСТЬ ПРОВАЛЫ:"))
+    mode = " (БЫСТРОЕ ЯДРО)" if fast else ""
+    print("\nИТОГ: %d/%d %s%s" % (n, m, "OK" if n == m else
+                               "— ЕСТЬ ПРОВАЛЫ:", mode))
     for f in FAIL:
         print("  FAIL:", f)
     return 0 if n == m else 1
