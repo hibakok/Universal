@@ -88,6 +88,7 @@ def main():
         V.lab_t_bridge_b2f.run(V.check, V.kfile)   # 18i — 3c-3
         V.lab_t_bridge_round.run(V.check, V.kpath)   # 18j — круг (4b-5)
         V.lab_t_bridge_real.run(V.check, V.kfile, V.kpath)   # 18k — паддинг (E9.5-3a+b)
+        V.lab_t_rva.run(V.check, V.REPO)   # 18l — карточки MAP RVA == карте меток (E9.6-1)
     elif grp == "5":
         V.lab_t_bridge.run_fixpoint(V.check, V.kpath, V.kfile,
                                    V.kernel_host)

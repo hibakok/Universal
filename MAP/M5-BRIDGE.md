@@ -33,7 +33,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL, L2) |
 | Ветвь | C — сервис/CLI |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_c.wall (RVA 120A) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_c.wall (RVA 020A) |
 | Функция | Печатает сообщение и завершает процесс с кодом |
 | Вход | msg — адрес, mlen — длина, code — код возврата |
 | Выход | mlen байт в stdout; ExitProcess(code) |
@@ -48,7 +48,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | C |
-| Файл | bridge_self_c.wall (RVA 1285) |
+| Файл | bridge_self_c.wall (RVA 0285) |
 | Функция | Пропускает argv0 командной строки (кавычки/пробелы/табы) и разделители после него |
 | Вход | глобаль cmdline (адрес буфера GetCommandLineA) |
 | Выход | индекс первого символа слова-аргумента 1; конец строки — справка и выход 2 |
@@ -63,7 +63,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | C |
-| Файл | bridge_self_c.wall (RVA 1658) |
+| Файл | bridge_self_c.wall (RVA 0658) |
 | Функция | Читает слово-аргумент (до пробела/таба/NUL) в буфер dst |
 | Вход | dst — буфер ≤ 128 байт (arg1/arg2/arg3[16]); i — позиция чтения |
 | Выход | слово + NUL в dst; длина — в глобали wlen; позиция после слова; пустое слово — справка (2); ≥ 128 байт — LONG NAME (3) |
@@ -78,7 +78,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | C |
-| Файл | bridge_self_c.wall (RVA 198F) |
+| Файл | bridge_self_c.wall (RVA 098F) |
 | Функция | Проверяет, что после трёх слов аргументов только разделители — РОВНО три аргумента CLI |
 | Вход | i — позиция после третьего слова |
 | Выход | позиция конца; постороннее слово — справка и выход 2 |
@@ -93,7 +93,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | C |
-| Файл | bridge_self_c.wall (RVA 1AD8) |
+| Файл | bridge_self_c.wall (RVA 0AD8) |
 | Функция | ANSI-имя → UTF-16LE с терминатором (для CreateFile2, LPCWSTR) |
 | Вход | dst, src — адреса; n — длина имени |
 | Выход | 2n+2 байта UTF-16LE по адресу dst; 0 |
@@ -108,7 +108,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | C |
-| Файл | bridge_self_c.wall (RVA 1C8A) |
+| Файл | bridge_self_c.wall (RVA 0C8A) |
 | Функция | Копирует n байтов с адреса src в dst с позиции k (факт-строка) |
 | Вход | dst, src — адреса; k, n — смещение/длина |
 | Выход | k+n; байты [k..k+n) буфера dst заполнены |
@@ -123,7 +123,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | C |
-| Файл | bridge_self_c.wall (RVA 1D61) |
+| Файл | bridge_self_c.wall (RVA 0D61) |
 | Функция | Десятичная запись числа v (без ведущих нулей) в dst с позиции k |
 | Вход | dst — адрес; k — позиция; v — число 0..2^31-1 |
 | Выход | k+n; n цифр по адресу dst+k |
@@ -138,7 +138,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | C |
-| Файл | bridge_self_c.wall (RVA 203E) |
+| Файл | bridge_self_c.wall (RVA 103E) |
 | Функция | 8 ЗАГЛАВНЫХ hex-цифр числа v (u32) в dst с позиции k, старшая первой |
 | Вход | dst — адрес; k — позиция; v — число 0..2^32-1 |
 | Выход | k+8; 8 цифр «0-9A-F» по адресу dst+k |
@@ -155,7 +155,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P — разбор PE |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_pe.wall (RVA 21AB) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_pe.wall (RVA 11AB) |
 | Функция | Читает LE u16 по байтовому смещению i буфера base |
 | Вход | base — адрес буфера; i — смещение |
 | Выход | значение u16 (0..65535) |
@@ -170,7 +170,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 222C) |
+| Файл | bridge_self_pe.wall (RVA 122C) |
 | Функция | Читает LE u32 по байтовому смещению i буфера base |
 | Вход | base — адрес буфера; i — смещение |
 | Выход | значение u32 (0..2^32-1) |
@@ -185,7 +185,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 234F) |
+| Файл | bridge_self_pe.wall (RVA 134F) |
 | Функция | Печатает ERR=FAMILY и завершает процесс кодом 6 — ОБЩИЙ отказ моста (E9.4-4b-1: не семейство И не чужой валидный образ) |
 | Вход | — (глобали hstdout/written готовы) |
 | Выход | 30 байт в stdout; ExitProcess(6) |
@@ -200,7 +200,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 2398) |
+| Файл | bridge_self_pe.wall (RVA 1398) |
 | Функция | Проверяет границы чтения [off, off+n) из exebuf — ПРЕДИКАТ (E9.4-4b-1: вызывающий решает — общий отказ или «не семейство») |
 | Вход | off, n — смещение/размер (знаковые) |
 | Выход | 0 — ок; 1 — за файлом (как срезка/None/struct.error оракула lab_pe) |
@@ -215,7 +215,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 2425) |
+| Файл | bridge_self_pe.wall (RVA 1425) |
 | Функция | ОБЩИЙ фронт заголовков (E9.4-4b-1: семья и чужой): файл >= 64 Б, MZ, сигнатура PE\0\0 по e_lfanew + РАСКЛАДКА полей ОТ e_lfanew (как lab_pe.parse оракула E9.4-3a): coffoff/optoff/sizopt/numsect/tbloff -> глобали; слот-0 COFF — с границей |
 | Вход | глобали exebuf/exelen |
 | Выход | 0; lfanew/coffoff/optoff/sizopt/numsect/tbloff -> глобали; нарушение — ОБЩИЙ ERR=FAMILY |
@@ -230,7 +230,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 27BC) |
+| Файл | bridge_self_pe.wall (RVA 17BC) |
 | Функция | Проверяет Machine 0x8664, NumberOfSections 1, SizeOfOptionalHeader 0xF0, Characteristics 0x22, Magic 0x020B, Subsystem 3 — ПРЕДИКАТ по ВЫЧИСЛЯЕМЫМ смещениям (E9.4-4b-1) |
 | Вход | глобали exebuf/exelen |
 | Выход | 0; нарушение — ERR=FAMILY |
@@ -245,7 +245,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 2A57) |
+| Файл | bridge_self_pe.wall (RVA 1A57) |
 | Функция | Проверяет ImageBase 0x140000000 (два dword: 0x40000000/1), SectionAlignment 0x1000, FileAlignment 0x200 — ПРЕДИКАТ (E9.4-4b-1) |
 | Вход | глобали exebuf/exelen |
 | Выход | 0; нарушение — ERR=FAMILY |
@@ -260,7 +260,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 2C52) |
+| Файл | bridge_self_pe.wall (RVA 1C52) |
 | Функция | Проверяет имя секции «.text» (8 байт), VirtualAddress 0x1000, Characteristics 0xE0000020 — ПРЕДИКАТ; читает vsize/rawsize/rawptr + codevaddr/falign/fend в глобали (E9.4-4b-1 — развилка) |
 | Вход | глобали exebuf/exelen |
 | Выход | глобали vsize/rawsize/rawptr; 0; нарушение — ERR=FAMILY |
@@ -275,7 +275,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 314C) |
+| Файл | bridge_self_pe.wall (RVA 214C) |
 | Функция | Проверяет размерные инварианты: SizeOfImage == align_up(0x1000+vsize), SizeOfHeaders == PointerToRawData (кратно 0x200), SizeOfRawData кратно 0x200, размер файла == headers+raw; точка входа в [0x1000, 0x1000+vsize) (0x1200 легальна) — entryrva в глобаль — ПРЕДИКАТ (E9.4-4b-1) |
 | Вход | глобали exebuf/exelen/vsize/rawsize/rawptr |
 | Выход | глобаль entryrva; 0; нарушение — ERR=FAMILY |
@@ -290,7 +290,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 347B) |
+| Файл | bridge_self_pe.wall (RVA 247B) |
 | Функция | Проверяет, что тело секции не пустое и не из одних нулей (первый ненулевой байт в [rawptr, rawptr+rawsize)) — ПРЕДИКАТ (E9.4-4b-1) |
 | Вход | глобали exebuf/rawsize/rawptr |
 | Выход | 0; нарушение — ERR=FAMILY |
@@ -305,7 +305,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pe.wall (RVA 35A3) |
+| Файл | bridge_self_pe.wall (RVA 25A3) |
 | Функция | Разбирает DOS-заглушку: префикс «Universal L0 » (13 байт с 0x40), игла «. No DOS support.» (16 байт, первый полный матч в [0x40+13, 0x80-16]); имя = байты между ними — длина 1..31, без пробельных байтов 09-0D/1C-1F/20/85/A0 (как .isspace оракула); modlen в глобаль — ПРЕДИКАТ (E9.4-4b-1) |
 | Вход | глобали exebuf/exelen |
 | Выход | глобаль modlen; 0; нарушение — ERR=FAMILY |
@@ -320,7 +320,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pi.wall (RVA 3A2F) — разрез pe по лимиту 500 (E9.4-4b-1) |
+| Файл | bridge_self_pi.wall (RVA 2A2F) — разрез pe по лимиту 500 (E9.4-4b-1) |
 | Функция | Переводит RVA тела (0x1000+) в файловое смещение (тело лежит с rawptr) |
 | Вход | rva — RVA (u32) |
 | Выход | файловое смещение rva-0x1000+rawptr (знаковое) |
@@ -335,7 +335,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pi.wall (RVA 3A71) — разрез pe по лимиту 500 (E9.4-4b-1) |
+| Файл | bridge_self_pi.wall (RVA 2C78) — разрез pe по лимиту 500 (E9.4-4b-1) |
 | Функция | Проходит дескрипторы IDT (DD[1]): размер ≥ 40; дескриптор 1 — в файле и ненулевой (oft @+0, name_rva @+12, ft @+16); дескриптор 2 — терминатор (20 нулей ИЛИ за файлом); хвост: INT (oft) либо IAT (ft) → глобаль thunk; файловое смещение имени DLL → глобаль dllfile |
 | Вход | глобали exebuf/exelen/rawptr |
 | Выход | глобали thunk/dllfile; 0; нарушение — ERR=FAMILY |
@@ -350,7 +350,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pi.wall (RVA 3F41) — разрез pe по лимиту 500 (E9.4-4b-1) |
+| Файл | bridge_self_pi.wall (RVA 3148) — разрез pe по лимиту 500 (E9.4-4b-1) |
 | Функция | Длина C-строки @ off (до NUL); quirk оракула: строка без NUL обрезается до len-1 (data[off:-1] у lab_pe) |
 | Вход | off — смещение (0 ≤ off < exelen; вне файла фильтрует K5-P015) |
 | Выход | длина строки (≥ 0) |
@@ -365,7 +365,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pi.wall (RVA 4020) — разрез pe по лимиту 500 (E9.4-4b-1) |
+| Файл | bridge_self_pi.wall (RVA 3227) — разрез pe по лимиту 500 (E9.4-4b-1) |
 | Функция | Проверяет имя DLL == kernel32.dll без учёта регистра: вне файла — отказ (как «?» оракула); длина 12; байты (| 32) равны образцу |
 | Вход | глобали exebuf/exelen/dllfile |
 | Выход | 0; нарушение — ERR=FAMILY |
@@ -380,7 +380,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pi.wall (RVA 41A7) — разрез pe по лимиту 500 (E9.4-4b-1) |
+| Файл | bridge_self_pi.wall (RVA 33AE) — разрез pe по лимиту 500 (E9.4-4b-1) |
 | Функция | Считает функции: записи по 8 байт с файлового смещения rva_off(thunk); терминатор — 8 нулей или за файлом; чётность hint-RVA (младший бит первого байта) — нечётное: отказ; impn в глобаль |
 | Вход | глобали exebuf/exelen/thunk/rawptr |
 | Выход | глобаль impn; 0; нечётный hint — ERR=FAMILY |
@@ -395,7 +395,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P |
-| Файл | bridge_self_pi.wall (RVA 45FB) — разрез pe по лимиту 500 (E9.4-4b-1) |
+| Файл | bridge_self_pi.wall (RVA 3802) — разрез pe по лимиту 500 (E9.4-4b-1) |
 | Функция | Собирает факт-строку «U-L5-BRIDGE MODULE=<имя> ENTRY=<hex8> VSIZE=<hex8> RAW=<hex8> IMP=<dec> INS=<dec> TARGET=<hex8> BSS=<hex8>\r\n» в factbuf (имя — байты exebuf[77..77+modlen); INS/TARGET/BSS — глобали спуска ветви W) и пишет её в stdout одним WriteFile |
 | Вход | глобали exebuf/modlen/entryrva/vsize/rawsize/impn/inscount/target/bss |
 | Выход | ≤ 152 байт в stdout; 0 |
@@ -412,7 +412,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P — развилка «семья | чужой» |
-| Файл | bridge_self_pi.wall (RVA 4422) |
+| Файл | bridge_self_pi.wall (RVA 3629) |
 | Функция | СЕМЕЙНАЯ ЦЕПОЧКА-ПРЕДИКАТ: opt -> base -> sect -> size -> body -> заглушка -> импорты (как E9.2-1); 0 = образ семейства, 1 = нет (без выхода — решает развилка main) |
 | Вход | глобали exebuf/exelen/lfanew/coffoff/optoff/tbloff (K5-P005) |
 | Выход | 0 — семейство; 1 — не семейство (main -> K5-P019) |
@@ -427,7 +427,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P — ЧУЖОЙ ПУТЬ (часть 3) |
-| Файл | bridge_self_pf.wall (RVA 4BB5) |
+| Файл | bridge_self_pf.wall (RVA 3DBC) |
 | Функция | ПОРТ parse_foreign оракула (E9.4-3b, порядок SPEC/15 п. 10): чтения оракула покрывают [optoff, optoff+0xD8) (guard — как struct.error разбора) -> Machine 0x8664 + Magic 0x020B -> FileAlignment СТЕПЕНЬ 2 -> секция кода ПО ТОЧКЕ ВХОДА (первый слот [vaddr, vaddr+vsize); слот 0 в файле, слоты за файлом обрывают таблицу) -> EXECUTE 0x20000000 -> файл покрывает raw -> тело не нулевое -> вход в raw-части |
 | Вход | глобали exebuf/exelen/lfanew/coffoff/optoff/numsect/tbloff (K5-P005) |
 | Выход | 0; глобали спуска от СЕКЦИИ КОДА: vsize/rawsize/rawptr/entryrva/codevaddr/falign/fend/fsect; отказ — ERR=FAMILY (код 6) |
@@ -442,7 +442,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | P — ЧУЖОЙ ПУТЬ (часть 3) |
-| Файл | bridge_self_pf.wall (RVA 5265) |
+| Файл | bridge_self_pf.wall (RVA 446C) |
 | Функция | ЧУЖАЯ факт-строка «U-L5-BRIDGE FOREIGN=1 SECT=<i> ENTRY=<hex8> VSIZE=<hex8> RAW=<hex8> INS=<dec> TARGET=<hex8> BSS=<hex8> M=<dec> H=<dec>» (M=/H= — ВЫХОД эмиссии E9.4-4b-2: глобали mcount/hcount) — в factbuf (базовые s_f2..s_f8/s_f9/ s_fa), одним WriteFile; факты == parse_foreign оракула |
 | Вход | глобали fsect/entryrva/vsize/rawsize/inscount/target/bss |
 | Выход | строка в stdout; возврат 0 |

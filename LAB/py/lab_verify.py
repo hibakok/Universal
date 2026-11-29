@@ -33,6 +33,10 @@
      (T-E9-34, E9.5-3a: развилка SPEC/15 п. 7 «вилка raw>bss» —
      образы mingw/MSVC с хвостом 0xCC; оракул принимает, круг ==
      образу, нейтральность семьи/крафтов 3a/3b).
+  12) lab_t_rva — секция 18l: КАРТОЧКИ MAP RVA == КАРТЕ МЕТОК
+     (T-E9-35, E9.6-1: дрейф RVA карточек M5-BRIDGE* против
+     bridge.brick — защита документации при пересборках моста;
+     чистый Python без эмуляции, группа 4).
 """
 import hashlib
 import os
@@ -70,11 +74,13 @@ import lab_t_bridge_peg2e
 import lab_t_bridge_b2f
 import lab_t_bridge_round
 import lab_t_bridge_real
+import lab_t_rva
 import lab_t_pegen2
 import lab_x86
 
 KERNEL = os.path.join(os.path.dirname(os.path.dirname(
     os.path.dirname(os.path.abspath(__file__)))), "KERNEL")
+REPO = os.path.dirname(KERNEL)   # корень репозитория (MAP/ для секции 18l)
 
 # Эталоны SHA-256 (KERNEL/*/VERIFY.md, актуальны после E5a)
 SHA = {
@@ -454,6 +460,7 @@ def main():
     lab_t_bridge_b2f.run(check, kfile)   # 18i — b2 чужого тела (3c-3)
     lab_t_bridge_round.run(check, kpath)   # 18j — первый чужой круг (4b-5)
     lab_t_bridge_real.run(check, kfile, kpath)  # 18k — реальный паддинг (E9.5-3a + порт 3b)
+    lab_t_rva.run(check, REPO)    # 18l — карточки MAP RVA == карте меток (E9.6-1)
     n, m = len(PASS), len(PASS) + len(FAIL)
     print("\nИТОГ: %d/%d %s" % (n, m, "OK" if n == m else
                                "— ЕСТЬ ПРОВАЛЫ:"))

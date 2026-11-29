@@ -28,7 +28,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | L — метки/семантика |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_l.wall (RVA A1F8) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_l.wall (RVA CA4C) |
 | Функция | Перечитать записи таблицы thunk (INT/IAT, счёт impn) → кучи hhrv/hno/hnl: маскированный u64 записи, файловое смещение имени (rva_file ПО ВСЕМ СЕКЦИЯМ — E9.4-4b-2: чужие импорты вне тела секции кода; для семьи == rva_off), длина имени |
 | Вход | глобали thunk (RVA таблицы), impn, exebuf/exelen/rawptr |
 | Выход | hhrv[k] (0..2^63-1 — бит 63 снят), hno[k] (файловое смещение hint-RVA+2; -1 = вне файла → имя «?»), hnl[k] (quirk C-строки cstr_len) |
@@ -48,7 +48,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA A69B) |
+| Файл | bridge_self_l.wall (RVA CEBB) |
 | Функция | Имя функции k → блоб snam: «iat_» + san (NUL-терминал); san == _san оракула: ASCII цифра/буква в нижнем регистре, прочее «_», обрезка 59, пусто → «f» |
 | Вход | k; глобали hno/hnl (K5-L001), snam/snlen |
 | Выход | noffs[k] = старт имени в блобе; блоб дописан |
@@ -63,7 +63,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA AB40) |
+| Файл | bridge_self_l.wall (RVA D360) |
 | Функция | Базовые смещения структур импорта (от начала тела: RVA минус codevaddr — base E9.4-4b-2): iatoff (ft @+16 дескриптора 1), nameoff (@+12), idtoff (DD[1] @optoff+0x78), intoff (oft, иначе ft — как thunk); дескриптор — по rva_file (для семьи == rva_off); НЕТ дескриптора (вне отображения/за файлом) — все -1 → impbad (сырые байты) |
 | Вход | глобали exebuf, thunk |
 | Выход | глобали iatoff/intoff/nameoff/idtoff |
@@ -78,7 +78,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA AC9E) |
+| Файл | bridge_self_l.wall (RVA D593) |
 | Функция | Метки импорта (iat_ слоты — присвоение; d* — setdefault; hint-смещения — RVA минус codevaddr — E9.4-4b-2) + known-массив RVA-ссылок DD; ПРАВИЛО ПРЕДСТАВИМОСТИ: метка НЕ создаётся строго внутри выжившей инструкции (sstate == 2); границы — как оракул (иначе impbad=1 — сырые байты) |
 | Вход | глобали iatoff/intoff/nameoff, hhrv (K5-L001), impn, target, sstate (K5-L005) |
 | Выход | labmap (1 = d*, 3 = iat_), knownoff[0..kn), impbad |
@@ -93,7 +93,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA DC5F) |
+| Файл | bridge_self_l.wall (RVA DD00) |
 | Функция | Карта выживших sstate по сдампу sdump: 0 пусто, 1 старт выжившей, 2 строго внутри (правила представимости меток и приёмки семантики) |
 | Вход | глобали sdump/inscount/lenmap (ветвь W) |
 | Выход | куча sstate 1048577 Б (1 МиБ + 1 — E9.5-1b, как карты спуска W) |
@@ -108,7 +108,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA B5F5) |
+| Файл | bridge_self_l.wall (RVA DEEA) |
 | Функция | Кандидат семантической строки (off, kind, h) в semrows (тройки qword); совпадение off — ЗАМЕНА (семантика словаря оракула) |
 | Вход | off (смещение тела), kind (1 = DD, 2 = DQ), h (idtoff | смещение hint-структуры | -1 терминатор) |
 | Выход | semrows/semcnt |
@@ -123,7 +123,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA B89E) |
+| Файл | bridge_self_l.wall (RVA E193) |
 | Функция | Таблица твонок @ base (IAT/INT): валидность — запись k < impn равна маскированному hint-RVA_k И метка hint-смещения (RVA минус codevaddr — E9.4-4b-2) создана, терминатор нулевой; валидна — по строке-кандидату DQ на запись |
 | Вход | base; глобали hhrv/labmap/impn/exebuf/rawptr |
 | Выход | кандидаты в semrows (K5-L006) |
@@ -138,7 +138,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA BCD2) |
+| Файл | bridge_self_l.wall (RVA E5C7) |
 | Функция | Дескриптор IDT @ idtoff — кандидат DD (5 значений по известным RVA); граница [0, target] |
 | Вход | глобали idtoff, target |
 | Выход | кандидат в semrows |
@@ -153,7 +153,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA BD74) |
+| Файл | bridge_self_l.wall (RVA E669) |
 | Функция | Приёмка кандидатов семантики: вставочная сортировка по off, затем линейно — конфликт (выжившая инструкция / принятая строка / МЕТКА СТРОГО ВНУТРИ диапазона) → кандидат отпадает (сырые байты); принятые уплотняются + semstate (1 старт / 2 внутри) |
 | Вход | semrows/semcnt, sstate (K5-L005), labmap (K5-L004) |
 | Выход | semrows[0..semacc), semstate |
@@ -168,7 +168,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA C7C5) |
+| Файл | bridge_self_l.wall (RVA F0BA) |
 | Функция | Метки l*/d* по операндам выживших (повторный decode): цели переходов (вид 4) и rip-ссылки (mripon при операнде-памяти); $base (-4096), вне [0, target) и уже меченные пропускаются; l* — старт выжившей/строки семантики, d* — свободное данное; строго внутри — метка невозможна |
 | Вход | sdump/inscount, decode_ins (K5-D013) с операндами da*/om*, labmap/sstate/semstate |
 | Выход | labmap (2 = l*, 1 = d*) |
@@ -183,7 +183,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l2.wall (RVA CB5A) |
+| Файл | bridge_self_l2.wall (RVA F44F) |
 | Функция | СТРОЧНЫЙ hex без ведущих нулей (имена l*/d*: «l%x»/«d%x» оракула) |
 | Вход | v >= 0 |
 | Выход | символы в outbuf (app_ch) |
@@ -198,7 +198,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l2.wall (RVA CE05) |
+| Файл | bridge_self_l2.wall (RVA F6FA) |
 | Функция | Имя метки @ off по labmap (RVA = off + codevaddr — E9.4-4b-2: «l%x»/(off + base) оракула): d* («d»+hex строчный), l* («l»+hex), iat_ (блоб snam — индекс (off-iatoff)/8) |
 | Вход | off; глобали labmap/iatoff/snam/noffs |
 | Выход | символы в outbuf |
@@ -213,7 +213,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l2.wall (RVA CFFC) |
+| Файл | bridge_self_l2.wall (RVA F8F1) |
 | Функция | Строка разреза «:имя ; @смещ4» |
 | Вход | off; глобали labmap |
 | Выход | строка в outbuf + LF |
@@ -228,7 +228,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l2.wall (RVA D0AC) |
+| Файл | bridge_self_l2.wall (RVA F9A1) |
 | Функция | Значение dword v → «$имя» (RVA метки из knownoff: смещение + codevaddr — E9.4-4b-2) | ЗАГЛАВНЫЙ hex (как _dollar/_hx оракула) |
 | Вход | v; глобали knownoff/kn |
 | Выход | символы в outbuf |
@@ -243,7 +243,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l2.wall (RVA D1C1) |
+| Файл | bridge_self_l2.wall (RVA FAB6) |
 | Функция | Строка семантики semrows[i]: DD — 5 значений дескриптора IDT (через пробел, $ссылки/hex), DQ — «$имя» hint-структуры | «0» (терминатор); хвост « ; @смещ4» |
 | Вход | i; semrows |
 | Выход | строка в outbuf + LF |
@@ -258,7 +258,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l.wall (RVA FD7E) |
+| Файл | bridge_self_l.wall (RVA FE1F) |
 | Функция | Сборка всех карт режима H: кучи (labmap/semstate 1048577 Б — 1 МиБ + 1, E9.5-1b, как карты спуска W; knownoff/noffs/snam/semrows по impn) + sstate + импорты (записи/имена/базы/метки/known) + семантика (кандидаты DD/DQ → приёмка) + метки операндов |
 | Вход | глобали спуска/PE (sdump, impn, thunk, target, exelen, rawptr) |
 | Выход | labmap/sstate/semstate/semrows/semacc, snam/noffs, knownoff/kn, impbad |
@@ -273,7 +273,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 |
 | Ветвь | L |
-| Файл | bridge_self_l2.wall (RVA 1018B) |
+| Файл | bridge_self_l2.wall (RVA 1022C) |
 | Функция | ДРАЙВЕР эмиссии тела b2 (режим "H"; isf — E9.4-4b-2: шапка семейная tplb/модуль | ЧУЖАЯ ftplb/факты, тело прохода — ОБЩЕЕ): шапка + линейный проход [0, target) по разрезам (метка → семантика DD/DQ → H-строка выжившей → данные DZ/DB до следующего события; поиск события вперёд — каждый байт ≤ 2 раз) + outmem GlobalAlloc 16777216 (16 МиБ — E9.5-1b; гвард app_ch — BIG OUT 10) + запись <выход>.b2 (коды 8/9) |
 | Вход | nlen2 (длина пути выхода); глобали карт (K5-L016), target/bss/modlen/exebuf |
 | Выход | файл <выход>.b2 == оракулу emit_b2(mode="H") |

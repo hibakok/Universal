@@ -34,7 +34,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | M — M-строки |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_m.wall (RVA E194) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_m.wall (RVA 10B32) |
 | Функция | Байт в буфер кодировки mbuf (счёт mblen) — сборка фиксированных байтов кодировки enc |
 | Вход | b (байт 0..255) |
 | Выход | mbuf[mblen] = b; mblen + 1 |
@@ -53,7 +53,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA E1FF) |
+| Файл | bridge_self_m.wall (RVA 10B9D) |
 | Функция | DWORD v LittleEndian в mbuf (imm32/disp32); отрицательные — битовый образ (v & 255 и сдвиги дают байты дополнения) |
 | Вход | v (знаковое/беззнаковое dword) |
 | Выход | 4 байта в mbuf |
@@ -68,7 +68,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA E2FA) |
+| Файл | bridge_self_m.wall (RVA 10C98) |
 | Функция | REX-префикс по аргументам-ЗНАЧЕНИЯМ (== _rex оракула): w — РАЗМЕР операнда (REX.W при 64), r/x/b — КОДЫ регистров (бит при >= 8; -1 «нет» — 0); v = 0 → префикса нет |
 | Вход | w, r, x, b |
 | Выход | mbuf: 0x40+v при v != 0 |
@@ -83,7 +83,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA E461) |
+| Файл | bridge_self_m.wall (RVA 10DFF) |
 | Функция | modrm+SIB+disp операнда-памяти (глобали om* от decode_ins) — == _enc_mem оракула lab_enc: regv — поле reg; rip → modrm 05+regv<<3 и СЛОТ (mslot/mslotz=4/mslof=omrip); SIB при индексе или базе&7 == 4; mod по disp (0 — без хвоста, КРОМЕ rbp/r13 → байт 0; ±127 — disp8; иначе disp32) |
 | Вход | regv (0..7); глобали omidx/ombase/omdisp/mripon/omrip |
 | Выход | mbuf: modrm [sib] [disp]; mslot/mslotz/mslof при rip |
@@ -98,7 +98,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA E915) |
+| Файл | bridge_self_m.wall (RVA 112B3) |
 | Функция | СВЕРКА mbuf с байтами инструкции @ lo — == _template оракула: без слота — mblen == dlen и побайтовое равенство; со слотом — слот ПОСЛЕДНИЙ (mblen == mslot; mslot+mslotz == dlen), фиксированные байты равны телу, значение слота из ТЕЛА (знаковое, 1/4 Б — rel8/rel32) == mslof − конец слота |
 | Вход | lo (смещение тела); глобали mbuf/mblen/mslot/mslotz/mslof/dlen/rawptr |
 | Выход | 0 = enc воспроизводит ТОЧНО (M-строка!), 1 = H-фолбэк |
@@ -113,7 +113,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA ECF9) |
+| Файл | bridge_self_m.wall (RVA 11697) |
 | Функция | Слово размера («byte », «word », «dword », «qword » — с пробелом, KW оракула) в вывод — префикс операнда-памяти при imm-операнде или movzx |
 | Вход | size (8/16/32/64) |
 | Выход | текст в outbuf (app_name блоба s_kw) |
@@ -128,7 +128,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA EE66) |
+| Файл | bridge_self_m.wall (RVA 11804) |
 | Функция | «$имя» в вывод (+ «:1» при rsh8 != 0 — короткая форма jmp/jcc): $base (смещение -4096) или имя метки off по labmap (emit_labname ветви L) |
 | Вход | off (смещение цели или -4096), rsh8 (0/1) |
 | Выход | текст в outbuf |
@@ -143,7 +143,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA EF86) |
+| Файл | bridge_self_m.wall (RVA 11924) |
 | Функция | Рендер операнда-памяти слота slot (kw != 0 — слово размера по daXs) — == _mem оракула: [rip+$имя] (метка по labmap; $base — RVA 0) или [base+idx±disp] (имена r64; масштаб ТОЛЬКО 1; disp 0 — пусто, < 0 — «-hex», > 0 — «+hex») |
 | Вход | slot (1/2), kw (0/1); глобали daXs, mripon/omrip/omscale/ombase/omidx/omdisp |
 | Выход | текст в outbuf; 1 = не-представима (масштаб, нет базы, нет метки rip) → H |
@@ -158,7 +158,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m.wall (RVA F357) |
+| Файл | bridge_self_m.wall (RVA 11CF5) |
 | Функция | Рендер ОДНОГО операнда слота slot: рег (имя по таблицам ветви E; 16 бит → H — вне канона enc), imm (вид 3 — знаковый ЗАГЛАВНЫЙ hex), счётчик (вид 6 — hex), cl (вид 5), память (вид 2 — K5-M008 с kw); виды 4 (цель) и 7 (imm64) → H (цели — только кодировщики переходов; imm64 enc не воспроизводит) |
 | Вход | slot, kw; глобали daXk/daXr/daXs/daXv |
 | Выход | текст в outbuf; 0/1 |
@@ -173,7 +173,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_m2.wall (RVA F5E6) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_m2.wall (RVA 11F84) |
 | Функция | SIMPLE-семейство без операндов — == SIMPLE оракула: cdqe [48 98], cqo [48 99], ret [C3], int3 [CC]; cdq — НЕ в SIMPLE → 1 (H) |
 | Вход | глобали dname |
 | Выход | mbuf; 0/1 |
@@ -188,7 +188,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA FDC7) |
+| Файл | bridge_self_m2.wall (RVA 120D7) |
 | Функция | jmp ПРЯМОЙ — == _enc_jmp: цель da1v ($base = -4096 или метка labmap; нет → H); короткая форма (dlen 2): EB + слот 1 Б, длинная: E9 + слот 4 Б; рендер «$имя(:1)»; E9.4-4a: ГВАРД da1k != 4 — отказ ДО чтения da1v (косвенный FF /4 — вне канона enc → H-фолбэк, как _mtext оракула; у косвенных da1v НЕ задан — чтение устаревшего значения может выйти за labmap) |
 | Вход | глобали da1k/da1v/dlen/labmap |
 | Выход | текст + mbuf + mslot/mslotz/mslof; 0/1 |
@@ -203,7 +203,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA F8D3) |
+| Файл | bridge_self_m2.wall (RVA 122A2) |
 | Функция | jcc — == _enc_jcc: цель как у jmp; короткая (dlen 2): 70+cc + слот 1 Б, длинная: 0F 80+cc + слот 4 Б (cc = dcc) |
 | Вход | глобали da1v/dlen/dcc/labmap |
 | Выход | текст + mbuf + слот; 0/1 |
@@ -218,7 +218,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA FAAB) |
+| Файл | bridge_self_m2.wall (RVA 1247A) |
 | Функция | call — == _enc_call: E8 + $метка (слот 4; $base НЕВОЗМОЖЕН — оракул не отображает); FF 15 + [rip+$имя] (слот 4; $base допустим — через память); прочее (рег/память без rip) → H |
 | Вход | глобали da1k/da1v/mripon/omrip/labmap |
 | Выход | текст + mbuf + слот; 0/1 |
@@ -233,7 +233,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA FCFC) |
+| Файл | bridge_self_m2.wall (RVA 126CB) |
 | Функция | movzx — == _enc_movzx: r32/r64 ← r8 (REX.RB 0F B6 /r mod 3) или mem 8/16 (0F B6/B7 + память с kw «byte/word»; REX.RXB, БЕЗ W) |
 | Вход | глобали da1k/da1s/da1r, da2k/da2s/da2r, om* |
 | Выход | текст + mbuf; 0/1 |
@@ -248,7 +248,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA 1022F) |
+| Файл | bridge_self_m2.wall (RVA 12BFE) |
 | Функция | push/pop r64 — == _enc_stack: 50/58+код&7 + REX.B (БЕЗ W) |
 | Вход | глобали dname/da1k/da1s/da1r |
 | Выход | текст + mbuf; 0/1 |
@@ -263,7 +263,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA 103F0) |
+| Файл | bridge_self_m2.wall (RVA 12DBF) |
 | Функция | test r,r — == _enc_test: размеры равны, не 16; 84/85 + REX.WRB (modrm: src в поле reg) |
 | Вход | глобали da1k/da2k/da1s/da1r/da2r |
 | Выход | текст + mbuf; 0/1 |
@@ -278,7 +278,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA 106CB) |
+| Файл | bridge_self_m2.wall (RVA 1309A) |
 | Функция | lea r32/r64, mem — == _enc_lea: 8D + REX.RXB; память БЕЗ kw (размер не входит в текст оракула — «адресный» размер) |
 | Вход | глобали da1k/da1s/da1r, da2k, om* |
 | Выход | текст + mbuf (+ слот rip); 0/1 |
@@ -293,7 +293,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA 10914) |
+| Файл | bridge_self_m2.wall (RVA 132E3) |
 | Функция | imul r64,r64 — == _enc_imul (lab_enc_isa): REX.WRB 0F AF /r mod 3 (reg-поле — приёмник) |
 | Вход | глобали da1k/da2k/da1s/da2s/da1r/da2r |
 | Выход | текст + mbuf; 0/1 |
@@ -308,7 +308,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA 10BCB) |
+| Файл | bridge_self_m2.wall (RVA 1359A) |
 | Функция | Сдвиги rol/shl/shr/sar — == _enc_shift: ext 0/4/5/7 по dname; r, счётчик (C0/C1 + imm8; REX.WB) или r, cl (D2/D3); приёмник — только рег (не 16) |
 | Вход | глобали dname/da1k/da1s/da1r/da2k/da2v |
 | Выход | текст + mbuf; 0/1 |
@@ -323,7 +323,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA 111A4) |
+| Файл | bridge_self_m2.wall (RVA 13B73) |
 | Функция | neg (F7 /3) / idiv (F7 /7) — == _enc_f7: r32/r64, REX.WB |
 | Вход | глобали dname/da1k/da1s/da1r |
 | Выход | текст + mbuf; 0/1 |
@@ -338,7 +338,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m2.wall (RVA 11396) |
+| Файл | bridge_self_m2.wall (RVA 13D65) |
 | Функция | inc (FF /0) / dec (FF /1) — == _enc_ff: r32/r64, REX.WB |
 | Вход | глобали dname/da1k/da1s/da1r |
 | Выход | текст + mbuf; 0/1 |
@@ -353,7 +353,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_m3.wall (RVA 11588) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_m3.wall (RVA 13F57) |
 | Функция | Базовый опкод ALU-семейства по dname (ALU оракула): add 00 / or 08 / and 20 / sub 28 / xor 30 / cmp 38 |
 | Вход | глобали dname |
 | Выход | base (0/8/32/40/48/56) |
@@ -368,7 +368,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m3.wall (RVA 11694) |
+| Файл | bridge_self_m3.wall (RVA 14063) |
 | Функция | /ext ALU-семейства по dname (группы 80/83/81 и modrm): add 0 / or 1 / and 4 / sub 5 / xor 6 / cmp 7 |
 | Вход | глобали dname |
 | Выход | ext (0/1/4/5/6/7) |
@@ -383,7 +383,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m3.wall (RVA 117A0) |
+| Файл | bridge_self_m3.wall (RVA 1416F) |
 | Функция | Форма группы imm по значению и размеру приёмника — == _alu_imm: размер 8 → 80 + imm8 (диапазон -80..FF); иначе s8 → 83 + imm8; иначе 81 + imm32 (при 64 — не шире int32); глобали mopc/mis8 |
 | Вход | v, size8, size64 (0/1) |
 | Выход | mopc (128/131/129), mis8 (1/0); 0/1 (1 = вне диапазона → H) |
@@ -402,7 +402,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m3.wall (RVA 11937) |
+| Файл | bridge_self_m3.wall (RVA 14306) |
 | Функция | add/or/and/sub/xor/cmp — == _enc_alu по парам операндов: r,r (base(+1) /r REX.WRB); r,i (80/83/81 /ext REX.WB); r,m (base(+2/+3) REX.RXB); m,r (base(+1) REX.RXB); m,i (группа /ext, kw по размеру mem, rip+imm → H, REX.XB) |
 | Вход | глобали da1k/da2k/da1s/da2s/da1r/da2r/da2v, om* |
 | Выход | текст + mbuf (+ imm); 0/1 |
@@ -417,7 +417,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m3.wall (RVA 12705) |
+| Файл | bridge_self_m3.wall (RVA 150D4) |
 | Функция | mov — == _enc_mov по парам: r,r (88/89); r,i8 (B0+r); r,i32 (B8+r); r64,i32 (48+b C7 C0+r — знакорасширение); r,m (8A/8B); m,r (88/89); m,i (C6/C7 с kw, rip+imm → H); imm64 (вид 7) и 16-бит → H |
 | Вход | глобали da1k/da2k/da1s/da2s/da1r/da2r/da2v, om* |
 | Выход | текст + mbuf (+ imm); 0/1 |
@@ -432,7 +432,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_m4.wall (RVA 13918) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_m4.wall (RVA 162E7) |
 | Функция | Диспетчер тела M-строки по dname (ид блоба s_mn; 0 = jcc — имя «j»+условие s_cc): имя мнемоники в вывод (без операндов — без пробела; cdq → сразу H — нет в SIMPLE), затем кодировщик семейства (рендер « оп1[, оп2]» + кодировка mbuf); сброс mblen/mslot |
 | Вход | глобали dname/dcc (от decode_ins) |
 | Выход | текст + mbuf; 0/1 |
@@ -451,7 +451,7 @@ M-строк канона моста M5-BRIDGE (продолжение MAP/M5-BR
 |---|---|
 | Слой | L5 |
 | Ветвь | M |
-| Файл | bridge_self_m4.wall (RVA 140DF) |
+| Файл | bridge_self_m4.wall (RVA 16AAE) |
 | Функция | ДРАЙВЕР M-строки выжившей @ lo: decode_ins → «M » (s_ml) → m_body → СВЕРКА m_cmp(lo) → хвост « ; @смещ4\n» (s_at/out_hex4m — как разрезы L) → mcount+1; провал любой стадии — ОТКАТ outcur к save и 1 (вызывающий emit_body зовёт emit_h — H-фолбэк: H-строка — те же байты, SPEC/15 п. 5) |
 | Вход | lo; глобали outbuf/outcur; decode-глобали |
 | Выход | 0 = M-строка записана; 1 = H-фолбэк; mcount |

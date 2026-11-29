@@ -20,7 +20,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D — декодер |
-| Файл | KERNEL/L5-BRIDGE/bridge_self_d.wall (RVA 41AF) |
+| Файл | KERNEL/L5-BRIDGE/bridge_self_d.wall (RVA 4F3E) |
 | Функция | Читает байт файла по смещению off с границей (как IndexError оракула — сбой декодирования) |
 | Вход | off — файловое смещение (знаковое) |
 | Выход | байт 0..255; -1 — вне файла |
@@ -35,7 +35,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 4240) |
+| Файл | bridge_self_d.wall (RVA 4FCF) |
 | Функция | Знаковое расширение байта @ pos (границу проверил вызывающий) |
 | Вход | pos — файловое смещение байта |
 | Выход | значение -128..127 |
@@ -50,7 +50,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 42B7) |
+| Файл | bridge_self_d.wall (RVA 5046) |
 | Функция | Знаковое расширение dword @ pos (2^32 выражается 16777216*256 — литерали WALL ≤ 2147483647) |
 | Вход | pos — файловое смещение dword |
 | Выход | значение -2^31..2^31-1 |
@@ -65,7 +65,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 45F6) |
+| Файл | bridge_self_d.wall (RVA 5385) |
 | Функция | ПОЛНЫЙ разбор modrm (+SIB, +disp) с файлового смещения pos (E9.2-3a; длины == modrm_skip E9.2-2 == _modrm оракула): mod=3 — операнд-регистр (mkind=0, mrreg = rm+REX.B); иначе память (mkind=1): ombase/omidx (-1 нет; SIB индекс 4 без REX.X — нет, с REX.X — r12), omscale (1/2/4/8), omdisp (знаковое; SIB mod=00&база=5 — БЕЗзнаковый disp32 без базы), rip-rel (rm=101&mod=0: mripon=1, mrdip = знаковый disp32; цель = конец инструкции + mrdip — считает K5-D013); каждый хвост проверяется до продвижения; mreg — поле reg с REX.R (0..15, группам); omsize — размер операнда rm |
 | Вход | pos — смещение modrm; rex — байт REX (0 нет); opsize — размер операнда rm |
 | Выход | 0; 1 — за границей файла; глобали mpos/mreg/mkind/mrreg/om* |
@@ -80,7 +80,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 5321) |
+| Файл | bridge_self_d.wall (RVA 60B0) |
 | Функция | 0F-опкоды: 80..8F — jcc rel32 (dtgt = конец + rel, класс 3, dcc = условие, операнд-цель); B6/B7 — movzx (reg размера W, память src 8/16) и AF — imul (reg, mem размера W) — modrm_read; прочее — отказ (как UnknownOpcode) |
 | Вход | pos — смещение после 0F; rex; w — REX.W |
 | Выход | 0; 1 — отказ; глобали dpos/dcls/dtgt + операнды da1*/da2*/dcc/dname |
@@ -95,7 +95,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 57CA) |
+| Файл | bridge_self_d.wall (RVA 6559) |
 | Функция | ALU 00..3D (E9.2-3a — с операндами): r/m-формы (base 00/08/20/28/30/38 и (b&7)<4 — modrm_read; операнды (rm, reg), при бите d (b&2) — (reg, rm); размер 8 при (b&1)==0), короткие AL,imm8 (04/0C/24/2C/3C: (al, imm8)) и eAX,imm32 (05/0D/25/2D/35/3D: (eAX, imm32; при W — знакорасширение s32)) — множества байтов ТОЧНО как decode оракула; имя — alu_id; класс 0 |
 | Вход | pos — смещение после опкода; rex; w — REX.W; b — опкод |
 | Выход | 0; 1 — отказ; глобали dpos + операнды da1*/da2*/dname/dargc |
@@ -110,7 +110,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 5CEB) |
+| Файл | bridge_self_d.wall (RVA 6A7A) |
 | Функция | modrm-без-imm (E9.2-3a — с операндами): test 84/85 — (rm, reg); mov 88/89 — (rm, reg), 8A/8B — (reg, rm); lea 8D — (reg размера W, память с «адресным» размером 64); размер 8 у 84/88/8A, иначе по W; класс 0 |
 | Вход | pos; rex; w; b |
 | Выход | 0; 1 — отказ; глобали dpos + операнды |
@@ -125,7 +125,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d2.wall (RVA 60D2) |
+| Файл | bridge_self_d2.wall (RVA 6E61) |
 | Функция | Короткие без-modrm (E9.2-3a — с операндами): push/pop 50..5F — r64 с REX.B; cdqe 98 — операнд rax (размер W); cqo/cdq 99 — без операндов; B0..B7 mov r8,imm8; B8..BF mov r,imm (W — imm64, ЧИТАЕТСЯ u64 и печатается беззнаковым — вид 7; иначе imm32 u32); C3 ret / CC int3 — класс 1 (терминал спуска) |
 | Вход | pos; rex; b — опкод |
 | Выход | 0; 1 — отказ; глобали dpos/dcls + операнды |
@@ -140,7 +140,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d2.wall (RVA 6872) |
+| Файл | bridge_self_d2.wall (RVA 7601) |
 | Функция | Сдвиги C0/C1 (imm8 — СЧЁТЧИК-целое, маска 63 при размере 64 (REX.W), иначе 31 — правило Intel SPEC/05) и D3 (по cl — операнд «cl»): modrm_read + reg в {rol,shl,shr,sar} = {0,4,5,7} с REX.R — прочее: отказ |
 | Вход | pos; rex; b |
 | Выход | 0; 1 — отказ; глобали dpos + операнды |
@@ -155,7 +155,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d2.wall (RVA 6C3B) |
+| Файл | bridge_self_d2.wall (RVA 79CA) |
 | Функция | imm-группа 80/81/83 (E9.2-3a — с операндами): modrm_read + reg в {add,or,and,sub,xor,cmp} = {0,1,4,5,6,7} с REX.R; операнды (rm, imm); imm: 81 — 4 байта (при W — s32), 80 — байт беззнаковый, 83 — байт знаковый s8 |
 | Вход | pos; rex; b |
 | Выход | 0; 1 — отказ; глобали dpos + операнды |
@@ -170,7 +170,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d2.wall (RVA 71B4) |
+| Файл | bridge_self_d2.wall (RVA 7F43) |
 | Функция | Хвостовые группы (E9.2-3a — с операндами): C6/C7 mov r/m,imm (reg НЕ проверяется — длина не зависит; imm 1/4, при C7+W — s32), F6 — только neg /3, F7 — neg /3 или idiv /7; FF — с E9.4-4a ДЕЛЕГИРУЕТСЯ в decff (K5-D024, часть 3 — разрез по лимиту 500: /0 inc, /1 dec, /2 call, /4 jmp КОСВЕННЫЙ); урок E9.2-2: 0xC6 = 198 (не 196!) |
 | Вход | pos; rex; b |
 | Выход | 0; 1 — отказ; глобали dpos + операнды |
@@ -185,7 +185,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d2.wall (RVA 795F) |
+| Файл | bridge_self_d2.wall (RVA 85C2) |
 | Функция | Переходы (E9.2-3a — с операндами): E8 call rel32 (класс 4 — цель в стек, путь продолжается; операнд-цель), E9/EB jmp (класс 2 — терминал пути), 70..7F jcc rel8 (класс 3 — dcc = условие 0..15 + операнд-цель + fall-through); dtgt = конец инструкции - rawptr + rel (смещение от начала тела) |
 | Вход | pos; b |
 | Выход | 0; 1 — отказ; глобали dpos/dcls/dtgt |
@@ -200,7 +200,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d2.wall (RVA 7DA8) |
+| Файл | bridge_self_d2.wall (RVA 8A0B) |
 | Функция | Диспетчер декодера (E9.2-3a — с операндами): сброс состояния, REX 40..4F (W/R/X/B-биты), 0F → dec0f, точная таблица групп декодера оракула (ALU/группы/test/mov/lea/push-pop/imm/сдвиги/терминалы/переходы); прочее — отказ (данные); после успеха: dlen (длина), dcls (0 прочее / 1 ret,int3 / 2 jmp / 3 jcc / 4 call rel32), dtgt (прямая цель — может быть отрицательной/за телом, фильтрует спуск), ОПЕРАНДЫ: dname (id мнемоники 1..28; 0 = jcc — имя из dcc), dcc, dargc, da1k/da2k (вид: 1 рег / 2 память / 3 imm / 4 цель / 5 cl / 6 счётчик / 7 imm-u64), da1r/da2r/da1s/da2s/da1v/da2v, damem, om* (поля памяти), omrip = конец инструкции + mrdip (riprel-цель — смещение тела) |
 | Вход | a — смещение от начала тела; глобали exebuf/exelen/rawptr |
 | Выход | 0; 1 — отказ декодирования; глобали dlen/dcls/dtgt + операнды da1*/da2*/om*/dcc/dname |
@@ -215,7 +215,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 4440) |
+| Файл | bridge_self_d.wall (RVA 51CF) |
 | Функция | БЕЗзнаковое чтение dword @ pos (границу проверил вызывающий): imm32 без REX.W (eAX/группа 81/C7) и disp32 SIB mod=00 база=5 (беззнаковый — как _modrm оракула) |
 | Вход | pos — файловое смещение dword |
 | Выход | значение 0..2^32-1 |
@@ -230,7 +230,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 456B) |
+| Файл | bridge_self_d.wall (RVA 52FA) |
 | Функция | БЕЗзнаковое чтение qword @ pos (imm64 формы B8..BF с REX.W): u32(pos) + 2^32 * u32(pos+4) — старшая половина множителем 16777216*256 (литерали WALL ≤ 2147483647) |
 | Вход | pos — файловое смещение qword |
 | Выход | значение 0..2^64-1 (в WALL qword — при ≥ 2^63 отрицательное, вид 7 печатает беззнаковым) |
@@ -245,7 +245,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 4E7D) |
+| Файл | bridge_self_d.wall (RVA 5C0C) |
 | Функция | Операнд-регистр в слот slot (1/2): daXk=1, daXr=idx (0..15, REX.B уже учтён вызывающим), daXs=size (8/16/32/64) |
 | Вход | slot, idx, size |
 | Выход | глобали daXk/daXr/daXs |
@@ -260,7 +260,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 4F16) |
+| Файл | bridge_self_d.wall (RVA 5CA5) |
 | Функция | Операнд из modrm (результат K5-D004) в слот slot: mkind=0 — регистр (daXk=1, daXr=mrreg); mkind=1 — память (daXk=2, damem=slot; поля om* уже заполнены modrm_read); daXs=opsize |
 | Вход | slot, opsize |
 | Выход | глобали daXk/daXr/damem/daXs |
@@ -275,7 +275,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 5037) |
+| Файл | bridge_self_d.wall (RVA 5DC6) |
 | Функция | Непосредственный операнд в слот slot (вид 3 — знаковая печать: s32 при W, иначе беззнаковые u8/u32) |
 | Вход | slot, v — значение, size |
 | Выход | глобали daXk=3/daXv/daXs |
@@ -290,7 +290,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 50D0) |
+| Файл | bridge_self_d.wall (RVA 5E5F) |
 | Функция | imm64-операнд в слот slot (вид 7 — БЕЗзнаковая печать 64-битного: отрицательное в WALL qword = битовый образ u64, K5-E009 добавляет 2^64) |
 | Вход | slot, v — значение u64 (qword), size=64 |
 | Выход | глобали daXk=7/daXv/daXs |
@@ -305,7 +305,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 5169) |
+| Файл | bridge_self_d.wall (RVA 5EF8) |
 | Функция | Операнд-цель перехода/вызова в слот 1 (вид 4; dargc=1): значение — смещение от начала тела (может быть отрицательным/за телом — печать знаковым hex) |
 | Вход | v — цель (смещение тела) |
 | Выход | глобали da1k=4/da1v/dargc |
@@ -320,7 +320,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 51AB) |
+| Файл | bridge_self_d.wall (RVA 5F3A) |
 | Функция | Операнд «cl» (сдвиг D3 по счётчику CL) в слот 2 (вид 5; dargc=2) |
 | Вход | — |
 | Выход | глобали da2k=5/dargc |
@@ -335,7 +335,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 51DE) |
+| Файл | bridge_self_d.wall (RVA 5F6D) |
 | Функция | Счётчик сдвига C0/C1 в слот 2 (вид 6 — ЦЕЛОЕ, не imm-кортеж оракула; значение уже с маской 63/31) |
 | Вход | v — счётчик 0..63 |
 | Выход | глобали da2k=6/da2v/dargc |
@@ -350,7 +350,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d.wall (RVA 5220) |
+| Файл | bridge_self_d.wall (RVA 5FAF) |
 | Функция | id мнемоники ALU-семейства по base = b & 248: 0x00 add (1), 0x08 or (2), 0x20 and (3), 0x28 sub (4), 0x30 xor (5), 0x38 cmp (6) — индексы имён блоба s_mn (с ведущим пустым №0) |
 | Вход | base — 0/8/32/40/48/56 |
 | Выход | id 1..6 |
@@ -365,7 +365,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | D |
-| Файл | bridge_self_d3.wall (RVA 79CD) |
+| Файл | bridge_self_d3.wall (RVA 9666) |
 | Функция | Группа FF (порт E9.4-1 в инструмент, == decode оракула): PEEK modrm -> ext с REX.R ДО modrm_read (размер /4 — ВСЕГДА 64, Intel near — от REX.W не зависит); /4 — jmp r/m64 КОСВЕННЫЙ: dcls 5 (терминал спуска), dname 17, операнд — регистр/память с полными полями om* (сырьё H-строк); /0 inc, /1 dec, /2 call (КОСВЕННЫЙ — класс 0, путь продолжается); прочее (вкл. REX.R — ext 8..15) — отказ (данные); выделена из decgrp2 по лимиту 500 строк |
 | Вход | pos; rex; w |
 | Выход | 0; 1 — отказ; глобали dpos/dname/dcls/dargc + операнды da1*/om* |
@@ -459,7 +459,7 @@ SPEC/01-METHOD-CARD.md; указатель — MAP/METHODS-2.md.
 |---|---|
 | Слой | L5 (исходник — WALL) |
 | Ветвь | X — вход программы |
-| Файл | KERNEL/L5-BRIDGE/bridge.wall (RVA 183F8) |
+| Файл | KERNEL/L5-BRIDGE/bridge.wall (RVA 18499) |
 | Функция | Вход моста: CLI (3 аргумента; длины arg1/arg2 — nlen1/nlen2) → открытие входа (CreateFile2) → GlobalAlloc 4194305 + один ReadFile 4194305 (BIG EXE при 4194305; E9.5-1b — было 262145/256 КиБ) → общий фронт + РАЗВИЛКА «семья | чужой» (E9.4-4b-1) → спуск (walk_code → sweep_ins → calc_target) → таблицы имён/шапки (init_tables) → raw-эмиссия <выход>.b2 (emit_raw — E9.2-3a; коды 8/9) → факт-строка (MODULE/ENTRY/VSIZE/RAW/IMP/INS/TARGET/BSS) → ExitProcess(0) |
 | Вход | командная строка Windows |
 | Выход | факт-строка в stdout + файл <выход>.b2 (raw), код 0; диагностика — коды 2..9 (CARD.md) |
