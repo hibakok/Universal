@@ -2,11 +2,12 @@
 
 Вход:  функции kpath/kfile/kernel_host от lab_verify (путь/чтение файлов
        KERNEL/), счётчик check.
-Выход: проверки T-E7-09..18 + T-E7-32/33/34 (срезы E7.2-1..4 ядра
+Выход: проверки T-E7-09..18 + T-E7-32/33/34/37 (срезы E7.2-1..4 ядра
        на WALL + E7.4-2a контейнер v2 + E7.4-2b ALU v1 + E7.4-2c
-       call/ret): сборка ядра конвейером инструментов под эмуляцией
-       (фикс-пункт воспроизводимости артефактов), контракт CLI/контейнера
-       .UP, диффтест ядра с оракулом lab_vm на корпусе срезов.
+       call/ret + E10.2-2 клавиатура/stdin): сборка ядра конвейером
+       инструментов под эмуляцией (фикс-пункт воспроизводимости
+       артефактов), контракт CLI/контейнера .UP, диффтест ядра
+       с оракулом lab_vm на корпусе срезов.
 Функция: доказать, что ядро kernel.exe (KERNEL/L3-UNIVM) собирается из
          kernel.wall самими инструментами репозитория (wall/enc/brick/
          pegen) байт-в-байт и исполняет программы .UP в точном
@@ -36,6 +37,16 @@ WALL (K3-V112 udivmod — фундамент; границы путей b = 2^63
 вызовов глубины 1024 (K3-V117/K3-V118, глобали cstack[1024]/csp;
 ловушка 5: call при полном / ret при пустом); порядок проверок
 SPEC/12 п. 7 (поля — ловушка 1 — ПЕРЕД стеком — ловушка 5).
+Срез E10.2-2: КЛАВИАТУРА — порт stdin (SPEC/12 п. 6): окно+1 —
+данные (ldb потребляет байт stdin: ReadFile(hstdin, 1), sext8),
+окно+2 — состояние (1/0 БЕЗ потребления; пробное чтение не теряет
+байт), запись в +1/+2 — игнор, конец потока — данные 0 и состояние
+0, НЕ ловушка, NUL — обычный байт. Диффтест T-E7-37: _diff подаёт
+inp оракулу и stdin ядру (эмулятор LAB: как kernel.exe < input.txt);
+программы — корпус оракула T-E7-36 (KEY_*: эхо на 3 входах с
+якорными шагами, запись-игнор, состояние без потребления, конец
+потока) + граница окна при вводе (резерв/ловушка 3 — регресс
+среза E7.2-3). Пустой вход = v0-резерв (обратная совместимость).
 Корпуса программ — lab_t_kernel_corpus.py (данные; лимит 500 строк)
 и lab_t_kernel_corpus_v1.py (ISA v1: ALU + call/ret; выделен по
 тому же лимиту; FACT_VM — переиспользование корпуса оракула).
@@ -49,10 +60,28 @@ import lab_run
 import lab_vm
 import lab_t_kernel_corpus as corpus
 import lab_t_kernel_corpus_v1 as corpus_v1
+import lab_t_vm_corpus as vm_corpus   # KEY_* — клавиатура (T-E7-37)
 
 S_USE = b"U-L3-UNIVM CMDS: KERNEL <FILE.UP> [STEPS]\r\n"
 S_LONG = b"U-L3-UNIVM ERR=LONG NAME\r\n"
 S_OUP = b"U-L3-UNIVM ERR=OPEN UP\r\n"
+
+# резерв окна и граница при активном вводе (T-E7-37): чтение окна+3 —
+# 0 (резерв), запись окна+3 — игнор, ldb за окном (memsize+4096) —
+# ловушка 3; перед этим байт из stdin потреблён (эхо в консоль —
+# ввод активен, границы среза E7.2-3 не задеты портом E10.2-2)
+_KEYB_VM = """\
+; UNIVERSAL / UNIVM v0 / клавиатура: резерв окна + граница при вводе.
+.mem 4096
+const r1, 4096
+ldb r2, r1+1         ; 'A' = 65 — ввод активен (потребление)
+stb r1+0, r2         ; эхо
+ldb r3, r1+3         ; резерв: 0
+stb r1+3, r3         ; запись резерва — игнор
+const r4, 8192
+ldb r5, r4+0         ; memsize+4096 — за окном: ловушка 3
+halt 0
+"""
 
 
 def _up(mem, code, ver=1, res=0, tail=b"", sig=b"UP01", sig_pad=b""):
@@ -112,10 +141,12 @@ def build(kpath, kfile, kernel_host):
         return False, None, "EXC:" + repr(e)
 
 
-def _krun(exe_path, up_bytes, name="t.up", args=None):
-    """Прогон ядра на .UP-файле (виртуальная ФС; args — CLI-аргументы)."""
+def _krun(exe_path, up_bytes, name="t.up", args=None, stdin=b""):
+    """Прогон ядра на .UP-файле (виртуальная ФС; args — CLI-аргументы;
+    stdin — входной поток программы, E10.2-2: как перенаправление
+    kernel.exe < input.txt — окно+1/+2 читают ReadFile(hstdin))."""
     return lab_run.run_kv(exe_path, args if args is not None else [name],
-                          {name: up_bytes})
+                          {name: up_bytes}, stdin=stdin)
 
 
 def _want_line(err):
@@ -126,21 +157,23 @@ def _trap_line(trap, steps):
     return b"U-L3-UNIVM TRAP=%d STEPS=%d\r\n" % (trap, steps)
 
 
-def _diff(bad, kexe, name, data, lim=None):
+def _diff(bad, kexe, name, data, lim=None, inp=b""):
     """Диффтест ядра с оракулом на одной программе (консоль/код/шаги).
 
     Ожидание ядра строится из RunResult оракула: нормальный останов —
     консоль + код возврата; ловушка — консоль + TRAP/STEPS + код 1
     (контракт SPEC/13 п. 4). lim — предел шагов (E7.2-4): оракулу —
     параметр run(max_steps), ядру — второй аргумент CLI; None —
-    умолчание 200 млн у обоих.
+    умолчание 200 млн у обоих. inp — входной поток (E10.2-2):
+    оракулу — параметр run_up(inp), ядру — stdin (ReadFile(hstdin)
+    из окна+1/+2, как kernel.exe < input.txt).
     """
     if lim is None:
-        o = lab_vm.run_up(data)
-        r = _krun(kexe, data)
+        o = lab_vm.run_up(data, inp=inp)
+        r = _krun(kexe, data, stdin=inp)
     else:
-        o = lab_vm.run_up(data, max_steps=lim)
-        r = _krun(kexe, data, args=["t.up", str(lim)])
+        o = lab_vm.run_up(data, max_steps=lim, inp=inp)
+        r = _krun(kexe, data, args=["t.up", str(lim)], stdin=inp)
     if o.trap:
         want, code = o.console + _trap_line(o.trap, o.steps), 1
     else:
@@ -438,5 +471,35 @@ def run(check, kpath, kfile, kernel_host):
                  + len(corpus_v1.CALL_RUNS) + len(corpus_v1.CALL_STEPS)
                  + len(corpus_v1.CALL_LIM) + 1),
               not bad, "; ".join(bad[:2]))
+
+        # T-E7-37: КЛАВИАТУРА (E10.2-2 — порт stdin в ядре): окно+1
+        # данные (ldb потребляет байт stdin, ReadFile(hstdin, 1)),
+        # окно+2 состояние (1/0, БЕЗ потребления; пробное чтение не
+        # теряет байт), запись в +1/+2 игнорируется, конец потока —
+        # данные 0 и состояние 0, НЕ ловушка, NUL — обычный байт.
+        # Эхо KEY_VM (корпус оракула T-E7-36, единый свидетель) на
+        # 3 входах с якорными шагами 16/26/6; мини-программы KEYW/
+        # KEYS/KEYE; пустой вход = v0-резерв (обратная совместимость);
+        # ловушка 3 на границе окна остаётся. Программы — корпус
+        # lab_t_vm_corpus.py (KEY_*); _diff подаёт inp оракулу и
+        # stdin ядру (как kernel.exe < input.txt).
+        bad = []
+        for inp, tag in ((b"AB", "AB"), (b"A\x00\x80B", "NUL+0x80"),
+                         (b"", "пусто")):
+            _diff(bad, kexe, "эхо KEY_VM [%s]" % tag,
+                  lab_vm.assemble(vm_corpus.KEY_VM), inp=inp)
+        _diff(bad, kexe, "запись игнор (KEYW)", 
+              lab_vm.assemble(vm_corpus.KEYW_VM))
+        _diff(bad, kexe, "состояние без потребления (KEYS)",
+              lab_vm.assemble(vm_corpus.KEYS_VM), inp=b"XY")
+        _diff(bad, kexe, "конец: данные 0 (KEYE)",
+              lab_vm.assemble(vm_corpus.KEYE_VM), inp=b"A")
+        # граница окна при вводе: резерв (окно+3..4095) — чтение 0 и
+        # запись игнор, ldb ЗА окном — ловушка 3 (регресс границ
+        # среза E7.2-3 при активном вводе; inp = b"A")
+        _diff(bad, kexe, "резерв окна + граница при вводе",
+              lab_vm.assemble(_KEYB_VM), inp=b"A")
+        check("T-E7-37 клавиатура: окно+1/+2 stdin == оракулу (%d)"
+              % 7, not bad, "; ".join(bad[:2]))
     finally:
         os.unlink(kexe)

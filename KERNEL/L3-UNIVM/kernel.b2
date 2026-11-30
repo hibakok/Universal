@@ -1,5 +1,5 @@
 ; UNIVERSAL / WALL v2 / сгенерировано компилятором WALL (SPEC/11)
-; исходник: 1545 строк; функций: 40; ext: 8; str: 14; глобальных var: 21
+; исходник: 1662 строк; функций: 41; ext: 8; str: 14; глобальных var: 25
 ; --- импорты: фиксированная область 0x200 байт (SPEC/11) ---
 :_idt
 DD $_intt 0 0 $_dll $_iat ; описатель импорта kernel32
@@ -948,6 +948,22 @@ M mov rax, r10 ; return i
 M mov rsp, rbp ; выход read_lim
 M pop rbp ; выход read_lim
 M ret ; выход read_lim
+:get_kbd
+M push rbp ; кадр get_kbd
+M mov rbp, rsp ; кадр get_kbd
+M sub rsp, 40 ; кадр get_kbd
+M mov r10, A ; hstdin = GetStdHandle(-10)
+M neg r10 ; hstdin = GetStdHandle(-10)
+M mov [rbp-8], r10 ; hstdin = GetStdHandle(-10)
+M mov rcx, [rbp-8] ; hstdin = GetStdHandle(-10)
+M call [rip+$_iat_getstdhandle] ; hstdin = GetStdHandle(-10)
+M mov r10, rax ; hstdin = GetStdHandle(-10)
+M mov [rip+$hstdin], r10 ; hstdin = GetStdHandle(-10)
+M mov r10, 0 ; return 0
+M mov rax, r10 ; return 0
+M mov rsp, rbp ; выход get_kbd
+M pop rbp ; выход get_kbd
+M ret ; выход get_kbd
 :rd32
 M push rbp ; кадр rd32
 M mov rbp, rsp ; кадр rd32
@@ -1850,7 +1866,7 @@ M ret ; выход get_ram
 :op_ldb
 M push rbp ; кадр op_ldb
 M mov rbp, rsp ; кадр op_ldb
-M sub rsp, A0 ; кадр op_ldb
+M sub rsp, B0 ; кадр op_ldb
 M mov r10, [rip+$codebuf] ; b1 = getb(codebuf, pc + 1)
 M mov [rbp-38], r10 ; b1 = getb(codebuf, pc + 1)
 M mov r10, [rip+$pc] ; b1 = getb(codebuf, pc + 1)
@@ -1998,31 +2014,307 @@ M sub r10, r11 ; v = v - 256
 M mov [rbp-30], r10 ; v = v - 256
 :_if70e
 M lea r10, [rip+$regs] ; regs[rd] = v
-M mov [rbp-58], r10 ; regs[rd] = v
-M mov r10, [rbp-10] ; regs[rd] = v
-M mov [rbp-60], r10 ; regs[rd] = v
-M mov r10, [rbp-30] ; regs[rd] = v
 M mov [rbp-68], r10 ; regs[rd] = v
-M mov r10, [rbp-58] ; regs[rd] = v
-M mov r11, [rbp-60] ; regs[rd] = v
+M mov r10, [rbp-10] ; regs[rd] = v
+M mov [rbp-70], r10 ; regs[rd] = v
+M mov r10, [rbp-30] ; regs[rd] = v
+M mov [rbp-78], r10 ; regs[rd] = v
+M mov r10, [rbp-68] ; regs[rd] = v
+M mov r11, [rbp-70] ; regs[rd] = v
 M shl r11, 3 ; regs[rd] = v
 M add r10, r11 ; regs[rd] = v
-M mov r11, [rbp-68] ; regs[rd] = v
+M mov r11, [rbp-78] ; regs[rd] = v
 M mov [r10], r11 ; regs[rd] = v
 M jmp $_if69e ; if a < memsize
 :_if69
+M mov r10, [rbp-28] ; if a == memsize + 1
+M mov [rbp-38], r10 ; if a == memsize + 1
+M mov r10, [rip+$memsize] ; if a == memsize + 1
+M mov [rbp-40], r10 ; if a == memsize + 1
+M mov r10, 1 ; if a == memsize + 1
+M mov r11, r10 ; if a == memsize + 1
+M mov r10, [rbp-40] ; if a == memsize + 1
+M add r10, r11 ; if a == memsize + 1
+M mov r11, r10 ; if a == memsize + 1
+M mov r10, [rbp-38] ; if a == memsize + 1
+M cmp r10, r11 ; if a == memsize + 1
+M jne $_if71 ; if a == memsize + 1
+M mov r10, [rip+$keof] ; if keof == 1
+M mov [rbp-38], r10 ; if keof == 1
+M mov r10, 1 ; if keof == 1
+M mov r11, r10 ; if keof == 1
+M mov r10, [rbp-38] ; if keof == 1
+M cmp r10, r11 ; if keof == 1
+M jne $_if72 ; if keof == 1
 M lea r10, [rip+$regs] ; regs[rd] = 0
-M mov [rbp-58], r10 ; regs[rd] = 0
-M mov r10, [rbp-10] ; regs[rd] = 0
-M mov [rbp-60], r10 ; regs[rd] = 0
-M mov r10, 0 ; regs[rd] = 0
 M mov [rbp-68], r10 ; regs[rd] = 0
-M mov r10, [rbp-58] ; regs[rd] = 0
-M mov r11, [rbp-60] ; regs[rd] = 0
+M mov r10, [rbp-10] ; regs[rd] = 0
+M mov [rbp-70], r10 ; regs[rd] = 0
+M mov r10, 0 ; regs[rd] = 0
+M mov [rbp-78], r10 ; regs[rd] = 0
+M mov r10, [rbp-68] ; regs[rd] = 0
+M mov r11, [rbp-70] ; regs[rd] = 0
 M shl r11, 3 ; regs[rd] = 0
 M add r10, r11 ; regs[rd] = 0
-M mov r11, [rbp-68] ; regs[rd] = 0
+M mov r11, [rbp-78] ; regs[rd] = 0
 M mov [r10], r11 ; regs[rd] = 0
+M jmp $_if72e ; if keof == 1
+:_if72
+M mov r10, [rip+$khas] ; if khas == 1
+M mov [rbp-38], r10 ; if khas == 1
+M mov r10, 1 ; if khas == 1
+M mov r11, r10 ; if khas == 1
+M mov r10, [rbp-38] ; if khas == 1
+M cmp r10, r11 ; if khas == 1
+M jne $_if73 ; if khas == 1
+M mov r10, 0 ; khas = 0
+M mov [rip+$khas], r10 ; khas = 0
+M mov r10, [rip+$klast] ; v = klast & 255
+M mov [rbp-38], r10 ; v = klast & 255
+M mov r10, FF ; v = klast & 255
+M mov r11, r10 ; v = klast & 255
+M mov r10, [rbp-38] ; v = klast & 255
+M and r10, r11 ; v = klast & 255
+M mov [rbp-30], r10 ; v = klast & 255
+M mov r10, [rbp-30] ; if v >= 128
+M mov [rbp-38], r10 ; if v >= 128
+M mov r10, 80 ; if v >= 128
+M mov r11, r10 ; if v >= 128
+M mov r10, [rbp-38] ; if v >= 128
+M cmp r10, r11 ; if v >= 128
+M jl $_if74e ; if v >= 128
+M mov r10, [rbp-30] ; v = v - 256
+M mov [rbp-38], r10 ; v = v - 256
+M mov r10, 100 ; v = v - 256
+M mov r11, r10 ; v = v - 256
+M mov r10, [rbp-38] ; v = v - 256
+M sub r10, r11 ; v = v - 256
+M mov [rbp-30], r10 ; v = v - 256
+:_if74e
+M lea r10, [rip+$regs] ; regs[rd] = v
+M mov [rbp-68], r10 ; regs[rd] = v
+M mov r10, [rbp-10] ; regs[rd] = v
+M mov [rbp-70], r10 ; regs[rd] = v
+M mov r10, [rbp-30] ; regs[rd] = v
+M mov [rbp-78], r10 ; regs[rd] = v
+M mov r10, [rbp-68] ; regs[rd] = v
+M mov r11, [rbp-70] ; regs[rd] = v
+M shl r11, 3 ; regs[rd] = v
+M add r10, r11 ; regs[rd] = v
+M mov r11, [rbp-78] ; regs[rd] = v
+M mov [r10], r11 ; regs[rd] = v
+M jmp $_if73e ; if khas == 1
+:_if73
+M mov r10, 0 ; got = 0
+M mov [rip+$got], r10 ; got = 0
+M mov r10, [rip+$hstdin] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-48], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M lea r10, [rip+$klast] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-50], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, 1 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-58], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M lea r10, [rip+$got] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-60], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, 0 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-80], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov rcx, [rbp-48] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov rdx, [rbp-50] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r8, [rbp-58] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r9, [rbp-60] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, [rbp-80] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rsp+20], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M call [rip+$_iat_readfile] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, [rip+$got] ; if got == 0
+M mov [rbp-38], r10 ; if got == 0
+M mov r10, 0 ; if got == 0
+M mov r11, r10 ; if got == 0
+M mov r10, [rbp-38] ; if got == 0
+M cmp r10, r11 ; if got == 0
+M jne $_if75 ; if got == 0
+M mov r10, 1 ; keof = 1
+M mov [rip+$keof], r10 ; keof = 1
+M lea r10, [rip+$regs] ; regs[rd] = 0
+M mov [rbp-68], r10 ; regs[rd] = 0
+M mov r10, [rbp-10] ; regs[rd] = 0
+M mov [rbp-70], r10 ; regs[rd] = 0
+M mov r10, 0 ; regs[rd] = 0
+M mov [rbp-78], r10 ; regs[rd] = 0
+M mov r10, [rbp-68] ; regs[rd] = 0
+M mov r11, [rbp-70] ; regs[rd] = 0
+M shl r11, 3 ; regs[rd] = 0
+M add r10, r11 ; regs[rd] = 0
+M mov r11, [rbp-78] ; regs[rd] = 0
+M mov [r10], r11 ; regs[rd] = 0
+M jmp $_if75e ; if got == 0
+:_if75
+M mov r10, [rip+$klast] ; v = klast & 255
+M mov [rbp-38], r10 ; v = klast & 255
+M mov r10, FF ; v = klast & 255
+M mov r11, r10 ; v = klast & 255
+M mov r10, [rbp-38] ; v = klast & 255
+M and r10, r11 ; v = klast & 255
+M mov [rbp-30], r10 ; v = klast & 255
+M mov r10, [rbp-30] ; if v >= 128
+M mov [rbp-38], r10 ; if v >= 128
+M mov r10, 80 ; if v >= 128
+M mov r11, r10 ; if v >= 128
+M mov r10, [rbp-38] ; if v >= 128
+M cmp r10, r11 ; if v >= 128
+M jl $_if76e ; if v >= 128
+M mov r10, [rbp-30] ; v = v - 256
+M mov [rbp-38], r10 ; v = v - 256
+M mov r10, 100 ; v = v - 256
+M mov r11, r10 ; v = v - 256
+M mov r10, [rbp-38] ; v = v - 256
+M sub r10, r11 ; v = v - 256
+M mov [rbp-30], r10 ; v = v - 256
+:_if76e
+M lea r10, [rip+$regs] ; regs[rd] = v
+M mov [rbp-68], r10 ; regs[rd] = v
+M mov r10, [rbp-10] ; regs[rd] = v
+M mov [rbp-70], r10 ; regs[rd] = v
+M mov r10, [rbp-30] ; regs[rd] = v
+M mov [rbp-78], r10 ; regs[rd] = v
+M mov r10, [rbp-68] ; regs[rd] = v
+M mov r11, [rbp-70] ; regs[rd] = v
+M shl r11, 3 ; regs[rd] = v
+M add r10, r11 ; regs[rd] = v
+M mov r11, [rbp-78] ; regs[rd] = v
+M mov [r10], r11 ; regs[rd] = v
+:_if75e
+:_if73e
+:_if72e
+M jmp $_if71e ; if a == memsize + 1
+:_if71
+M mov r10, [rbp-28] ; if a == memsize + 2
+M mov [rbp-38], r10 ; if a == memsize + 2
+M mov r10, [rip+$memsize] ; if a == memsize + 2
+M mov [rbp-40], r10 ; if a == memsize + 2
+M mov r10, 2 ; if a == memsize + 2
+M mov r11, r10 ; if a == memsize + 2
+M mov r10, [rbp-40] ; if a == memsize + 2
+M add r10, r11 ; if a == memsize + 2
+M mov r11, r10 ; if a == memsize + 2
+M mov r10, [rbp-38] ; if a == memsize + 2
+M cmp r10, r11 ; if a == memsize + 2
+M jne $_if77 ; if a == memsize + 2
+M mov r10, [rip+$keof] ; if keof == 1
+M mov [rbp-38], r10 ; if keof == 1
+M mov r10, 1 ; if keof == 1
+M mov r11, r10 ; if keof == 1
+M mov r10, [rbp-38] ; if keof == 1
+M cmp r10, r11 ; if keof == 1
+M jne $_if78 ; if keof == 1
+M lea r10, [rip+$regs] ; regs[rd] = 0
+M mov [rbp-68], r10 ; regs[rd] = 0
+M mov r10, [rbp-10] ; regs[rd] = 0
+M mov [rbp-70], r10 ; regs[rd] = 0
+M mov r10, 0 ; regs[rd] = 0
+M mov [rbp-78], r10 ; regs[rd] = 0
+M mov r10, [rbp-68] ; regs[rd] = 0
+M mov r11, [rbp-70] ; regs[rd] = 0
+M shl r11, 3 ; regs[rd] = 0
+M add r10, r11 ; regs[rd] = 0
+M mov r11, [rbp-78] ; regs[rd] = 0
+M mov [r10], r11 ; regs[rd] = 0
+M jmp $_if78e ; if keof == 1
+:_if78
+M mov r10, [rip+$khas] ; if khas == 1
+M mov [rbp-38], r10 ; if khas == 1
+M mov r10, 1 ; if khas == 1
+M mov r11, r10 ; if khas == 1
+M mov r10, [rbp-38] ; if khas == 1
+M cmp r10, r11 ; if khas == 1
+M jne $_if79 ; if khas == 1
+M lea r10, [rip+$regs] ; regs[rd] = 1
+M mov [rbp-68], r10 ; regs[rd] = 1
+M mov r10, [rbp-10] ; regs[rd] = 1
+M mov [rbp-70], r10 ; regs[rd] = 1
+M mov r10, 1 ; regs[rd] = 1
+M mov [rbp-78], r10 ; regs[rd] = 1
+M mov r10, [rbp-68] ; regs[rd] = 1
+M mov r11, [rbp-70] ; regs[rd] = 1
+M shl r11, 3 ; regs[rd] = 1
+M add r10, r11 ; regs[rd] = 1
+M mov r11, [rbp-78] ; regs[rd] = 1
+M mov [r10], r11 ; regs[rd] = 1
+M jmp $_if79e ; if khas == 1
+:_if79
+M mov r10, 0 ; got = 0
+M mov [rip+$got], r10 ; got = 0
+M mov r10, [rip+$hstdin] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-48], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M lea r10, [rip+$klast] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-50], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, 1 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-58], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M lea r10, [rip+$got] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-60], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, 0 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rbp-80], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov rcx, [rbp-48] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov rdx, [rbp-50] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r8, [rbp-58] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r9, [rbp-60] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, [rbp-80] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov [rsp+20], r10 ; ReadFile(hstdin, &klast, 1, &got, 0)
+M call [rip+$_iat_readfile] ; ReadFile(hstdin, &klast, 1, &got, 0)
+M mov r10, [rip+$got] ; if got == 0
+M mov [rbp-38], r10 ; if got == 0
+M mov r10, 0 ; if got == 0
+M mov r11, r10 ; if got == 0
+M mov r10, [rbp-38] ; if got == 0
+M cmp r10, r11 ; if got == 0
+M jne $_if80 ; if got == 0
+M mov r10, 1 ; keof = 1
+M mov [rip+$keof], r10 ; keof = 1
+M lea r10, [rip+$regs] ; regs[rd] = 0
+M mov [rbp-68], r10 ; regs[rd] = 0
+M mov r10, [rbp-10] ; regs[rd] = 0
+M mov [rbp-70], r10 ; regs[rd] = 0
+M mov r10, 0 ; regs[rd] = 0
+M mov [rbp-78], r10 ; regs[rd] = 0
+M mov r10, [rbp-68] ; regs[rd] = 0
+M mov r11, [rbp-70] ; regs[rd] = 0
+M shl r11, 3 ; regs[rd] = 0
+M add r10, r11 ; regs[rd] = 0
+M mov r11, [rbp-78] ; regs[rd] = 0
+M mov [r10], r11 ; regs[rd] = 0
+M jmp $_if80e ; if got == 0
+:_if80
+M mov r10, 1 ; khas = 1
+M mov [rip+$khas], r10 ; khas = 1
+M lea r10, [rip+$regs] ; regs[rd] = 1
+M mov [rbp-68], r10 ; regs[rd] = 1
+M mov r10, [rbp-10] ; regs[rd] = 1
+M mov [rbp-70], r10 ; regs[rd] = 1
+M mov r10, 1 ; regs[rd] = 1
+M mov [rbp-78], r10 ; regs[rd] = 1
+M mov r10, [rbp-68] ; regs[rd] = 1
+M mov r11, [rbp-70] ; regs[rd] = 1
+M shl r11, 3 ; regs[rd] = 1
+M add r10, r11 ; regs[rd] = 1
+M mov r11, [rbp-78] ; regs[rd] = 1
+M mov [r10], r11 ; regs[rd] = 1
+:_if80e
+:_if79e
+:_if78e
+M jmp $_if77e ; if a == memsize + 2
+:_if77
+M lea r10, [rip+$regs] ; regs[rd] = 0
+M mov [rbp-68], r10 ; regs[rd] = 0
+M mov r10, [rbp-10] ; regs[rd] = 0
+M mov [rbp-70], r10 ; regs[rd] = 0
+M mov r10, 0 ; regs[rd] = 0
+M mov [rbp-78], r10 ; regs[rd] = 0
+M mov r10, [rbp-68] ; regs[rd] = 0
+M mov r11, [rbp-70] ; regs[rd] = 0
+M shl r11, 3 ; regs[rd] = 0
+M add r10, r11 ; regs[rd] = 0
+M mov r11, [rbp-78] ; regs[rd] = 0
+M mov [r10], r11 ; regs[rd] = 0
+:_if77e
+:_if71e
 :_if69e
 M mov r10, [rip+$pc] ; pc = pc + 6
 M mov [rbp-38], r10 ; pc = pc + 6
@@ -2100,7 +2392,7 @@ M mov r10, 1 ; if (imm >> 31) == 1
 M mov r11, r10 ; if (imm >> 31) == 1
 M mov r10, [rbp-38] ; if (imm >> 31) == 1
 M cmp r10, r11 ; if (imm >> 31) == 1
-M jne $_if71e ; if (imm >> 31) == 1
+M jne $_if81e ; if (imm >> 31) == 1
 M mov r10, [rbp-20] ; imm = imm - (1 << 32)
 M mov [rbp-38], r10 ; imm = imm - (1 << 32)
 M mov r10, 1 ; imm = imm - (1 << 32)
@@ -2114,7 +2406,7 @@ M mov r11, r10 ; imm = imm - (1 << 32)
 M mov r10, [rbp-38] ; imm = imm - (1 << 32)
 M sub r10, r11 ; imm = imm - (1 << 32)
 M mov [rbp-20], r10 ; imm = imm - (1 << 32)
-:_if71e
+:_if81e
 M lea r10, [rip+$regs] ; a = regs[rd] + imm
 M mov [rbp-40], r10 ; a = regs[rd] + imm
 M mov r10, [rbp-10] ; a = regs[rd] + imm
@@ -2141,12 +2433,12 @@ M mov r10, 0 ; if a >> 31 != 0
 M mov r11, r10 ; if a >> 31 != 0
 M mov r10, [rbp-38] ; if a >> 31 != 0
 M cmp r10, r11 ; if a >> 31 != 0
-M je $_if72e ; if a >> 31 != 0
+M je $_if82e ; if a >> 31 != 0
 M mov r10, 4 ; fail_trap(4)
 M mov [rbp-48], r10 ; fail_trap(4)
 M mov rcx, [rbp-48] ; fail_trap(4)
 M call $fail_trap ; fail_trap(4)
-:_if72e
+:_if82e
 M mov r10, [rbp-28] ; if a >= memsize + 4096
 M mov [rbp-38], r10 ; if a >= memsize + 4096
 M mov r10, [rip+$memsize] ; if a >= memsize + 4096
@@ -2158,19 +2450,19 @@ M add r10, r11 ; if a >= memsize + 4096
 M mov r11, r10 ; if a >= memsize + 4096
 M mov r10, [rbp-38] ; if a >= memsize + 4096
 M cmp r10, r11 ; if a >= memsize + 4096
-M jl $_if73e ; if a >= memsize + 4096
+M jl $_if83e ; if a >= memsize + 4096
 M mov r10, 4 ; fail_trap(4)
 M mov [rbp-48], r10 ; fail_trap(4)
 M mov rcx, [rbp-48] ; fail_trap(4)
 M call $fail_trap ; fail_trap(4)
-:_if73e
+:_if83e
 M mov r10, [rbp-28] ; if a < memsize
 M mov [rbp-38], r10 ; if a < memsize
 M mov r10, [rip+$memsize] ; if a < memsize
 M mov r11, r10 ; if a < memsize
 M mov r10, [rbp-38] ; if a < memsize
 M cmp r10, r11 ; if a < memsize
-M jge $_if74 ; if a < memsize
+M jge $_if84 ; if a < memsize
 M mov r10, [rip+$ram] ; setb(ram, a, regs[ra] & 255)
 M mov [rbp-68], r10 ; setb(ram, a, regs[ra] & 255)
 M mov r10, [rbp-28] ; setb(ram, a, regs[ra] & 255)
@@ -2193,15 +2485,15 @@ M mov r10, [rbp-68] ; setb(ram, a, regs[ra] & 255)
 M mov r11, [rbp-70] ; setb(ram, a, regs[ra] & 255)
 M mov al, [rbp-78] ; setb(ram, a, regs[ra] & 255)
 M mov [r10+r11], al ; setb(ram, a, regs[ra] & 255)
-M jmp $_if74e ; if a < memsize
-:_if74
+M jmp $_if84e ; if a < memsize
+:_if84
 M mov r10, [rbp-28] ; if a == memsize
 M mov [rbp-38], r10 ; if a == memsize
 M mov r10, [rip+$memsize] ; if a == memsize
 M mov r11, r10 ; if a == memsize
 M mov r10, [rbp-38] ; if a == memsize
 M cmp r10, r11 ; if a == memsize
-M jne $_if75e ; if a == memsize
+M jne $_if85e ; if a == memsize
 M lea r10, [rbp-30] ; setb(&ob, 0, regs[ra] & 255)
 M mov [rbp-68], r10 ; setb(&ob, 0, regs[ra] & 255)
 M mov r10, 0 ; setb(&ob, 0, regs[ra] & 255)
@@ -2243,8 +2535,8 @@ M mov r9, [rbp-60] ; WriteFile(hstdout, &ob, 1, &written, 0)
 M mov r10, [rbp-80] ; WriteFile(hstdout, &ob, 1, &written, 0)
 M mov [rsp+20], r10 ; WriteFile(hstdout, &ob, 1, &written, 0)
 M call [rip+$_iat_writefile] ; WriteFile(hstdout, &ob, 1, &written, 0)
-:_if75e
-:_if74e
+:_if85e
+:_if84e
 M mov r10, [rip+$pc] ; pc = pc + 6
 M mov [rbp-38], r10 ; pc = pc + 6
 M mov r10, 6 ; pc = pc + 6
@@ -2321,7 +2613,7 @@ M mov r10, 1 ; if (imm >> 31) == 1
 M mov r11, r10 ; if (imm >> 31) == 1
 M mov r10, [rbp-38] ; if (imm >> 31) == 1
 M cmp r10, r11 ; if (imm >> 31) == 1
-M jne $_if76e ; if (imm >> 31) == 1
+M jne $_if86e ; if (imm >> 31) == 1
 M mov r10, [rbp-20] ; imm = imm - (1 << 32)
 M mov [rbp-38], r10 ; imm = imm - (1 << 32)
 M mov r10, 1 ; imm = imm - (1 << 32)
@@ -2335,7 +2627,7 @@ M mov r11, r10 ; imm = imm - (1 << 32)
 M mov r10, [rbp-38] ; imm = imm - (1 << 32)
 M sub r10, r11 ; imm = imm - (1 << 32)
 M mov [rbp-20], r10 ; imm = imm - (1 << 32)
-:_if76e
+:_if86e
 M lea r10, [rip+$regs] ; a = regs[ra] + imm
 M mov [rbp-40], r10 ; a = regs[ra] + imm
 M mov r10, [rbp-18] ; a = regs[ra] + imm
@@ -2362,12 +2654,12 @@ M mov r10, 0 ; if a >> 31 != 0
 M mov r11, r10 ; if a >> 31 != 0
 M mov r10, [rbp-38] ; if a >> 31 != 0
 M cmp r10, r11 ; if a >> 31 != 0
-M je $_if77e ; if a >> 31 != 0
+M je $_if87e ; if a >> 31 != 0
 M mov r10, 3 ; fail_trap(3)
 M mov [rbp-58], r10 ; fail_trap(3)
 M mov rcx, [rbp-58] ; fail_trap(3)
 M call $fail_trap ; fail_trap(3)
-:_if77e
+:_if87e
 M mov r10, [rbp-28] ; if a + 8 > memsize
 M mov [rbp-40], r10 ; if a + 8 > memsize
 M mov r10, 8 ; if a + 8 > memsize
@@ -2379,12 +2671,12 @@ M mov r10, [rip+$memsize] ; if a + 8 > memsize
 M mov r11, r10 ; if a + 8 > memsize
 M mov r10, [rbp-38] ; if a + 8 > memsize
 M cmp r10, r11 ; if a + 8 > memsize
-M jle $_if78e ; if a + 8 > memsize
+M jle $_if88e ; if a + 8 > memsize
 M mov r10, 3 ; fail_trap(3)
 M mov [rbp-58], r10 ; fail_trap(3)
 M mov rcx, [rbp-58] ; fail_trap(3)
 M call $fail_trap ; fail_trap(3)
-:_if78e
+:_if88e
 M mov r10, [rip+$ram] ; q = getb(ram, a)
 M mov [rbp-38], r10 ; q = getb(ram, a)
 M mov r10, [rbp-28] ; q = getb(ram, a)
@@ -2641,7 +2933,7 @@ M mov r10, 1 ; if (imm >> 31) == 1
 M mov r11, r10 ; if (imm >> 31) == 1
 M mov r10, [rbp-38] ; if (imm >> 31) == 1
 M cmp r10, r11 ; if (imm >> 31) == 1
-M jne $_if79e ; if (imm >> 31) == 1
+M jne $_if89e ; if (imm >> 31) == 1
 M mov r10, [rbp-20] ; imm = imm - (1 << 32)
 M mov [rbp-38], r10 ; imm = imm - (1 << 32)
 M mov r10, 1 ; imm = imm - (1 << 32)
@@ -2655,7 +2947,7 @@ M mov r11, r10 ; imm = imm - (1 << 32)
 M mov r10, [rbp-38] ; imm = imm - (1 << 32)
 M sub r10, r11 ; imm = imm - (1 << 32)
 M mov [rbp-20], r10 ; imm = imm - (1 << 32)
-:_if79e
+:_if89e
 M lea r10, [rip+$regs] ; a = regs[rd] + imm
 M mov [rbp-40], r10 ; a = regs[rd] + imm
 M mov r10, [rbp-10] ; a = regs[rd] + imm
@@ -2682,12 +2974,12 @@ M mov r10, 0 ; if a >> 31 != 0
 M mov r11, r10 ; if a >> 31 != 0
 M mov r10, [rbp-38] ; if a >> 31 != 0
 M cmp r10, r11 ; if a >> 31 != 0
-M je $_if80e ; if a >> 31 != 0
+M je $_if90e ; if a >> 31 != 0
 M mov r10, 4 ; fail_trap(4)
 M mov [rbp-48], r10 ; fail_trap(4)
 M mov rcx, [rbp-48] ; fail_trap(4)
 M call $fail_trap ; fail_trap(4)
-:_if80e
+:_if90e
 M mov r10, [rbp-28] ; if a + 8 > memsize
 M mov [rbp-40], r10 ; if a + 8 > memsize
 M mov r10, 8 ; if a + 8 > memsize
@@ -2699,12 +2991,12 @@ M mov r10, [rip+$memsize] ; if a + 8 > memsize
 M mov r11, r10 ; if a + 8 > memsize
 M mov r10, [rbp-38] ; if a + 8 > memsize
 M cmp r10, r11 ; if a + 8 > memsize
-M jle $_if81e ; if a + 8 > memsize
+M jle $_if91e ; if a + 8 > memsize
 M mov r10, 4 ; fail_trap(4)
 M mov [rbp-48], r10 ; fail_trap(4)
 M mov rcx, [rbp-48] ; fail_trap(4)
 M call $fail_trap ; fail_trap(4)
-:_if81e
+:_if91e
 M lea r10, [rip+$regs] ; v = regs[ra]
 M mov [rbp-38], r10 ; v = regs[ra]
 M mov r10, [rbp-18] ; v = regs[ra]
@@ -2952,12 +3244,12 @@ M mov r10, 0 ; if rd != 0
 M mov r11, r10 ; if rd != 0
 M mov r10, [rbp-18] ; if rd != 0
 M cmp r10, r11 ; if rd != 0
-M je $_if82e ; if rd != 0
+M je $_if92e ; if rd != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if82e
+:_if92e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-28], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -3008,12 +3300,12 @@ M mov r10, F ; if rd > 15
 M mov r11, r10 ; if rd > 15
 M mov r10, [rbp-18] ; if rd > 15
 M cmp r10, r11 ; if rd > 15
-M jle $_if83e ; if rd > 15
+M jle $_if93e ; if rd > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if83e
+:_if93e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-28], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -3041,11 +3333,11 @@ M mov r10, 0 ; if regs[rd] != 0
 M mov r11, r10 ; if regs[rd] != 0
 M mov r10, [rbp-18] ; if regs[rd] != 0
 M cmp r10, r11 ; if regs[rd] != 0
-M je $_if84 ; if regs[rd] != 0
+M je $_if94 ; if regs[rd] != 0
 M mov r10, [rbp-10] ; pc = imm
 M mov [rip+$pc], r10 ; pc = imm
-M jmp $_if84e ; if regs[rd] != 0
-:_if84
+M jmp $_if94e ; if regs[rd] != 0
+:_if94
 M mov r10, [rip+$pc] ; pc = pc + 6
 M mov [rbp-18], r10 ; pc = pc + 6
 M mov r10, 6 ; pc = pc + 6
@@ -3053,7 +3345,7 @@ M mov r11, r10 ; pc = pc + 6
 M mov r10, [rbp-18] ; pc = pc + 6
 M add r10, r11 ; pc = pc + 6
 M mov [rip+$pc], r10 ; pc = pc + 6
-:_if84e
+:_if94e
 M mov r10, [rip+$steps] ; steps = steps + 1
 M mov [rbp-18], r10 ; steps = steps + 1
 M mov r10, 1 ; steps = steps + 1
@@ -3091,7 +3383,7 @@ M mov r10, 0 ; if (b ^ s) > 0
 M mov r11, r10 ; if (b ^ s) > 0
 M mov r10, [rbp-30] ; if (b ^ s) > 0
 M cmp r10, r11 ; if (b ^ s) > 0
-M jle $_if85e ; if (b ^ s) > 0
+M jle $_if95e ; if (b ^ s) > 0
 M mov r10, 0 ; uq = 0
 M mov [rip+$uq], r10 ; uq = 0
 M mov r10, [rbp-8] ; ur = a
@@ -3112,7 +3404,7 @@ M xor r10, r11 ; if (a ^ s) >= (b ^ s)
 M mov r11, r10 ; if (a ^ s) >= (b ^ s)
 M mov r10, [rbp-30] ; if (a ^ s) >= (b ^ s)
 M cmp r10, r11 ; if (a ^ s) >= (b ^ s)
-M jl $_if86e ; if (a ^ s) >= (b ^ s)
+M jl $_if96e ; if (a ^ s) >= (b ^ s)
 M mov r10, 1 ; uq = 1
 M mov [rip+$uq], r10 ; uq = 1
 M mov r10, [rbp-8] ; ur = a - b
@@ -3122,27 +3414,27 @@ M mov r11, r10 ; ur = a - b
 M mov r10, [rbp-30] ; ur = a - b
 M sub r10, r11 ; ur = a - b
 M mov [rip+$ur], r10 ; ur = a - b
-:_if86e
+:_if96e
 M mov r10, 0 ; return 0
 M mov rax, r10 ; return 0
 M mov rsp, rbp ; выход udivmod
 M pop rbp ; выход udivmod
 M ret ; выход udivmod
-:_if85e
+:_if95e
 M mov r10, 0 ; uq = 0
 M mov [rip+$uq], r10 ; uq = 0
 M mov r10, 0 ; r = 0
 M mov [rbp-20], r10 ; r = 0
 M mov r10, 3F ; i = 63
 M mov [rbp-18], r10 ; i = 63
-:_w87
+:_w97
 M mov r10, [rbp-18] ; while i >= 0
 M mov [rbp-30], r10 ; while i >= 0
 M mov r10, 0 ; while i >= 0
 M mov r11, r10 ; while i >= 0
 M mov r10, [rbp-30] ; while i >= 0
 M cmp r10, r11 ; while i >= 0
-M jl $_w87e ; while i >= 0
+M jl $_w97e ; while i >= 0
 M mov r10, [rbp-20] ; r = (r << 1) | ((a >> i) & 1)
 M mov [rbp-38], r10 ; r = (r << 1) | ((a >> i) & 1)
 M mov r10, 1 ; r = (r << 1) | ((a >> i) & 1)
@@ -3183,7 +3475,7 @@ M xor r10, r11 ; if (r ^ s) >= (b ^ s)
 M mov r11, r10 ; if (r ^ s) >= (b ^ s)
 M mov r10, [rbp-30] ; if (r ^ s) >= (b ^ s)
 M cmp r10, r11 ; if (r ^ s) >= (b ^ s)
-M jl $_if88e ; if (r ^ s) >= (b ^ s)
+M jl $_if98e ; if (r ^ s) >= (b ^ s)
 M mov r10, [rbp-20] ; r = r - b
 M mov [rbp-30], r10 ; r = r - b
 M mov r10, [rbp-10] ; r = r - b
@@ -3204,7 +3496,7 @@ M mov r11, r10 ; uq = uq | (1 << i)
 M mov r10, [rbp-30] ; uq = uq | (1 << i)
 M or r10, r11 ; uq = uq | (1 << i)
 M mov [rip+$uq], r10 ; uq = uq | (1 << i)
-:_if88e
+:_if98e
 M mov r10, [rbp-18] ; i = i - 1
 M mov [rbp-30], r10 ; i = i - 1
 M mov r10, 1 ; i = i - 1
@@ -3212,8 +3504,8 @@ M mov r11, r10 ; i = i - 1
 M mov r10, [rbp-30] ; i = i - 1
 M sub r10, r11 ; i = i - 1
 M mov [rbp-18], r10 ; i = i - 1
-M jmp $_w87 ; while i >= 0
-:_w87e
+M jmp $_w97 ; while i >= 0
+:_w97e
 M mov r10, [rbp-20] ; ur = r
 M mov [rip+$ur], r10 ; ur = r
 M mov r10, 0 ; return 0
@@ -3270,12 +3562,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if89e ; if b2 > 15
+M jle $_if99e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if89e
+:_if99e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] * regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] * regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] * regs[b2]
@@ -3375,12 +3667,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-38] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if90e ; if b2 > 15
+M jle $_if100e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-48], r10 ; fail_trap(1)
 M mov rcx, [rbp-48] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if90e
+:_if100e
 M lea r10, [rip+$regs] ; y = regs[b2]
 M mov [rbp-38], r10 ; y = regs[b2]
 M mov r10, [rbp-10] ; y = regs[b2]
@@ -3396,12 +3688,12 @@ M mov r10, 0 ; if y == 0
 M mov r11, r10 ; if y == 0
 M mov r10, [rbp-38] ; if y == 0
 M cmp r10, r11 ; if y == 0
-M jne $_if91e ; if y == 0
+M jne $_if101e ; if y == 0
 M mov r10, 7 ; fail_trap(7)
 M mov [rbp-48], r10 ; fail_trap(7)
 M mov rcx, [rbp-48] ; fail_trap(7)
 M call $fail_trap ; fail_trap(7)
-:_if91e
+:_if101e
 M lea r10, [rip+$regs] ; x = regs[ra]
 M mov [rbp-38], r10 ; x = regs[ra]
 M mov r10, [rbp-20] ; x = regs[ra]
@@ -3498,12 +3790,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-38] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if92e ; if b2 > 15
+M jle $_if102e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-48], r10 ; fail_trap(1)
 M mov rcx, [rbp-48] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if92e
+:_if102e
 M lea r10, [rip+$regs] ; y = regs[b2]
 M mov [rbp-38], r10 ; y = regs[b2]
 M mov r10, [rbp-10] ; y = regs[b2]
@@ -3519,12 +3811,12 @@ M mov r10, 0 ; if y == 0
 M mov r11, r10 ; if y == 0
 M mov r10, [rbp-38] ; if y == 0
 M cmp r10, r11 ; if y == 0
-M jne $_if93e ; if y == 0
+M jne $_if103e ; if y == 0
 M mov r10, 7 ; fail_trap(7)
 M mov [rbp-48], r10 ; fail_trap(7)
 M mov rcx, [rbp-48] ; fail_trap(7)
 M call $fail_trap ; fail_trap(7)
-:_if93e
+:_if103e
 M lea r10, [rip+$regs] ; x = regs[ra]
 M mov [rbp-38], r10 ; x = regs[ra]
 M mov r10, [rbp-20] ; x = regs[ra]
@@ -3621,12 +3913,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-38] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if94e ; if b2 > 15
+M jle $_if104e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-50], r10 ; fail_trap(1)
 M mov rcx, [rbp-50] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if94e
+:_if104e
 M lea r10, [rip+$regs] ; v = regs[ra]
 M mov [rbp-38], r10 ; v = regs[ra]
 M mov r10, [rbp-20] ; v = regs[ra]
@@ -3656,14 +3948,14 @@ M mov r10, 0 ; if v < 0
 M mov r11, r10 ; if v < 0
 M mov r10, [rbp-38] ; if v < 0
 M cmp r10, r11 ; if v < 0
-M jge $_if95 ; if v < 0
+M jge $_if105 ; if v < 0
 M mov r10, [rbp-30] ; if n > 0
 M mov [rbp-38], r10 ; if n > 0
 M mov r10, 0 ; if n > 0
 M mov r11, r10 ; if n > 0
 M mov r10, [rbp-38] ; if n > 0
 M cmp r10, r11 ; if n > 0
-M jle $_if96e ; if n > 0
+M jle $_if106e ; if n > 0
 M mov r10, [rbp-28] ; v = (v >> n) | (-(1 << (64 - n)))
 M mov [rbp-40], r10 ; v = (v >> n) | (-(1 << (64 - n)))
 M mov r10, [rbp-30] ; v = (v >> n) | (-(1 << (64 - n)))
@@ -3689,9 +3981,9 @@ M mov r11, r10 ; v = (v >> n) | (-(1 << (64 - n)))
 M mov r10, [rbp-38] ; v = (v >> n) | (-(1 << (64 - n)))
 M or r10, r11 ; v = (v >> n) | (-(1 << (64 - n)))
 M mov [rbp-28], r10 ; v = (v >> n) | (-(1 << (64 - n)))
-:_if96e
-M jmp $_if95e ; if v < 0
-:_if95
+:_if106e
+M jmp $_if105e ; if v < 0
+:_if105
 M mov r10, [rbp-28] ; v = v >> n
 M mov [rbp-38], r10 ; v = v >> n
 M mov r10, [rbp-30] ; v = v >> n
@@ -3700,7 +3992,7 @@ M mov r10, [rbp-38] ; v = v >> n
 M mov rcx, r11 ; v = v >> n
 M shr r10, cl ; v = v >> n
 M mov [rbp-28], r10 ; v = v >> n
-:_if95e
+:_if105e
 M lea r10, [rip+$regs] ; regs[rd] = v
 M mov [rbp-58], r10 ; regs[rd] = v
 M mov r10, [rbp-18] ; regs[rd] = v
@@ -3754,24 +4046,24 @@ M mov r10, 0 ; if rd != 0
 M mov r11, r10 ; if rd != 0
 M mov r10, [rbp-18] ; if rd != 0
 M cmp r10, r11 ; if rd != 0
-M je $_if97e ; if rd != 0
+M je $_if107e ; if rd != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if97e
+:_if107e
 M mov r10, [rip+$csp] ; if csp >= 1024
 M mov [rbp-18], r10 ; if csp >= 1024
 M mov r10, 400 ; if csp >= 1024
 M mov r11, r10 ; if csp >= 1024
 M mov r10, [rbp-18] ; if csp >= 1024
 M cmp r10, r11 ; if csp >= 1024
-M jl $_if98e ; if csp >= 1024
+M jl $_if108e ; if csp >= 1024
 M mov r10, 5 ; fail_trap(5)
 M mov [rbp-28], r10 ; fail_trap(5)
 M mov rcx, [rbp-28] ; fail_trap(5)
 M call $fail_trap ; fail_trap(5)
-:_if98e
+:_if108e
 M lea r10, [rip+$cstack] ; cstack[csp] = pc + 6
 M mov [rbp-38], r10 ; cstack[csp] = pc + 6
 M mov r10, [rip+$csp] ; cstack[csp] = pc + 6
@@ -3834,12 +4126,12 @@ M mov r10, 0 ; if csp == 0
 M mov r11, r10 ; if csp == 0
 M mov r10, [rbp-8] ; if csp == 0
 M cmp r10, r11 ; if csp == 0
-M jne $_if99e ; if csp == 0
+M jne $_if109e ; if csp == 0
 M mov r10, 5 ; fail_trap(5)
 M mov [rbp-10], r10 ; fail_trap(5)
 M mov rcx, [rbp-10] ; fail_trap(5)
 M call $fail_trap ; fail_trap(5)
-:_if99e
+:_if109e
 M mov r10, [rip+$csp] ; csp = csp - 1
 M mov [rbp-8], r10 ; csp = csp - 1
 M mov r10, 1 ; csp = csp - 1
@@ -3878,14 +4170,14 @@ M mov [rbp-18], r8 ; кадр copy_str
 M mov [rbp-20], r9 ; кадр copy_str
 M mov r10, 0 ; j = 0
 M mov [rbp-28], r10 ; j = 0
-:_w100
+:_w110
 M mov r10, [rbp-28] ; while j < n
 M mov [rbp-38], r10 ; while j < n
 M mov r10, [rbp-20] ; while j < n
 M mov r11, r10 ; while j < n
 M mov r10, [rbp-38] ; while j < n
 M cmp r10, r11 ; while j < n
-M jge $_w100e ; while j < n
+M jge $_w110e ; while j < n
 M mov r10, [rbp-18] ; c = getb(src, j)
 M mov [rbp-38], r10 ; c = getb(src, j)
 M mov r10, [rbp-28] ; c = getb(src, j)
@@ -3915,8 +4207,8 @@ M mov r11, r10 ; j = j + 1
 M mov r10, [rbp-38] ; j = j + 1
 M add r10, r11 ; j = j + 1
 M mov [rbp-28], r10 ; j = j + 1
-M jmp $_w100 ; while j < n
-:_w100e
+M jmp $_w110 ; while j < n
+:_w110e
 M mov r10, [rbp-10] ; return k + n
 M mov [rbp-38], r10 ; return k + n
 M mov r10, [rbp-20] ; return k + n
@@ -3942,7 +4234,7 @@ M mov r10, 0 ; if v == 0
 M mov r11, r10 ; if v == 0
 M mov r10, [rbp-D0] ; if v == 0
 M cmp r10, r11 ; if v == 0
-M jne $_if101e ; if v == 0
+M jne $_if111e ; if v == 0
 M mov r10, [rbp-8] ; setb(dst, k, 48)
 M mov [rbp-E8], r10 ; setb(dst, k, 48)
 M mov r10, [rbp-10] ; setb(dst, k, 48)
@@ -3963,15 +4255,15 @@ M mov rax, r10 ; return k + 1
 M mov rsp, rbp ; выход out_dec
 M pop rbp ; выход out_dec
 M ret ; выход out_dec
-:_if101e
-:_w102
+:_if111e
+:_w112
 M mov r10, [rbp-18] ; while v > 0
 M mov [rbp-D0], r10 ; while v > 0
 M mov r10, 0 ; while v > 0
 M mov r11, r10 ; while v > 0
 M mov r10, [rbp-D0] ; while v > 0
 M cmp r10, r11 ; while v > 0
-M jle $_w102e ; while v > 0
+M jle $_w112e ; while v > 0
 M lea r10, [rbp-B8] ; setb(t, n, 48 + v % 10)
 M mov [rbp-E8], r10 ; setb(t, n, 48 + v % 10)
 M mov r10, [rbp-C8] ; setb(t, n, 48 + v % 10)
@@ -4012,18 +4304,18 @@ M mov r11, r10 ; n = n + 1
 M mov r10, [rbp-D0] ; n = n + 1
 M add r10, r11 ; n = n + 1
 M mov [rbp-C8], r10 ; n = n + 1
-M jmp $_w102 ; while v > 0
-:_w102e
+M jmp $_w112 ; while v > 0
+:_w112e
 M mov r10, 0 ; j = 0
 M mov [rbp-C0], r10 ; j = 0
-:_w103
+:_w113
 M mov r10, [rbp-C0] ; while j < n
 M mov [rbp-D0], r10 ; while j < n
 M mov r10, [rbp-C8] ; while j < n
 M mov r11, r10 ; while j < n
 M mov r10, [rbp-D0] ; while j < n
 M cmp r10, r11 ; while j < n
-M jge $_w103e ; while j < n
+M jge $_w113e ; while j < n
 M mov r10, [rbp-8] ; setb(dst, k + j, getb(t, n - 1 - j))
 M mov [rbp-E8], r10 ; setb(dst, k + j, getb(t, n - 1 - j))
 M mov r10, [rbp-10] ; setb(dst, k + j, getb(t, n - 1 - j))
@@ -4061,8 +4353,8 @@ M mov r11, r10 ; j = j + 1
 M mov r10, [rbp-D0] ; j = j + 1
 M add r10, r11 ; j = j + 1
 M mov [rbp-C0], r10 ; j = j + 1
-M jmp $_w103 ; while j < n
-:_w103e
+M jmp $_w113 ; while j < n
+:_w113e
 M mov r10, [rbp-10] ; return k + n
 M mov [rbp-D0], r10 ; return k + n
 M mov r10, [rbp-C8] ; return k + n
@@ -4212,12 +4504,12 @@ M mov r10, 0 ; if (b1 & 15) != 0
 M mov r11, r10 ; if (b1 & 15) != 0
 M mov r10, [rbp-20] ; if (b1 & 15) != 0
 M cmp r10, r11 ; if (b1 & 15) != 0
-M je $_if104e ; if (b1 & 15) != 0
+M je $_if114e ; if (b1 & 15) != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-30], r10 ; fail_trap(1)
 M mov rcx, [rbp-30] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if104e
+:_if114e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-30], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -4244,7 +4536,7 @@ M mov r10, 1 ; if (imm >> 31) == 1
 M mov r11, r10 ; if (imm >> 31) == 1
 M mov r10, [rbp-20] ; if (imm >> 31) == 1
 M cmp r10, r11 ; if (imm >> 31) == 1
-M jne $_if105e ; if (imm >> 31) == 1
+M jne $_if115e ; if (imm >> 31) == 1
 M mov r10, [rbp-18] ; imm = imm - (1 << 32)
 M mov [rbp-20], r10 ; imm = imm - (1 << 32)
 M mov r10, 1 ; imm = imm - (1 << 32)
@@ -4258,7 +4550,7 @@ M mov r11, r10 ; imm = imm - (1 << 32)
 M mov r10, [rbp-20] ; imm = imm - (1 << 32)
 M sub r10, r11 ; imm = imm - (1 << 32)
 M mov [rbp-18], r10 ; imm = imm - (1 << 32)
-:_if105e
+:_if115e
 M lea r10, [rip+$regs] ; regs[rd] = imm
 M mov [rbp-40], r10 ; regs[rd] = imm
 M mov r10, [rbp-10] ; regs[rd] = imm
@@ -4339,12 +4631,12 @@ M mov r10, 0 ; if b2 != 0
 M mov r11, r10 ; if b2 != 0
 M mov r10, [rbp-28] ; if b2 != 0
 M cmp r10, r11 ; if b2 != 0
-M je $_if106e ; if b2 != 0
+M je $_if116e ; if b2 != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if106e
+:_if116e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra]
@@ -4432,12 +4724,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if107e ; if b2 > 15
+M jle $_if117e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if107e
+:_if117e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] + regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] + regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] + regs[b2]
@@ -4537,12 +4829,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if108e ; if b2 > 15
+M jle $_if118e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if108e
+:_if118e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] - regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] - regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] - regs[b2]
@@ -4642,12 +4934,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if109e ; if b2 > 15
+M jle $_if119e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if109e
+:_if119e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] & regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] & regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] & regs[b2]
@@ -4747,12 +5039,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if110e ; if b2 > 15
+M jle $_if120e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if110e
+:_if120e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] | regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] | regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] | regs[b2]
@@ -4852,12 +5144,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if111e ; if b2 > 15
+M jle $_if121e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if111e
+:_if121e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] ^ regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] ^ regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] ^ regs[b2]
@@ -4957,12 +5249,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if112e ; if b2 > 15
+M jle $_if122e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-40], r10 ; fail_trap(1)
 M mov rcx, [rbp-40] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if112e
+:_if122e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] << (regs[b2] & 63)
 M mov [rbp-48], r10 ; regs[rd] = regs[ra] << (regs[b2] & 63)
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] << (regs[b2] & 63)
@@ -5068,12 +5360,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if113e ; if b2 > 15
+M jle $_if123e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-40], r10 ; fail_trap(1)
 M mov rcx, [rbp-40] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if113e
+:_if123e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] >> (regs[b2] & 63)
 M mov [rbp-48], r10 ; regs[rd] = regs[ra] >> (regs[b2] & 63)
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] >> (regs[b2] & 63)
@@ -5179,12 +5471,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if114e ; if b2 > 15
+M jle $_if124e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if114e
+:_if124e
 M lea r10, [rip+$regs] ; if regs[ra] < regs[b2]
 M mov [rbp-30], r10 ; if regs[ra] < regs[b2]
 M mov r10, [rbp-20] ; if regs[ra] < regs[b2]
@@ -5205,7 +5497,7 @@ M mov r10, [r10] ; if regs[ra] < regs[b2]
 M mov r11, r10 ; if regs[ra] < regs[b2]
 M mov r10, [rbp-28] ; if regs[ra] < regs[b2]
 M cmp r10, r11 ; if regs[ra] < regs[b2]
-M jge $_if115 ; if regs[ra] < regs[b2]
+M jge $_if125 ; if regs[ra] < regs[b2]
 M lea r10, [rip+$regs] ; regs[rd] = 1
 M mov [rbp-40], r10 ; regs[rd] = 1
 M mov r10, [rbp-18] ; regs[rd] = 1
@@ -5218,8 +5510,8 @@ M shl r11, 3 ; regs[rd] = 1
 M add r10, r11 ; regs[rd] = 1
 M mov r11, [rbp-50] ; regs[rd] = 1
 M mov [r10], r11 ; regs[rd] = 1
-M jmp $_if115e ; if regs[ra] < regs[b2]
-:_if115
+M jmp $_if125e ; if regs[ra] < regs[b2]
+:_if125
 M lea r10, [rip+$regs] ; regs[rd] = 0
 M mov [rbp-40], r10 ; regs[rd] = 0
 M mov r10, [rbp-18] ; regs[rd] = 0
@@ -5232,7 +5524,7 @@ M shl r11, 3 ; regs[rd] = 0
 M add r10, r11 ; regs[rd] = 0
 M mov r11, [rbp-50] ; regs[rd] = 0
 M mov [r10], r11 ; regs[rd] = 0
-:_if115e
+:_if125e
 M mov r10, [rip+$pc] ; pc = pc + 3
 M mov [rbp-28], r10 ; pc = pc + 3
 M mov r10, 3 ; pc = pc + 3
@@ -5301,12 +5593,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if116e ; if b2 > 15
+M jle $_if126e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if116e
+:_if126e
 M lea r10, [rip+$regs] ; if regs[ra] == regs[b2]
 M mov [rbp-30], r10 ; if regs[ra] == regs[b2]
 M mov r10, [rbp-20] ; if regs[ra] == regs[b2]
@@ -5327,7 +5619,7 @@ M mov r10, [r10] ; if regs[ra] == regs[b2]
 M mov r11, r10 ; if regs[ra] == regs[b2]
 M mov r10, [rbp-28] ; if regs[ra] == regs[b2]
 M cmp r10, r11 ; if regs[ra] == regs[b2]
-M jne $_if117 ; if regs[ra] == regs[b2]
+M jne $_if127 ; if regs[ra] == regs[b2]
 M lea r10, [rip+$regs] ; regs[rd] = 1
 M mov [rbp-40], r10 ; regs[rd] = 1
 M mov r10, [rbp-18] ; regs[rd] = 1
@@ -5340,8 +5632,8 @@ M shl r11, 3 ; regs[rd] = 1
 M add r10, r11 ; regs[rd] = 1
 M mov r11, [rbp-50] ; regs[rd] = 1
 M mov [r10], r11 ; regs[rd] = 1
-M jmp $_if117e ; if regs[ra] == regs[b2]
-:_if117
+M jmp $_if127e ; if regs[ra] == regs[b2]
+:_if127
 M lea r10, [rip+$regs] ; regs[rd] = 0
 M mov [rbp-40], r10 ; regs[rd] = 0
 M mov r10, [rbp-18] ; regs[rd] = 0
@@ -5354,7 +5646,7 @@ M shl r11, 3 ; regs[rd] = 0
 M add r10, r11 ; regs[rd] = 0
 M mov r11, [rbp-50] ; regs[rd] = 0
 M mov [r10], r11 ; regs[rd] = 0
-:_if117e
+:_if127e
 M mov r10, [rip+$pc] ; pc = pc + 3
 M mov [rbp-28], r10 ; pc = pc + 3
 M mov r10, 3 ; pc = pc + 3
@@ -5396,12 +5688,12 @@ M mov r10, 0 ; if rd != 0
 M mov r11, r10 ; if rd != 0
 M mov r10, [rbp-18] ; if rd != 0
 M cmp r10, r11 ; if rd != 0
-M je $_if118e ; if rd != 0
+M je $_if128e ; if rd != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if118e
+:_if128e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-28], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -5438,38 +5730,38 @@ M mov rbp, rsp ; кадр interp
 M sub rsp, 60 ; кадр interp
 M mov r10, 1 ; go = 1
 M mov [rbp-10], r10 ; go = 1
-:_w119
+:_w129
 M mov r10, [rbp-10] ; while go == 1
 M mov [rbp-18], r10 ; while go == 1
 M mov r10, 1 ; while go == 1
 M mov r11, r10 ; while go == 1
 M mov r10, [rbp-18] ; while go == 1
 M cmp r10, r11 ; while go == 1
-M jne $_w119e ; while go == 1
+M jne $_w129e ; while go == 1
 M mov r10, [rip+$steps] ; if steps >= steplim
 M mov [rbp-18], r10 ; if steps >= steplim
 M mov r10, [rip+$steplim] ; if steps >= steplim
 M mov r11, r10 ; if steps >= steplim
 M mov r10, [rbp-18] ; if steps >= steplim
 M cmp r10, r11 ; if steps >= steplim
-M jl $_if120e ; if steps >= steplim
+M jl $_if130e ; if steps >= steplim
 M mov r10, 6 ; fail_trap(6)
 M mov [rbp-28], r10 ; fail_trap(6)
 M mov rcx, [rbp-28] ; fail_trap(6)
 M call $fail_trap ; fail_trap(6)
-:_if120e
+:_if130e
 M mov r10, [rip+$pc] ; if pc >= codesize
 M mov [rbp-18], r10 ; if pc >= codesize
 M mov r10, [rip+$codesize] ; if pc >= codesize
 M mov r11, r10 ; if pc >= codesize
 M mov r10, [rbp-18] ; if pc >= codesize
 M cmp r10, r11 ; if pc >= codesize
-M jl $_if121e ; if pc >= codesize
+M jl $_if131e ; if pc >= codesize
 M mov r10, 2 ; fail_trap(2)
 M mov [rbp-28], r10 ; fail_trap(2)
 M mov rcx, [rbp-28] ; fail_trap(2)
 M call $fail_trap ; fail_trap(2)
-:_if121e
+:_if131e
 M mov r10, [rip+$codebuf] ; op = getb(codebuf, pc)
 M mov [rbp-18], r10 ; op = getb(codebuf, pc)
 M mov r10, [rip+$pc] ; op = getb(codebuf, pc)
@@ -5483,60 +5775,60 @@ M mov r10, 1 ; if op < 1 || op > 24
 M mov r11, r10 ; if op < 1 || op > 24
 M mov r10, [rbp-18] ; if op < 1 || op > 24
 M cmp r10, r11 ; if op < 1 || op > 24
-M jge $_if122d2 ; if op < 1 || op > 24
-M jmp $_if122t ; if op < 1 || op > 24
-:_if122d2
+M jge $_if132d2 ; if op < 1 || op > 24
+M jmp $_if132t ; if op < 1 || op > 24
+:_if132d2
 M mov r10, [rbp-8] ; if op < 1 || op > 24
 M mov [rbp-18], r10 ; if op < 1 || op > 24
 M mov r10, 18 ; if op < 1 || op > 24
 M mov r11, r10 ; if op < 1 || op > 24
 M mov r10, [rbp-18] ; if op < 1 || op > 24
 M cmp r10, r11 ; if op < 1 || op > 24
-M jle $_if122e ; if op < 1 || op > 24
-:_if122t
+M jle $_if132e ; if op < 1 || op > 24
+:_if132t
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if122e
+:_if132e
 M mov r10, [rbp-8] ; if op != 24
 M mov [rbp-18], r10 ; if op != 24
 M mov r10, 18 ; if op != 24
 M mov r11, r10 ; if op != 24
 M mov r10, [rbp-18] ; if op != 24
 M cmp r10, r11 ; if op != 24
-M je $_if123e ; if op != 24
+M je $_if133e ; if op != 24
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, 2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jl $_if124d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+M jl $_if134d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, B ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jg $_if124d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jmp $_if124t ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if124d2
+M jg $_if134d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+M jmp $_if134t ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if134d2
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, 13 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jl $_if124 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+M jl $_if134 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, 16 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jg $_if124 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if124t
+M jg $_if134 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if134t
 M mov r10, [rip+$pc] ; if pc + 3 > codesize
 M mov [rbp-20], r10 ; if pc + 3 > codesize
 M mov r10, 3 ; if pc + 3 > codesize
@@ -5548,14 +5840,14 @@ M mov r10, [rip+$codesize] ; if pc + 3 > codesize
 M mov r11, r10 ; if pc + 3 > codesize
 M mov r10, [rbp-18] ; if pc + 3 > codesize
 M cmp r10, r11 ; if pc + 3 > codesize
-M jle $_if125e ; if pc + 3 > codesize
+M jle $_if135e ; if pc + 3 > codesize
 M mov r10, 2 ; fail_trap(2)
 M mov [rbp-28], r10 ; fail_trap(2)
 M mov rcx, [rbp-28] ; fail_trap(2)
 M call $fail_trap ; fail_trap(2)
-:_if125e
-M jmp $_if124e ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if124
+:_if135e
+M jmp $_if134e ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if134
 M mov r10, [rip+$pc] ; if pc + 6 > codesize
 M mov [rbp-20], r10 ; if pc + 6 > codesize
 M mov r10, 6 ; if pc + 6 > codesize
@@ -5567,254 +5859,254 @@ M mov r10, [rip+$codesize] ; if pc + 6 > codesize
 M mov r11, r10 ; if pc + 6 > codesize
 M mov r10, [rbp-18] ; if pc + 6 > codesize
 M cmp r10, r11 ; if pc + 6 > codesize
-M jle $_if126e ; if pc + 6 > codesize
+M jle $_if136e ; if pc + 6 > codesize
 M mov r10, 2 ; fail_trap(2)
 M mov [rbp-28], r10 ; fail_trap(2)
 M mov rcx, [rbp-28] ; fail_trap(2)
 M call $fail_trap ; fail_trap(2)
-:_if126e
-:_if124e
-:_if123e
+:_if136e
+:_if134e
+:_if133e
 M mov r10, [rbp-8] ; if op == 1
 M mov [rbp-18], r10 ; if op == 1
 M mov r10, 1 ; if op == 1
 M mov r11, r10 ; if op == 1
 M mov r10, [rbp-18] ; if op == 1
 M cmp r10, r11 ; if op == 1
-M jne $_if127e ; if op == 1
+M jne $_if137e ; if op == 1
 M call $op_const ; op_const()
-M jmp $_w119 ; continue
-:_if127e
+M jmp $_w129 ; continue
+:_if137e
 M mov r10, [rbp-8] ; if op == 2
 M mov [rbp-18], r10 ; if op == 2
 M mov r10, 2 ; if op == 2
 M mov r11, r10 ; if op == 2
 M mov r10, [rbp-18] ; if op == 2
 M cmp r10, r11 ; if op == 2
-M jne $_if128e ; if op == 2
+M jne $_if138e ; if op == 2
 M call $op_mov ; op_mov()
-M jmp $_w119 ; continue
-:_if128e
+M jmp $_w129 ; continue
+:_if138e
 M mov r10, [rbp-8] ; if op == 3
 M mov [rbp-18], r10 ; if op == 3
 M mov r10, 3 ; if op == 3
 M mov r11, r10 ; if op == 3
 M mov r10, [rbp-18] ; if op == 3
 M cmp r10, r11 ; if op == 3
-M jne $_if129e ; if op == 3
+M jne $_if139e ; if op == 3
 M call $op_add ; op_add()
-M jmp $_w119 ; continue
-:_if129e
+M jmp $_w129 ; continue
+:_if139e
 M mov r10, [rbp-8] ; if op == 4
 M mov [rbp-18], r10 ; if op == 4
 M mov r10, 4 ; if op == 4
 M mov r11, r10 ; if op == 4
 M mov r10, [rbp-18] ; if op == 4
 M cmp r10, r11 ; if op == 4
-M jne $_if130e ; if op == 4
+M jne $_if140e ; if op == 4
 M call $op_sub ; op_sub()
-M jmp $_w119 ; continue
-:_if130e
+M jmp $_w129 ; continue
+:_if140e
 M mov r10, [rbp-8] ; if op == 5
 M mov [rbp-18], r10 ; if op == 5
 M mov r10, 5 ; if op == 5
 M mov r11, r10 ; if op == 5
 M mov r10, [rbp-18] ; if op == 5
 M cmp r10, r11 ; if op == 5
-M jne $_if131e ; if op == 5
+M jne $_if141e ; if op == 5
 M call $op_and ; op_and()
-M jmp $_w119 ; continue
-:_if131e
+M jmp $_w129 ; continue
+:_if141e
 M mov r10, [rbp-8] ; if op == 6
 M mov [rbp-18], r10 ; if op == 6
 M mov r10, 6 ; if op == 6
 M mov r11, r10 ; if op == 6
 M mov r10, [rbp-18] ; if op == 6
 M cmp r10, r11 ; if op == 6
-M jne $_if132e ; if op == 6
+M jne $_if142e ; if op == 6
 M call $op_or ; op_or()
-M jmp $_w119 ; continue
-:_if132e
+M jmp $_w129 ; continue
+:_if142e
 M mov r10, [rbp-8] ; if op == 7
 M mov [rbp-18], r10 ; if op == 7
 M mov r10, 7 ; if op == 7
 M mov r11, r10 ; if op == 7
 M mov r10, [rbp-18] ; if op == 7
 M cmp r10, r11 ; if op == 7
-M jne $_if133e ; if op == 7
+M jne $_if143e ; if op == 7
 M call $op_xor ; op_xor()
-M jmp $_w119 ; continue
-:_if133e
+M jmp $_w129 ; continue
+:_if143e
 M mov r10, [rbp-8] ; if op == 8
 M mov [rbp-18], r10 ; if op == 8
 M mov r10, 8 ; if op == 8
 M mov r11, r10 ; if op == 8
 M mov r10, [rbp-18] ; if op == 8
 M cmp r10, r11 ; if op == 8
-M jne $_if134e ; if op == 8
+M jne $_if144e ; if op == 8
 M call $op_shl ; op_shl()
-M jmp $_w119 ; continue
-:_if134e
+M jmp $_w129 ; continue
+:_if144e
 M mov r10, [rbp-8] ; if op == 9
 M mov [rbp-18], r10 ; if op == 9
 M mov r10, 9 ; if op == 9
 M mov r11, r10 ; if op == 9
 M mov r10, [rbp-18] ; if op == 9
 M cmp r10, r11 ; if op == 9
-M jne $_if135e ; if op == 9
+M jne $_if145e ; if op == 9
 M call $op_shr ; op_shr()
-M jmp $_w119 ; continue
-:_if135e
+M jmp $_w129 ; continue
+:_if145e
 M mov r10, [rbp-8] ; if op == 10
 M mov [rbp-18], r10 ; if op == 10
 M mov r10, A ; if op == 10
 M mov r11, r10 ; if op == 10
 M mov r10, [rbp-18] ; if op == 10
 M cmp r10, r11 ; if op == 10
-M jne $_if136e ; if op == 10
+M jne $_if146e ; if op == 10
 M call $op_lt ; op_lt()
-M jmp $_w119 ; continue
-:_if136e
+M jmp $_w129 ; continue
+:_if146e
 M mov r10, [rbp-8] ; if op == 11
 M mov [rbp-18], r10 ; if op == 11
 M mov r10, B ; if op == 11
 M mov r11, r10 ; if op == 11
 M mov r10, [rbp-18] ; if op == 11
 M cmp r10, r11 ; if op == 11
-M jne $_if137e ; if op == 11
+M jne $_if147e ; if op == 11
 M call $op_eq ; op_eq()
-M jmp $_w119 ; continue
-:_if137e
+M jmp $_w129 ; continue
+:_if147e
 M mov r10, [rbp-8] ; if op == 12
 M mov [rbp-18], r10 ; if op == 12
 M mov r10, C ; if op == 12
 M mov r11, r10 ; if op == 12
 M mov r10, [rbp-18] ; if op == 12
 M cmp r10, r11 ; if op == 12
-M jne $_if138e ; if op == 12
+M jne $_if148e ; if op == 12
 M call $op_ldb ; op_ldb()
-M jmp $_w119 ; continue
-:_if138e
+M jmp $_w129 ; continue
+:_if148e
 M mov r10, [rbp-8] ; if op == 13
 M mov [rbp-18], r10 ; if op == 13
 M mov r10, D ; if op == 13
 M mov r11, r10 ; if op == 13
 M mov r10, [rbp-18] ; if op == 13
 M cmp r10, r11 ; if op == 13
-M jne $_if139e ; if op == 13
+M jne $_if149e ; if op == 13
 M call $op_stb ; op_stb()
-M jmp $_w119 ; continue
-:_if139e
+M jmp $_w129 ; continue
+:_if149e
 M mov r10, [rbp-8] ; if op == 14
 M mov [rbp-18], r10 ; if op == 14
 M mov r10, E ; if op == 14
 M mov r11, r10 ; if op == 14
 M mov r10, [rbp-18] ; if op == 14
 M cmp r10, r11 ; if op == 14
-M jne $_if140e ; if op == 14
+M jne $_if150e ; if op == 14
 M call $op_ldq ; op_ldq()
-M jmp $_w119 ; continue
-:_if140e
+M jmp $_w129 ; continue
+:_if150e
 M mov r10, [rbp-8] ; if op == 15
 M mov [rbp-18], r10 ; if op == 15
 M mov r10, F ; if op == 15
 M mov r11, r10 ; if op == 15
 M mov r10, [rbp-18] ; if op == 15
 M cmp r10, r11 ; if op == 15
-M jne $_if141e ; if op == 15
+M jne $_if151e ; if op == 15
 M call $op_stq ; op_stq()
-M jmp $_w119 ; continue
-:_if141e
+M jmp $_w129 ; continue
+:_if151e
 M mov r10, [rbp-8] ; if op == 16
 M mov [rbp-18], r10 ; if op == 16
 M mov r10, 10 ; if op == 16
 M mov r11, r10 ; if op == 16
 M mov r10, [rbp-18] ; if op == 16
 M cmp r10, r11 ; if op == 16
-M jne $_if142e ; if op == 16
+M jne $_if152e ; if op == 16
 M call $op_jmp ; op_jmp()
-M jmp $_w119 ; continue
-:_if142e
+M jmp $_w129 ; continue
+:_if152e
 M mov r10, [rbp-8] ; if op == 17
 M mov [rbp-18], r10 ; if op == 17
 M mov r10, 11 ; if op == 17
 M mov r11, r10 ; if op == 17
 M mov r10, [rbp-18] ; if op == 17
 M cmp r10, r11 ; if op == 17
-M jne $_if143e ; if op == 17
+M jne $_if153e ; if op == 17
 M call $op_jnz ; op_jnz()
-M jmp $_w119 ; continue
-:_if143e
+M jmp $_w129 ; continue
+:_if153e
 M mov r10, [rbp-8] ; if op == 18
 M mov [rbp-18], r10 ; if op == 18
 M mov r10, 12 ; if op == 18
 M mov r11, r10 ; if op == 18
 M mov r10, [rbp-18] ; if op == 18
 M cmp r10, r11 ; if op == 18
-M jne $_if144e ; if op == 18
+M jne $_if154e ; if op == 18
 M call $op_halt ; op_halt()
-:_if144e
+:_if154e
 M mov r10, [rbp-8] ; if op == 19
 M mov [rbp-18], r10 ; if op == 19
 M mov r10, 13 ; if op == 19
 M mov r11, r10 ; if op == 19
 M mov r10, [rbp-18] ; if op == 19
 M cmp r10, r11 ; if op == 19
-M jne $_if145e ; if op == 19
+M jne $_if155e ; if op == 19
 M call $op_mul ; op_mul()
-M jmp $_w119 ; continue
-:_if145e
+M jmp $_w129 ; continue
+:_if155e
 M mov r10, [rbp-8] ; if op == 20
 M mov [rbp-18], r10 ; if op == 20
 M mov r10, 14 ; if op == 20
 M mov r11, r10 ; if op == 20
 M mov r10, [rbp-18] ; if op == 20
 M cmp r10, r11 ; if op == 20
-M jne $_if146e ; if op == 20
+M jne $_if156e ; if op == 20
 M call $op_div ; op_div()
-M jmp $_w119 ; continue
-:_if146e
+M jmp $_w129 ; continue
+:_if156e
 M mov r10, [rbp-8] ; if op == 21
 M mov [rbp-18], r10 ; if op == 21
 M mov r10, 15 ; if op == 21
 M mov r11, r10 ; if op == 21
 M mov r10, [rbp-18] ; if op == 21
 M cmp r10, r11 ; if op == 21
-M jne $_if147e ; if op == 21
+M jne $_if157e ; if op == 21
 M call $op_mod ; op_mod()
-M jmp $_w119 ; continue
-:_if147e
+M jmp $_w129 ; continue
+:_if157e
 M mov r10, [rbp-8] ; if op == 22
 M mov [rbp-18], r10 ; if op == 22
 M mov r10, 16 ; if op == 22
 M mov r11, r10 ; if op == 22
 M mov r10, [rbp-18] ; if op == 22
 M cmp r10, r11 ; if op == 22
-M jne $_if148e ; if op == 22
+M jne $_if158e ; if op == 22
 M call $op_sra ; op_sra()
-:_if148e
+:_if158e
 M mov r10, [rbp-8] ; if op == 23
 M mov [rbp-18], r10 ; if op == 23
 M mov r10, 17 ; if op == 23
 M mov r11, r10 ; if op == 23
 M mov r10, [rbp-18] ; if op == 23
 M cmp r10, r11 ; if op == 23
-M jne $_if149e ; if op == 23
+M jne $_if159e ; if op == 23
 M call $op_call ; op_call()
-M jmp $_w119 ; continue
-:_if149e
+M jmp $_w129 ; continue
+:_if159e
 M mov r10, [rbp-8] ; if op == 24
 M mov [rbp-18], r10 ; if op == 24
 M mov r10, 18 ; if op == 24
 M mov r11, r10 ; if op == 24
 M mov r10, [rbp-18] ; if op == 24
 M cmp r10, r11 ; if op == 24
-M jne $_if150e ; if op == 24
+M jne $_if160e ; if op == 24
 M call $op_ret ; op_ret()
-M jmp $_w119 ; continue
-:_if150e
-M jmp $_w119 ; while go == 1
-:_w119e
+M jmp $_w129 ; continue
+:_if160e
+M jmp $_w129 ; while go == 1
+:_w129e
 M mov r10, 0 ; return 0
 M mov rax, r10 ; return 0
 M mov rsp, rbp ; выход interp
@@ -5831,6 +6123,7 @@ M mov rcx, [rbp-20] ; hstdout = GetStdHandle(-11)
 M call [rip+$_iat_getstdhandle] ; hstdout = GetStdHandle(-11)
 M mov r10, rax ; hstdout = GetStdHandle(-11)
 M mov [rip+$hstdout], r10 ; hstdout = GetStdHandle(-11)
+M call $get_kbd ; get_kbd()
 M call [rip+$_iat_getcommandlinea] ; cmdline = GetCommandLineA()
 M mov r10, rax ; cmdline = GetCommandLineA()
 M mov [rip+$cmdline], r10 ; cmdline = GetCommandLineA()
@@ -5898,7 +6191,7 @@ M neg r10 ; if fh == -1
 M mov r11, r10 ; if fh == -1
 M mov r10, [rbp-18] ; if fh == -1
 M cmp r10, r11 ; if fh == -1
-M jne $_if151e ; if fh == -1
+M jne $_if161e ; if fh == -1
 M lea r10, [rip+$s_oup] ; print_error(s_oup, len(s_oup), 4)
 M mov [rbp-20], r10 ; print_error(s_oup, len(s_oup), 4)
 M mov r10, 18 ; print_error(s_oup, len(s_oup), 4)
@@ -5909,7 +6202,7 @@ M mov rcx, [rbp-20] ; print_error(s_oup, len(s_oup), 4)
 M mov rdx, [rbp-28] ; print_error(s_oup, len(s_oup), 4)
 M mov r8, [rbp-30] ; print_error(s_oup, len(s_oup), 4)
 M call $print_error ; print_error(s_oup, len(s_oup), 4)
-:_if151e
+:_if161e
 M mov r10, [rbp-10] ; read_up(fh)
 M mov [rbp-20], r10 ; read_up(fh)
 M mov rcx, [rbp-20] ; read_up(fh)
@@ -5966,6 +6259,8 @@ DB 0D 0A ; str s_crlf = '\r\n'
 ; --- данные: глобальные переменные (нулевые ячейки) ---
 :hstdout
 DZ 8 ; var hstdout
+:hstdin
+DZ 8 ; var hstdin
 :cmdline
 DZ 8 ; var cmdline
 :written
@@ -5998,6 +6293,12 @@ DZ 8 ; var uq
 DZ 8 ; var ur
 :csp
 DZ 8 ; var csp
+:klast
+DZ 8 ; var klast
+:keof
+DZ 8 ; var keof
+:khas
+DZ 8 ; var khas
 :regs
 DZ 80 ; var regs[16]
 :got

@@ -433,10 +433,11 @@ MAP/M3-UNIVM-V.md; полная ревизия карточек/дублей —
 | K3-C006 | copy_str | C | готов | `MAP/M3-UNIVM.md` |
 | K3-C007 | out_dec | C | готов | `MAP/M3-UNIVM.md` |
 | K3-C008 | read_lim | C | готов | `MAP/M3-UNIVM.md` |
+| K3-C009 | get_kbd | C | готов (E10.2-2) | `MAP/M3-UNIVM.md` |
 | K3-J101 | op_jmp | J | готов | `MAP/M3-UNIVM.md` |
 | K3-J102 | op_jnz | J | готов | `MAP/M3-UNIVM.md` |
 | K3-M001 | get_ram | M | готов | `MAP/M3-UNIVM.md` |
-| K3-M101 | op_ldb | M | готов | `MAP/M3-UNIVM.md` |
+| K3-M101 | op_ldb | M | готов (клавиатура — E10.2-2) | `MAP/M3-UNIVM.md` |
 | K3-M102 | op_stb | M | готов | `MAP/M3-UNIVM.md` |
 | K3-M103 | op_ldq | M | готов | `MAP/M3-UNIVM.md` |
 | K3-M104 | op_stq | M | готов | `MAP/M3-UNIVM.md` |

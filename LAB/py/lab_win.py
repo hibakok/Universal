@@ -15,6 +15,12 @@ SPEC/11 п.3 не позволяет 7-аргументный CreateFileA; им�
 pCreateExParams — NULL, семантика disp 2/3 как у CreateFileA).
 С E6.4d-2 — GlobalAlloc (только GMEM_FIXED=0; тот же бамп-регион,
 что HeapAlloc; буферы каркаса wall.wall — вход 128 КиБ).
+С E10.2-2 — STDIN: ReadFile на хэндле STD_INPUT (0xF00D0002 от
+GetStdHandle(-10)) читает байты ВХОДНОГО ПОТОКА программы (Machine.stdin
+— bytes, умолчание пусто; параметр stdin у run/run_kv в lab_run):
+как перенаправление kernel.exe < input.txt на Windows — граница
+потока = got 0, НЕ ошибка (порт клавиатуры окна устройств UNIVM,
+SPEC/12 п. 6; диффтест — секция 14, T-E7-37).
 Файлы живут в виртуальной ФС (dict); stdout пишется в буфер bytes.
 """
 import lab_pe
@@ -33,6 +39,8 @@ HEAP_SIZE = 0x4000000         # 64 МиБ (E9.5-1b: было 16 МиБ — пи�
                                # E6.4d-4/3a: 8 -> 16 МиБ с outmem 2,1 МиБ
                                # каркаса — занято 98%)
 STD_OUTPUT_HANDLE = 0xFFFFFFF5  # -11
+STD_INPUT_HANDLE = 0xFFFFFFF6    # -10 (E10.2-2)
+STDIN_HANDLE = 0xF00D0002        # хэндл stdin (GetStdHandle(-10))
 INVALID_HANDLE_VALUE = 0xFFFFFFFFFFFFFFFF
 
 KERNEL32 = ["GetStdHandle", "WriteFile", "ExitProcess", "GetCommandLineA",
@@ -65,7 +73,8 @@ class Result:
 class Machine:
     """Собранная машина: память + CPU + заглушки. Метод run()."""
 
-    def __init__(self, exe_path, args, host_files=None, argv0=None):
+    def __init__(self, exe_path, args, host_files=None, argv0=None,
+                 stdin=b""):
         self.exe_path = exe_path
         self.pe = lab_pe.load(exe_path)
         imgsize = (self.pe["size_of_image"] + 0xFFF) & ~0xFFF
@@ -85,6 +94,8 @@ class Machine:
         self.cmdline[0:len(line)] = line
         self.stack = bytearray(STACK_SIZE)
         self.stdout = bytearray()
+        self.stdin = bytes(stdin)        # входной поток (E10.2-2)
+        self.stdin_pos = 0               # позиция чтения потока
         self.heap = bytearray(HEAP_SIZE)      # куча HeapAlloc (E6.4c)
         self.heap_pos = 0                     # бамп-курсор
         self.host = {self._norm(k): bytes(v) for k, v in
@@ -127,8 +138,13 @@ class Machine:
 
     # --- API kernel32 ---
     def _api_getstdhandle(self, cpu):
-        is_out = (cpu.r[1] & 0xFFFFFFFF) == STD_OUTPUT_HANDLE
-        cpu.r[0] = 0xF00D0001 if is_out else 0xF00D0002
+        n = cpu.r[1] & 0xFFFFFFFF
+        if n == STD_OUTPUT_HANDLE:
+            cpu.r[0] = 0xF00D0001
+        elif n == STD_INPUT_HANDLE:          # E10.2-2: stdin
+            cpu.r[0] = STDIN_HANDLE
+        else:
+            cpu.r[0] = 0xF00D0002
 
     def _api_writefile(self, cpu):
         # Win64: rcx, rdx, r8, r9, [rsp+0x20]
@@ -213,6 +229,16 @@ class Machine:
 
     def _api_readfile(self, cpu):
         h, buf, want, got = cpu.r[1], cpu.r[2], cpu.r[8], cpu.r[9]
+        if h == STDIN_HANDLE:                 # E10.2-2: входной поток
+            # граница потока — got 0 (не ошибка), как ReadFile из
+            # перенаправленного stdin на Windows
+            chunk = self.stdin[self.stdin_pos:self.stdin_pos + want]
+            self.stdin_pos += len(chunk)
+            self._write_bytes(buf, chunk)
+            if got:
+                cpu.write(got, 4, len(chunk))
+            cpu.r[0] = 1
+            return
         vf = self.handles.get(h)
         if vf is None:
             cpu.r[0] = 0
