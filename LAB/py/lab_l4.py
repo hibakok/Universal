@@ -113,6 +113,21 @@ def str_eq(a, b):
     return 1 if a[:na] == b[:nb] else 0
 
 
+def str_find(data, byte):
+    """K4-S004: r1 = смещение первого вхождения байта v(r2) AND 255
+    ИЛИ первого NUL — что раньше.
+
+    Байт после NUL невидим (как у S001..S003); строка без NUL и без
+    вхождения тянется до края буфера — len(data), конвенция ветви S
+    (нулевая RAM за .data; E8.4c — рост LIB-1).
+    """
+    b = byte & 0xFF
+    for i, x in enumerate(data):
+        if x == 0 or x == b:
+            return i
+    return len(data)
+
+
 # --- ветвь M: память (блочные операции) ------------------------------
 
 def mem_copy(ram, dst, src, n):

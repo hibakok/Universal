@@ -2,7 +2,7 @@
 
 Вход:  колбэк check из lab_verify (kpath/kfile/kernel_host — единая
          сигнатура секций; kfile читает реальные части KERNEL/L4-LIB).
-Выход: проверки T-E8-01..16 (+ делегирование T-E8-17..32):
+Выход: проверки T-E8-01..16 (+ делегирование T-E8-17..35):
          (E8.1) T-E8-01..07 — оракул против якорей (прецедент E7.1);
          (E8.2a) T-E8-08..11 — диффтест ветви C: реальные байты части
          lib_c.uva компонуются с программой (оракулом splice в 08..10;
@@ -24,7 +24,10 @@
          прецедент; self-contained — своя композиция _flat C+N);
          (E8.4b) T-E8-30..32 — диффтесты str_eq K4-S003 (рост LIB-1)
          — ДЕЛЕГИРОВАНЫ в lab_t_l4_y.py (прецедент 16-X; якоря EQ,
-         круг печатает результат проектным циклом — без ветвей C/N).
+         круг печатает результат проектным циклом — без ветвей C/N);
+         (E8.4c) T-E8-33..35 — диффтесты str_find K4-S004 (рост
+         LIB-1) — ДЕЛЕГИРОВАНЫ в lab_t_l4_z.py (прецедент 16-Y;
+         якоря FIND, круг печатает индекс проектным циклом).
 Функция: сверка оракула lab_l4.py с якорями lab_l4_cases.py
          (третий свидетель — ручные литералы):
          Пошаговые детали каждого теста — TESTS/T-L4-LIB.md:
@@ -49,6 +52,7 @@ import lab_t_l4_m
 import lab_t_l4_s
 import lab_t_l4_x
 import lab_t_l4_y
+import lab_t_l4_z
 import lab_vm
 from lab_l4_cases import (DEC, I64, REV, STR, BUF, CPY, FILL,
                           CMP_U64, CMP_I64)
@@ -489,4 +493,6 @@ def run(check, kpath, kfile, kernel_host):
 
     # T-E8-30..32 — str_eq K4-S003 (E8.4b): lab_t_l4_y.py
     lab_t_l4_y.run(check, kpath, kfile, kernel_host)
+    # T-E8-33..35 — str_find K4-S004 (E8.4c): lab_t_l4_z.py
+    lab_t_l4_z.run(check, kpath, kfile, kernel_host)
 
