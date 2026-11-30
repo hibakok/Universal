@@ -31,7 +31,12 @@
          (E8.4d) T-E8-36..38 — диффтесты str_cpy K4-S005 (рост
          LIB-1) — ДЕЛЕГИРОВАНЫ в lab_t_l4_w.py (прецедент 16-Z;
          якоря CPYS, эффект в RAM по ВСЕЙ модели оракула, круг
-         печатает len проектным циклом).
+         печатает len проектным циклом);
+         (E10.3-2) T-E8-39..41 — диффтесты байтового hex-кирпича
+         K4-N006 lib_hex_byte (подъём проектного hexdb_byte E10.1:
+         второй потребитель) — ДЕЛЕГИРОВАНЫ в lab_t_l4_n.py
+         (прецедент 16-X; якоря HEXB, ABI с балансом sp, круг
+         инструментами).
 Функция: сверка оракула lab_l4.py с якорями lab_l4_cases.py
          (третий свидетель — ручные литералы):
          Пошаговые детали каждого теста — TESTS/T-L4-LIB.md:
@@ -55,6 +60,7 @@ import lab_splice
 import lab_t_l4_c
 import lab_t_l4_m
 import lab_t_l4_s
+import lab_t_l4_n
 import lab_t_l4_w
 import lab_t_l4_x
 import lab_t_l4_y
@@ -374,4 +380,8 @@ def run(check, kpath, kfile, kernel_host):
     lab_t_l4_z.run(check, kpath, kfile, kernel_host)
     # T-E8-36..38 — str_cpy K4-S005 (E8.4d): lab_t_l4_w.py
     lab_t_l4_w.run(check, kpath, kfile, kernel_host)
+
+    # T-E8-39..41 — байтовый hex-кирпич K4-N006 lib_hex_byte
+    # (E10.3-2 — подъём hexdb_byte E10.1 в L4): lab_t_l4_n.py
+    lab_t_l4_n.run(check, kpath, kfile, kernel_host)
 

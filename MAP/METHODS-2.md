@@ -6,7 +6,7 @@
 Формат карточки: `SPEC/01-METHOD-CARD.md`. Идентификаторы вечны и не
 переиспользуются (правило R5).
 
-## Слой L4 — библиотека (SPEC/14 LIB-1: 15 кирпичей C/N/S/M — E8.2a..2d + рост E8.4a/E8.4b/E8.4c)
+## Слой L4 — библиотека (SPEC/14 LIB-1: 17 кирпичей C/N/S/M — E8.2a..2d + рост E8.4a/E8.4b/E8.4c/E8.4d/E10.3-2)
 
 | ID | Имя | Ветвь | Статус | Карточка |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@
 | K4-N003 | print_i64 | N | готов | `MAP/M4-LIB.md` |
 | K4-N004 | u64_to_hex_rev | N | готов (E8.4a) | `MAP/M4-LIB.md` |
 | K4-N005 | print_hex | N | готов (E8.4a) | `MAP/M4-LIB.md` |
+| K4-N006 | hex_byte | N | готов (E10.3-2 — подъём hexdb_byte E10.1) | `MAP/M4-LIB.md` |
 | K4-S001 | str_len | S | готов | `MAP/M4-LIB.md` |
 | K4-S002 | str_out | S | готов | `MAP/M4-LIB.md` |
 | K4-S003 | str_eq | S | готов (E8.4b) | `MAP/M4-LIB.md` |
