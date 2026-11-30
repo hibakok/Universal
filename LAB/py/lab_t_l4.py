@@ -68,6 +68,7 @@ import lab_t_l4_m
 import lab_t_l4_s
 import lab_t_l4_n
 import lab_t_l4_h
+import lab_t_l4_v
 import lab_t_l4_w
 import lab_t_l4_x
 import lab_t_l4_y
@@ -395,4 +396,8 @@ def run(check, kpath, kfile, kernel_host):
     # T-E8-42..44 — парсер u64 из hex-строки K4-N007/N008
     # (E10.4 — рост LIB-1): lab_t_l4_h.py
     lab_t_l4_h.run(check, kpath, kfile, kernel_host)
+
+    # T-E8-45..47 — ветвь V (РАСТР — слой LIB-2, срез 1 E10.5-3:
+    # K4-V001..V004): lab_t_l4_v.py
+    lab_t_l4_v.run(check, kpath, kfile, kernel_host)
 
