@@ -23,6 +23,7 @@
 | K4-S002 | str_out | S | готов | `MAP/M4-LIB.md` |
 | K4-S003 | str_eq | S | готов (E8.4b) | `MAP/M4-LIB.md` |
 | K4-S004 | str_find | S | готов (E8.4c) | `MAP/M4-LIB.md` |
+| K4-S005 | str_cpy | S | готов (E8.4d) | `MAP/M4-LIB.md` |
 | K4-M001 | mem_copy | M | готов | `MAP/M4-LIB.md` |
 | K4-M002 | mem_fill | M | готов | `MAP/M4-LIB.md` |
 
