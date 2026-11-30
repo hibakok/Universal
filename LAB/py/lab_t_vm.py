@@ -35,9 +35,14 @@
          байт): T-E7-36 — эхо KEY_VM на 3 входах (якорные шаги),
          мини-программы KEYW/KEYS/KEYE, run_up(up, inp) ==
          run_asm(текст, inp), детерминизм (R8).
+         (11) E10.5-1: видео-устройство — ДЕЛЕГИРОВАНО в lab_t_vid.py
+         (секция 13-V, прецедент 16-H — лимит 500): дескриптор кадра
+         окно+16..+31, PRESENT окно+32 — снимок в RunResult.frames,
+         пустые кадры, границы RAM/u64, ловушки 3/4 (T-E7-38).
 """
 import lab_vm
 import lab_up
+import lab_t_vid
 from lab_t_vm_corpus import (ANCHORS, V1_ANCHORS, DEMO_VM, OPS_VM,
                               DEV_VM, OPS2_VM, FACT_VM, DATA_VM,
                               KEY_VM, KEYW_VM, KEYS_VM, KEYE_VM,
@@ -45,7 +50,8 @@ from lab_t_vm_corpus import (ANCHORS, V1_ANCHORS, DEMO_VM, OPS_VM,
                               V2_ERRORS, _up_err)
 
 def run(check, kpath, kfile, kernel_host):
-    """Секция 13: T-E7-01..08 + T-E7-26..31 (оракул UNIVM, SPEC/12-13)."""
+    """Секция 13: T-E7-01..08 + T-E7-26..31 + T-E7-36 (оракул UNIVM,
+    SPEC/12-13) + делегирование 13-V (видео — lab_t_vid.py)."""
     # T-E7-01: якорные кодировки — ассемблер == ручным байтам SPEC/12
     bad = []
     for line, want in ANCHORS:
@@ -293,3 +299,7 @@ def run(check, kpath, kfile, kernel_host):
           % (ka.console, kn.console, ka.steps, kn.steps, ke.steps,
              w.regs[3], w.regs[4], s.regs[2], s.regs[3], s.regs[4],
              s.regs[5], e.regs[2], e.regs[3], e.regs[4]))
+
+    # T-E7-38: видео-устройство окна (E10.5-1) — lab_t_vid.py
+    # (секция 13-V: дескриптор/PRESENT/снимки/ловушки; лимит 500)
+    lab_t_vid.run(check, kpath, kfile, kernel_host)

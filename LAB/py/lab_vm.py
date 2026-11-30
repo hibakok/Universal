@@ -4,12 +4,15 @@
        поток inp (байты) — клавиатура: окно+1 данные, окно+2
        состояние (E10.2-1; подаётся извне программы, как файл .UP).
 Выход: результат исполнения — RunResult (консоль, код, шаги, ловушка,
-       регистры, память) либо байты .UP (у assemble).
+       регистры, память, кадры PRESENT — E10.5-1) либо байты .UP
+       (у assemble).
 Функция: эталонная семантика виртуального процессора UNIVM v0/v1
          для ядра kernel.exe (E7.2/E7.4-2, правило R8: ядро ==
          оракулу по наблюдаемому поведению); мини-ассемблер для
          авторинга тестовых программ (синтаксис — ниже); контейнер
-         .UP — оракул lab_up.py (выделен по лимиту 500, E7.4-1).
+         .UP — оракул lab_up.py (выделен по лимиту 500, E7.4-1);
+         окно устройств (консоль/клавиатура/видео — SPEC/12 п. 6) —
+         модуль lab_dev.py (выделен по лимиту 500, E10.5-1).
 
 Мини-ассемблер (LAB-инструмент; мнемоники — контракт SPEC/12 п. 8):
   - строка := [метка ':'] [инструкция | директива] [';' комментарий]
@@ -35,10 +38,11 @@
 """
 import re
 
+import lab_dev
 from lab_up import MEM_MAX, UpError, make_up, parse_up
 
 M64 = (1 << 64) - 1
-DEVWIN = 4096                 # окно устройств (SPEC/12 п. 6)
+DEVWIN = lab_dev.DEVWIN         # окно устройств (SPEC/12 п. 6)
 DEFAULT_MAX_STEPS = 200000000
 CS_MAX = 1024                 # глубина стека вызовов (SPEC/12 п. 3.4)
 
@@ -301,6 +305,7 @@ class RunResult:
         self.trap = m.trap
         self.regs = list(m.regs)
         self.mem = bytes(m.mem)
+        self.frames = list(m.frames)      # кадры PRESENT (E10.5-1)
 
 
 class Machine:
@@ -320,6 +325,8 @@ class Machine:
         self.pc = 0
         self.cstack = []                    # стек вызовов (п. 3.4)
         self.console = bytearray()
+        self.vid = bytearray(lab_dev.VID_REGS)   # дескриптор видео (6)
+        self.frames = []                    # кадры PRESENT (E10.5-1)
         self.steps = 0
         self.trap = 0
         self.exit_code = 0
@@ -336,27 +343,16 @@ class Machine:
             v = self.mem[addr]
             return v - 256 if v >= 128 else v
         if addr < self.memsize + DEVWIN:
-            off = addr - self.memsize
-            if off == 1:                      # клавиатура: данные (E10.2-1)
-                if self.inpos < len(self.input):
-                    v = self.input[self.inpos]
-                    self.inpos += 1
-                    return v - 256 if v >= 128 else v
-                return 0                      # конец входного потока
-            if off == 2:                      # клавиатура: состояние
-                return 1 if self.inpos < len(self.input) else 0
-            return 0
+            return lab_dev.win_read(self, addr - self.memsize)
         self._trap(TRAP_LOAD)
         return 0
 
     def _byte_write(self, addr, val):
-        """stb: RAM -> байт; окно+0 -> консоль; клавиатура/резерв — игнор;
-        вне — ловушка 4."""
+        """stb: RAM -> байт; окно -> устройства (п. 6); вне — ловушка 4."""
         if addr < self.memsize:
             self.mem[addr] = val
         elif addr < self.memsize + DEVWIN:
-            if addr == self.memsize:
-                self.console.append(val)
+            lab_dev.win_write(self, addr - self.memsize, val)
         else:
             self._trap(TRAP_STORE)
 
