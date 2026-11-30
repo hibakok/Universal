@@ -1,14 +1,15 @@
 """lab_vm.py — оракул UNIVM (SPEC/12 ISA v0+v1 + SPEC/13 .UP v1/v2).
 
-Вход:  текст ассемблера (str) или байты контейнера .UP.
+Вход:  текст ассемблера (str) или байты контейнера .UP; входной
+       поток inp (байты) — клавиатура: окно+1 данные, окно+2
+       состояние (E10.2-1; подаётся извне программы, как файл .UP).
 Выход: результат исполнения — RunResult (консоль, код, шаги, ловушка,
        регистры, память) либо байты .UP (у assemble).
 Функция: эталонная семантика виртуального процессора UNIVM v0/v1
          для ядра kernel.exe (E7.2/E7.4-2, правило R8: ядро ==
          оракулу по наблюдаемому поведению); мини-ассемблер для
-         авторинга тестовых программ (синтаксис — ниже). Контейнер
-         .UP — оракул lab_up.py (выделен из этого файла по лимиту
-         500 строк, E7.4-1).
+         авторинга тестовых программ (синтаксис — ниже); контейнер
+         .UP — оракул lab_up.py (выделен по лимиту 500, E7.4-1).
 
 Мини-ассемблер (LAB-инструмент; мнемоники — контракт SPEC/12 п. 8):
   - строка := [метка ':'] [инструкция | директива] [';' комментарий]
@@ -19,14 +20,11 @@
     hex-цифры, байты копятся по порядку появления; допустима где
     угодно после .mem (в т.ч. между инструкциями); без .data выход
     остаётся v1 байт-в-байт
-  - инструкции (SPEC/12 п. 8):
-      const rD, число        mov rD, rA
-      add/sub/and/or/xor/shl/shr/lt/eq rD, rA, rB
-      mul/div/mod/sra rD, rA, rB      (v1 — E7.4-1)
-      ldb/ldq rD, rA[+смещ]          (смещ — знаковое; +0 можно опустить)
-      stb/stq rA[+смещ], rB
-      jmp метка|число       jnz rD, метка|число     halt число
-      call метка|число      ret          (v1 — стек вызовов, SPEC/12 п. 3.4)
+  - инструкции (SPEC/12 п. 8): const rD, число; mov rD, rA; АЛУ
+    add/sub/and/or/xor/shl/shr/lt/eq + mul/div/mod/sra (v1) —
+    rD, rA, rB; ldb/ldq rD, rA[+смещ] (смещ знаковое, +0 можно
+    опустить); stb/stq rA[+смещ], rB; jmp/jnz rD/call — метка|число;
+    halt число; ret (v1 — стек вызовов, SPEC/12 п. 3.4)
   - регистры r0..r15 (строчные); метки [a-z_][a-z0-9_]* (строчные);
   - числа: десятичные со знаком или 0x-hex; диапазон imm32:
     -2^31 .. 2^32-1 (F2 знаковые поля хранят дополнение до двух);
@@ -308,7 +306,7 @@ class RunResult:
 class Machine:
     """UNIVM v0/v1: пошаговое исполнение кода SPEC/12."""
 
-    def __init__(self, memsize, code, data=b""):
+    def __init__(self, memsize, code, data=b"", inp=b""):
         self.memsize = memsize
         self.code = code
         self.mem = bytearray(memsize)
@@ -316,6 +314,8 @@ class Machine:
             if len(data) > memsize:
                 raise UpError("DATA")       # инициализация не влезает в RAM
             self.mem[0:len(data)] = data    # секция данных (SPEC/13 п. 2.1)
+        self.input = bytes(inp)             # входной поток клавиатуры (6)
+        self.inpos = 0                      # позиция чтения потока
         self.regs = [0] * 16
         self.pc = 0
         self.cstack = []                    # стек вызовов (п. 3.4)
@@ -331,17 +331,27 @@ class Machine:
         self.halted = True
 
     def _byte_read(self, addr):
-        """ldb: RAM -> sext8; окно -> 0; вне — ловушка 3."""
+        """ldb: RAM -> sext8; окно -> устройства (п. 6); вне — ловушка 3."""
         if addr < self.memsize:
             v = self.mem[addr]
             return v - 256 if v >= 128 else v
         if addr < self.memsize + DEVWIN:
+            off = addr - self.memsize
+            if off == 1:                      # клавиатура: данные (E10.2-1)
+                if self.inpos < len(self.input):
+                    v = self.input[self.inpos]
+                    self.inpos += 1
+                    return v - 256 if v >= 128 else v
+                return 0                      # конец входного потока
+            if off == 2:                      # клавиатура: состояние
+                return 1 if self.inpos < len(self.input) else 0
             return 0
         self._trap(TRAP_LOAD)
         return 0
 
     def _byte_write(self, addr, val):
-        """stb: RAM -> байт; окно+0 -> консоль; окно+1.. — игнор; вне — 4."""
+        """stb: RAM -> байт; окно+0 -> консоль; клавиатура/резерв — игнор;
+        вне — ловушка 4."""
         if addr < self.memsize:
             self.mem[addr] = val
         elif addr < self.memsize + DEVWIN:
@@ -477,12 +487,12 @@ class Machine:
         return RunResult(self)
 
 
-def run_up(data, max_steps=DEFAULT_MAX_STEPS):
-    """Байты .UP -> RunResult (разбор + исполнение)."""
+def run_up(data, max_steps=DEFAULT_MAX_STEPS, inp=b""):
+    """Байты .UP -> RunResult (разбор + исполнение; inp — клавиатура)."""
     memsize, code, dat = parse_up(data)
-    return Machine(memsize, code, dat).run(max_steps)
+    return Machine(memsize, code, dat, inp).run(max_steps)
 
 
-def run_asm(text, max_steps=DEFAULT_MAX_STEPS):
-    """Текст ассемблера -> RunResult (сборка + исполнение)."""
-    return run_up(assemble(text), max_steps)
+def run_asm(text, max_steps=DEFAULT_MAX_STEPS, inp=b""):
+    """Текст ассемблера -> RunResult (сборка + исполнение; inp)."""
+    return run_up(assemble(text), max_steps, inp)

@@ -4,7 +4,7 @@
          сигнатура секций; здесь не используются: у оракула нет
          артефактов KERNEL — ядро kernel.exe появится на E7.2).
 Выход: проверки T-E7-01..08 (E7.1, ISA v0 + .UP v1) + T-E7-26..31
-         (E7.4-1, ISA v1 + .UP v2).
+         (E7.4-1, ISA v1 + .UP v2) + T-E7-36 (E10.2-1, клавиатура).
 Функция: (1) якорные кодировки всех 18 опкодов v0, выписанные вручную
          по SPEC/12 п. 4-5 (независимый свидетель — как якоря ENC);
          (2) отвержение некорректных исходников ассемблера с номерами
@@ -28,11 +28,19 @@
          E7.4-4), контейнер v2:
          секция данных .data -> RAM[0:datalen] + отказы VER/RES/LEN/
          DATA (T-E7-30, «U-DATA-OK 61»), детерминизм v1/v2 (T-E7-31).
+         (10) E10.2-1: клавиатура — входной поток окна устройств
+         (окно+1 данные — потребляется байт, окно+2 состояние —
+         без потребления, запись игнорируется, конец потока — 0,
+         НЕ ловушка; NUL — обычный байт; эхо sext8->stb — точный
+         байт): T-E7-36 — эхо KEY_VM на 3 входах (якорные шаги),
+         мини-программы KEYW/KEYS/KEYE, run_up(up, inp) ==
+         run_asm(текст, inp), детерминизм (R8).
 """
 import lab_vm
 import lab_up
 from lab_t_vm_corpus import (ANCHORS, V1_ANCHORS, DEMO_VM, OPS_VM,
                               DEV_VM, OPS2_VM, FACT_VM, DATA_VM,
+                              KEY_VM, KEYW_VM, KEYS_VM, KEYE_VM,
                               TRAP_VMS, ASM_ERRORS, UP_ERRORS,
                               V2_ERRORS, _up_err)
 
@@ -255,3 +263,33 @@ def run(check, kpath, kfile, kernel_host):
           == (b2.console, b2.exit_code, b2.steps, b2.trap, b2.regs, b2.mem)
           and a1.steps == 188 and b1.steps == 89,
           "FACT шаги=%d DATA шаги=%d" % (a1.steps, b1.steps))
+
+    # T-E7-36: клавиатура — входной поток окна устройств (E10.2-1)
+    ka = lab_vm.run_asm(KEY_VM, inp=b"AB")         # эхо 2 байтов
+    kn = lab_vm.run_asm(KEY_VM, inp=b"A\x00\x80B")  # NUL + байт >= 0x80
+    ke = lab_vm.run_asm(KEY_VM, inp=b"")           # пустой вход
+    ku = lab_vm.run_up(lab_vm.assemble(KEY_VM), inp=b"AB")  # контейнер
+    kb = lab_vm.run_asm(KEY_VM, inp=b"AB")         # второй прогон (R8)
+    w = lab_vm.run_asm(KEYW_VM)                    # запись игнорируется
+    s = lab_vm.run_asm(KEYS_VM, inp=b"XY")         # статус не потребляет
+    e = lab_vm.run_asm(KEYE_VM, inp=b"A")          # конец потока
+    check("T-E7-36 клавиатура: эхо/NUL/0x80/EOF/игнор/статус (E10.2-1)",
+          ka.console == b"AB." and ka.exit_code == 0 and ka.trap == 0
+          and ka.steps == 16
+          and kn.console == b"A\x00\x80B." and kn.steps == 26
+          and ke.console == b"." and ke.steps == 6
+          and ku.console == b"AB." and ku.steps == 16
+          and (ka.console, ka.exit_code, ka.steps, ka.trap, ka.regs,
+               ka.mem) == (kb.console, kb.exit_code, kb.steps, kb.trap,
+                           kb.regs, kb.mem)
+          and w.regs[3] == 0 and w.regs[4] == 0 and w.console == b""
+          and w.exit_code == 3 and w.trap == 0
+          and s.regs[2] == 1 and s.regs[3] == 1 and s.regs[4] == 88
+          and s.regs[5] == 89
+          and e.regs[2] == 65 and e.regs[3] == 0 and e.regs[4] == 0
+          and e.trap == 0,
+          "эхо=%r NUL=%r шаги=%d/%d/%d; W r3=%d r4=%d; S r2=%d r3=%d"
+          " r4=%d r5=%d; E r2=%d r3=%d r4=%d"
+          % (ka.console, kn.console, ka.steps, kn.steps, ke.steps,
+             w.regs[3], w.regs[4], s.regs[2], s.regs[3], s.regs[4],
+             s.regs[5], e.regs[2], e.regs[3], e.regs[4]))
