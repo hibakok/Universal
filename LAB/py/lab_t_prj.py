@@ -1,16 +1,19 @@
-"""lab_t_prj.py — секция 17 батареи: проекты PROJECTS/ (E8.3 + E10.1).
+"""lab_t_prj.py — секция 17 батареи: проекты PROJECTS/ (E8.3 + E10.1 + E10.3-1).
 
 Вход:  колбэк check из lab_verify (kpath/kfile — единая сигнатура
          секций); исходники проектов читаются ИЗ РЕПОЗИТОРИЯ напрямую
          (PROJECTS/<имя>/<имя>.uva — реальные байты, как kfile для
          KERNEL: правка программы без обновления якоря = красный тест).
-Выход:  проверки T-P-01..03 — полный круг ИНСТРУМЕНТАМИ для каждого
+Выход:  проверки T-P-01..06 — полный круг ИНСТРУМЕНТАМИ для каждого
          проекта: splice.exe (склейка !include, SPEC/10/14) ->
          uva.exe (байты .UP == ассемблеру оракула lab_vm.assemble) ->
-         kernel.exe (stdout == якорю И оракулу lab_l4; код 0).
+         kernel.exe (stdout == якорю И оракулу lab_l4; код 0);
+         с E10.3-1 кругу передаётся stdin (E10.2-2) — входной поток
+         интерактивных проектов (окно+1/+2 читают ReadFile(hstdin)).
 Функция: DoD этапа 8 — библиотека L4 используется минимум ДВУМЯ
          разными программами (DOCS/03-ROADMAP, E8.3); этап 10 —
-         каркас hex-дампа (JOURNAL сессии 97):
+         каркас hex-дампа (JOURNAL сессии 97) и ПЕРВЫЙ ИНТЕРАКТИВНЫЙ
+         проект (E10.3-1):
          (1) T-P-01 banner — ВСЕ ЧЕТЫРЕ ветви C+N+S+M: строки .data,
              разделитель mem_fill+buf_out, print_u64/print_i64 (край
              -2^63 из .data через ldq), str_len; контейнер .UP v2;
@@ -23,9 +26,20 @@
              нормализация sext8 (ldb) и scratch-ячейка RAM (байт
              переживает вызовы, затирающие r1..r4); контейнер .UP v2
              (.data 16 Б); первый проект этапа E10 (срез E10.1).
+         (4) T-P-04..06 console — ветви C+S, ПЕРВЫЙ ИНТЕРАКТИВНЫЙ
+             проект (срез E10.3-1): ввод окном устройств (клавиатура
+             E10.2, stdin круга), разбор str_find/str_eq, аргумент
+             str_cpy в рабочий буфер (ABUF) + str_out; проектный
+             кирпич read_line ('\\n'-строки, ёмкость 95, усечение;
+             EOF-хвост — строка; EOF на пустой — конец сессии);
+             сценарии: богатый (echo с аргументом/без, неизвестная и
+             пустая строки, NUL+0x80 в строке, усечение 97->90,
+             exit с непотреблённым хвостом), EOF-хвост, пустой stdin
+             (v0-резерв).
          Свидетели: инструменты (круг) == оракул lab_l4 (композиция
-         по контракту программы) == якорь (ручной литерал вывода,
-         TESTS/T-PROJECTS.md). Число проверок: 3.
+         по контракту программы; console — модель контракта
+         _want_console) == якорь (ручной литерал вывода,
+         TESTS/T-PROJECTS.md). Число проверок: 6.
 """
 import os
 import sys
@@ -41,6 +55,7 @@ _PROJECTS = os.path.join(os.path.dirname(os.path.dirname(
 _ROOT_BANNER = "projects/banner/banner.uva"   # виртуальный путь (эмуляция)
 _ROOT_FIB = "projects/fib/fib.uva"
 _ROOT_HEXDUMP = "projects/hexdump/hexdump.uva"
+_ROOT_CONSOLE = "projects/console/console.uva"
 
 
 def _pfile(root):
@@ -63,11 +78,15 @@ def _host(kfile, root):
     return files
 
 
-def _circle(check, kpath, kfile, root, name, want, anchor, tid, title):
+def _circle(check, kpath, kfile, root, name, want, anchor, tid, title,
+            stdin=b""):
     """Полный круг инструментами (прецедент T-E8-11/16/21/26):
     splice.exe -> uva.exe -> kernel.exe (эмуляция LAB); тройной
     свидетель: консоль kernel == want (оракул) == anchor (литерал),
-    байты .UP == ассемблеру оракула, коды возврата всех шагов 0."""
+    байты .UP == ассемблеру оракула, коды возврата всех шагов 0.
+    stdin (E10.2-2) — входной поток ПРОГРАММЫ: как kernel.exe < file —
+    окно+1/+2 читают ReadFile(hstdin); интерактивные проекты
+    (E10.3-1) подают сценарии ввода сюда."""
     try:
         rs = lab_run.run_kv(kpath("L1-SPLICE/splice.exe"),
                             [root, name + ".flat.uva"], _host(kfile, root))
@@ -77,7 +96,7 @@ def _circle(check, kpath, kfile, root, name, want, anchor, tid, title):
                             {name + ".flat.uva": flat})
         up = ru.files.get(name + ".up", b"")
         rk = lab_run.run_kv(kpath("L3-UNIVM/kernel.exe"), [name + ".up"],
-                            {name + ".up": up})
+                            {name + ".up": up}, stdin=stdin)
         ok = (rs.exit_code == 0 and ru.exit_code == 0
               and rk.exit_code == 0 and rk.stdout == want
               and rk.stdout == anchor
@@ -141,6 +160,57 @@ def _want_hexdump():
     return out
 
 
+def _want_console(inp):
+    """Оракул вывода console (E10.3-1): модель КОНТРАКТА программы
+    (урок E10.1 — оракул пишется по контракту кода, не по общему виду).
+    Цикл «read_line -> разбор -> команда»: read_line потребляет байты
+    до '\\n' (разделитель потребляется; ёмкость 95 байтов, длиннее —
+    усечение с потреблением остатка) или до EOF (непустой хвост —
+    строка; EOF на пустой — конец сессии). Разбор: str_find(s, ' ') —
+    смещение первого ' ' или NUL; слово = s[:off] (токенизатор);
+    команды: exit -> halt (ввод далее не потребляется), echo —
+    аргумент s[off+1:] до первого NUL (str_cpy в ABUF + str_out;
+    границы нет — пустая строка), прочее — '?'. NUL — обычный байт
+    строки; видимость str_* кончается на первом NUL."""
+    out = b""
+    pos = 0
+    while True:
+        buf = bytearray()
+        line = None
+        while True:                     # read_line по контракту
+            if pos >= len(inp):         # поток исчерпан
+                if buf:
+                    line = bytes(buf)   # непустой хвост без '\n'
+                break
+            c = inp[pos]
+            pos += 1
+            if c == 10:
+                line = bytes(buf)       # '\n' — конец строки
+                break
+            if len(buf) < 95:           # CAP: усечение длинных строк
+                buf.append(c)
+        if line is None:                # EOF на пустой строке — конец
+            break
+        s = line + b"\x00"              # NUL-терминатор read_line
+        off = len(s) - 1                # s оканчивается NUL — найдётся
+        for i, b in enumerate(s):
+            if b == 32 or b == 0:       # str_find(s, ' ')
+                off = i
+                break
+        word, bnd = s[:off], s[off]
+        if word == b"exit":
+            break                       # halt: ввод далее не читается
+        if word == b"echo":
+            if bnd == 32:
+                out += s[off + 1:].split(b"\x00", 1)[0]   # str_cpy+str_out
+            else:
+                pass                    # пустой аргумент — только CRLF
+        else:
+            out += b"?"
+        out += b"\r\n"
+    return out
+
+
 # Якоря (свидетель №3): полные литералы вывода — TESTS/T-PROJECTS.md
 _ANCHOR_BANNER = (b"UNIVERSAL\r\n"
                   b"========================\r\n"
@@ -154,9 +224,20 @@ _ANCHOR_HEXDUMP = (b"0: 55 4E 49 56 45 52 53 41 4C 00 0D 0A 44 55 4D 50\r\n"
                    b"10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
                    b"\r\n")
 
+# CONSOLE (E10.3-1): входы-сценарии и якоря (T-P-04/05/06) — литералы
+# выписаны вручную из контракта программы (TESTS/T-PROJECTS.md).
+_CONSOLE_IN_RICH = (b"echo UNIVERSAL\necho\nhi\n\necho \x80\x41\x00X\n"
+                    b"echo " + b"X" * 97 + b"\nexit\necho IGNORED\n")
+_ANCHOR_CONSOLE_RICH = (b"UNIVERSAL\r\n" + b"\r\n" + b"?\r\n" + b"?\r\n"
+                        + b"\x80A\r\n" + b"X" * 90 + b"\r\n")
+_CONSOLE_IN_TAIL = b"echo TAIL"           # без '\n': EOF-хвост — строка
+_ANCHOR_CONSOLE_TAIL = b"TAIL\r\n"
+_CONSOLE_IN_EMPTY = b""                   # пустой stdin = v0-резерв
+_ANCHOR_CONSOLE_EMPTY = b""
+
 
 def run(check, kpath, kfile, kernel_host):
-    """Секция 17: T-P-01..03 — проекты PROJECTS (E8.3 + E10.1)."""
+    """Секция 17: T-P-01..06 — проекты PROJECTS (E8.3 + E10.1 + E10.3-1)."""
 
     # T-P-01: banner — все 4 ветви C+N+S+M; .UP v2 (.data 39 Б)
     _circle(check, kpath, kfile, _ROOT_BANNER, "banner", _want_banner(),
@@ -171,3 +252,25 @@ def run(check, kpath, kfile, kernel_host):
     _circle(check, kpath, kfile, _ROOT_HEXDUMP, "hexdump",
             _want_hexdump(), _ANCHOR_HEXDUMP, "T-P-03",
             "hexdump (C+N, hex-дамп)")
+
+    # T-P-04: console — C+S, ПЕРВЫЙ ИНТЕРАКТИВНЫЙ проект (E10.3-1):
+    # ввод окном+1/+2 (stdin круга), разбор str_find/str_eq, аргумент
+    # str_cpy -> ABUF; богатый сценарий: echo с аргументом / без,
+    # неизвестная и пустая строки, NUL+байт >= 0x80 в строке,
+    # усечение 97 -> 90 X, exit с НЕпотреблённым хвостом ввода
+    _circle(check, kpath, kfile, _ROOT_CONSOLE, "console",
+            _want_console(_CONSOLE_IN_RICH), _ANCHOR_CONSOLE_RICH,
+            "T-P-04", "console (C+S, интерактив)", stdin=_CONSOLE_IN_RICH)
+
+    # T-P-05: console — EOF-хвост без '\n': строка обрабатывается,
+    # затем EOF на пустой строке — тихий halt
+    _circle(check, kpath, kfile, _ROOT_CONSOLE, "console",
+            _want_console(_CONSOLE_IN_TAIL), _ANCHOR_CONSOLE_TAIL,
+            "T-P-05", "console (EOF-хвост)", stdin=_CONSOLE_IN_TAIL)
+
+    # T-P-06: console — пустой stdin (v0-резерв): ни одной команды,
+    # пустой вывод, код 0 (обратная совместимость с до-клавиатурными
+    # программами не зависит от проекта — но контракт закреплён)
+    _circle(check, kpath, kfile, _ROOT_CONSOLE, "console",
+            _want_console(_CONSOLE_IN_EMPTY), _ANCHOR_CONSOLE_EMPTY,
+            "T-P-06", "console (пустой stdin)", stdin=_CONSOLE_IN_EMPTY)

@@ -64,7 +64,7 @@ rol al, порядок проверок copy_word). Все ошибки E1/E2 п
 | M3-UVA (ассемблер) | `TESTS/T-L3-UVA.md` | T-E7-19 .. T-E7-25, 35 |
 | M4-LIB (библиотека) | `TESTS/T-L4-LIB.md` | T-E8-01 .. T-E8-29 |
 | M4-LIB, ЧАСТЬ 2 (рост LIB-1) | `TESTS/T-L4-LIB2.md` | T-E8-30 .. T-E8-38 |
-| Проекты (L6) | `TESTS/T-PROJECTS.md` | T-P-01 .. T-P-03 |
+| Проекты (L6) | `TESTS/T-PROJECTS.md` | T-P-01 .. T-P-06 |
 | Мост BRIDGE v1 (оракул + M5-BRIDGE) | `TESTS/T-L5-BRIDGE.md` | T-E9-01 .. T-E9-35 |
 
 ## Этап E3: компилятор в контуре тестов
