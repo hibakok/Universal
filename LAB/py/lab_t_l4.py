@@ -36,7 +36,13 @@
          K4-N006 lib_hex_byte (подъём проектного hexdb_byte E10.1:
          второй потребитель) — ДЕЛЕГИРОВАНЫ в lab_t_l4_n.py
          (прецедент 16-X; якоря HEXB, ABI с балансом sp, круг
-         инструментами).
+         инструментами);
+         (E10.4) T-E8-42..44 — диффтесты ПАРСЕРА u64 из hex-строки
+         K4-N007 hex_dig + K4-N008 lib_hex_to_u64 (обращение hex-пары
+         E8.4a; первый потребитель — команда `dump <hex-адрес>` проекта
+         console) — ДЕЛЕГИРОВАНЫ в lab_t_l4_h.py (прецедент 16-N;
+         якоря DIG/HEXU, ABI с балансом sp — кадр [sp-24, sp),
+         раунд-трип HEXP, круг инструментами с 2 частями C+N).
 Функция: сверка оракула lab_l4.py с якорями lab_l4_cases.py
          (третий свидетель — ручные литералы):
          Пошаговые детали каждого теста — TESTS/T-L4-LIB.md:
@@ -61,6 +67,7 @@ import lab_t_l4_c
 import lab_t_l4_m
 import lab_t_l4_s
 import lab_t_l4_n
+import lab_t_l4_h
 import lab_t_l4_w
 import lab_t_l4_x
 import lab_t_l4_y
@@ -384,4 +391,8 @@ def run(check, kpath, kfile, kernel_host):
     # T-E8-39..41 — байтовый hex-кирпич K4-N006 lib_hex_byte
     # (E10.3-2 — подъём hexdb_byte E10.1 в L4): lab_t_l4_n.py
     lab_t_l4_n.run(check, kpath, kfile, kernel_host)
+
+    # T-E8-42..44 — парсер u64 из hex-строки K4-N007/N008
+    # (E10.4 — рост LIB-1): lab_t_l4_h.py
+    lab_t_l4_h.run(check, kpath, kfile, kernel_host)
 
