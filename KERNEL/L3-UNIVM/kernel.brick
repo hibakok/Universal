@@ -1,5 +1,5 @@
 ; UNIVERSAL / WALL v2 / сгенерировано компилятором WALL (SPEC/11)
-; исходник: 1662 строк; функций: 41; ext: 8; str: 14; глобальных var: 25
+; исходник: 1832 строк; функций: 43; ext: 8; str: 16; глобальных var: 28
 ; --- импорты: фиксированная область 0x200 байт (SPEC/11) ---
 :_idt
 DD $_intt 0 0 $_dll $_iat ; описатель импорта kernel32
@@ -2493,7 +2493,7 @@ H 4C 8B 15 $memsize ; if a == memsize
 H 4D 89 D3 ; if a == memsize
 H 4C 8B 55 C8 ; if a == memsize
 H 4D 39 DA ; if a == memsize
-H 0F 85 $_if85e ; if a == memsize
+H 0F 85 $_if85 ; if a == memsize
 H 4C 8D 55 D0 ; setb(&ob, 0, regs[ra] & 255)
 H 4C 89 55 98 ; setb(&ob, 0, regs[ra] & 255)
 H 49 C7 C2 00 00 00 00 ; setb(&ob, 0, regs[ra] & 255)
@@ -2535,6 +2535,82 @@ H 4C 8B 4D A0 ; WriteFile(hstdout, &ob, 1, &written, 0)
 H 4C 8B 55 80 ; WriteFile(hstdout, &ob, 1, &written, 0)
 H 4C 89 54 24 20 ; WriteFile(hstdout, &ob, 1, &written, 0)
 H FF 15 $_iat_writefile ; WriteFile(hstdout, &ob, 1, &written, 0)
+H E9 $_if85e ; if a == memsize
+:_if85
+H 4C 8B 55 D8 ; if a == memsize + 32
+H 4C 89 55 C8 ; if a == memsize + 32
+H 4C 8B 15 $memsize ; if a == memsize + 32
+H 4C 89 55 C0 ; if a == memsize + 32
+H 49 C7 C2 20 00 00 00 ; if a == memsize + 32
+H 4D 89 D3 ; if a == memsize + 32
+H 4C 8B 55 C0 ; if a == memsize + 32
+H 4D 01 DA ; if a == memsize + 32
+H 4D 89 D3 ; if a == memsize + 32
+H 4C 8B 55 C8 ; if a == memsize + 32
+H 4D 39 DA ; if a == memsize + 32
+H 0F 85 $_if86 ; if a == memsize + 32
+H E8 $present ; present()
+H E9 $_if86e ; if a == memsize + 32
+:_if86
+H 4C 8B 55 D8 ; if a >= memsize + 16
+H 4C 89 55 C8 ; if a >= memsize + 16
+H 4C 8B 15 $memsize ; if a >= memsize + 16
+H 4C 89 55 C0 ; if a >= memsize + 16
+H 49 C7 C2 10 00 00 00 ; if a >= memsize + 16
+H 4D 89 D3 ; if a >= memsize + 16
+H 4C 8B 55 C0 ; if a >= memsize + 16
+H 4D 01 DA ; if a >= memsize + 16
+H 4D 89 D3 ; if a >= memsize + 16
+H 4C 8B 55 C8 ; if a >= memsize + 16
+H 4D 39 DA ; if a >= memsize + 16
+H 0F 8C $_if87e ; if a >= memsize + 16
+H 4C 8B 55 D8 ; if a < memsize + 32
+H 4C 89 55 C8 ; if a < memsize + 32
+H 4C 8B 15 $memsize ; if a < memsize + 32
+H 4C 89 55 C0 ; if a < memsize + 32
+H 49 C7 C2 20 00 00 00 ; if a < memsize + 32
+H 4D 89 D3 ; if a < memsize + 32
+H 4C 8B 55 C0 ; if a < memsize + 32
+H 4D 01 DA ; if a < memsize + 32
+H 4D 89 D3 ; if a < memsize + 32
+H 4C 8B 55 C8 ; if a < memsize + 32
+H 4D 39 DA ; if a < memsize + 32
+H 0F 8D $_if88e ; if a < memsize + 32
+H 4C 8D 15 $viddesc ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 89 55 98 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 55 D8 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 89 55 C0 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 15 $memsize ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 89 D3 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 55 C0 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 29 DA ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 89 55 C8 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 49 C7 C2 10 00 00 00 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 89 D3 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 55 C8 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 29 DA ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 89 55 90 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8D 15 $regs ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 89 55 C0 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 55 E8 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 49 C1 E2 03 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 89 D3 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 55 C0 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 01 DA ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 8B 12 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 89 55 C8 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 49 C7 C2 FF 00 00 00 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 89 D3 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 55 C8 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4D 21 DA ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 89 55 88 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 55 98 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 4C 8B 5D 90 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 8A 45 88 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+H 43 88 04 1A ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+:_if88e
+:_if87e
+:_if86e
 :_if85e
 :_if84e
 H 4C 8B 15 $pc ; pc = pc + 6
@@ -2613,7 +2689,7 @@ H 49 C7 C2 01 00 00 00 ; if (imm >> 31) == 1
 H 4D 89 D3 ; if (imm >> 31) == 1
 H 4C 8B 55 C8 ; if (imm >> 31) == 1
 H 4D 39 DA ; if (imm >> 31) == 1
-H 0F 85 $_if86e ; if (imm >> 31) == 1
+H 0F 85 $_if89e ; if (imm >> 31) == 1
 H 4C 8B 55 E0 ; imm = imm - (1 << 32)
 H 4C 89 55 C8 ; imm = imm - (1 << 32)
 H 49 C7 C2 01 00 00 00 ; imm = imm - (1 << 32)
@@ -2627,7 +2703,7 @@ H 4D 89 D3 ; imm = imm - (1 << 32)
 H 4C 8B 55 C8 ; imm = imm - (1 << 32)
 H 4D 29 DA ; imm = imm - (1 << 32)
 H 4C 89 55 E0 ; imm = imm - (1 << 32)
-:_if86e
+:_if89e
 H 4C 8D 15 $regs ; a = regs[ra] + imm
 H 4C 89 55 C0 ; a = regs[ra] + imm
 H 4C 8B 55 E8 ; a = regs[ra] + imm
@@ -2654,12 +2730,12 @@ H 49 C7 C2 00 00 00 00 ; if a >> 31 != 0
 H 4D 89 D3 ; if a >> 31 != 0
 H 4C 8B 55 C8 ; if a >> 31 != 0
 H 4D 39 DA ; if a >> 31 != 0
-H 0F 84 $_if87e ; if a >> 31 != 0
+H 0F 84 $_if90e ; if a >> 31 != 0
 H 49 C7 C2 03 00 00 00 ; fail_trap(3)
 H 4C 89 55 A8 ; fail_trap(3)
 H 48 8B 4D A8 ; fail_trap(3)
 H E8 $fail_trap ; fail_trap(3)
-:_if87e
+:_if90e
 H 4C 8B 55 D8 ; if a + 8 > memsize
 H 4C 89 55 C0 ; if a + 8 > memsize
 H 49 C7 C2 08 00 00 00 ; if a + 8 > memsize
@@ -2671,12 +2747,12 @@ H 4C 8B 15 $memsize ; if a + 8 > memsize
 H 4D 89 D3 ; if a + 8 > memsize
 H 4C 8B 55 C8 ; if a + 8 > memsize
 H 4D 39 DA ; if a + 8 > memsize
-H 0F 8E $_if88e ; if a + 8 > memsize
+H 0F 8E $_if91e ; if a + 8 > memsize
 H 49 C7 C2 03 00 00 00 ; fail_trap(3)
 H 4C 89 55 A8 ; fail_trap(3)
 H 48 8B 4D A8 ; fail_trap(3)
 H E8 $fail_trap ; fail_trap(3)
-:_if88e
+:_if91e
 H 4C 8B 15 $ram ; q = getb(ram, a)
 H 4C 89 55 C8 ; q = getb(ram, a)
 H 4C 8B 55 D8 ; q = getb(ram, a)
@@ -2933,7 +3009,7 @@ H 49 C7 C2 01 00 00 00 ; if (imm >> 31) == 1
 H 4D 89 D3 ; if (imm >> 31) == 1
 H 4C 8B 55 C8 ; if (imm >> 31) == 1
 H 4D 39 DA ; if (imm >> 31) == 1
-H 0F 85 $_if89e ; if (imm >> 31) == 1
+H 0F 85 $_if92e ; if (imm >> 31) == 1
 H 4C 8B 55 E0 ; imm = imm - (1 << 32)
 H 4C 89 55 C8 ; imm = imm - (1 << 32)
 H 49 C7 C2 01 00 00 00 ; imm = imm - (1 << 32)
@@ -2947,7 +3023,7 @@ H 4D 89 D3 ; imm = imm - (1 << 32)
 H 4C 8B 55 C8 ; imm = imm - (1 << 32)
 H 4D 29 DA ; imm = imm - (1 << 32)
 H 4C 89 55 E0 ; imm = imm - (1 << 32)
-:_if89e
+:_if92e
 H 4C 8D 15 $regs ; a = regs[rd] + imm
 H 4C 89 55 C0 ; a = regs[rd] + imm
 H 4C 8B 55 F0 ; a = regs[rd] + imm
@@ -2974,12 +3050,12 @@ H 49 C7 C2 00 00 00 00 ; if a >> 31 != 0
 H 4D 89 D3 ; if a >> 31 != 0
 H 4C 8B 55 C8 ; if a >> 31 != 0
 H 4D 39 DA ; if a >> 31 != 0
-H 0F 84 $_if90e ; if a >> 31 != 0
+H 0F 84 $_if93e ; if a >> 31 != 0
 H 49 C7 C2 04 00 00 00 ; fail_trap(4)
 H 4C 89 55 B8 ; fail_trap(4)
 H 48 8B 4D B8 ; fail_trap(4)
 H E8 $fail_trap ; fail_trap(4)
-:_if90e
+:_if93e
 H 4C 8B 55 D8 ; if a + 8 > memsize
 H 4C 89 55 C0 ; if a + 8 > memsize
 H 49 C7 C2 08 00 00 00 ; if a + 8 > memsize
@@ -2991,12 +3067,12 @@ H 4C 8B 15 $memsize ; if a + 8 > memsize
 H 4D 89 D3 ; if a + 8 > memsize
 H 4C 8B 55 C8 ; if a + 8 > memsize
 H 4D 39 DA ; if a + 8 > memsize
-H 0F 8E $_if91e ; if a + 8 > memsize
+H 0F 8E $_if94e ; if a + 8 > memsize
 H 49 C7 C2 04 00 00 00 ; fail_trap(4)
 H 4C 89 55 B8 ; fail_trap(4)
 H 48 8B 4D B8 ; fail_trap(4)
 H E8 $fail_trap ; fail_trap(4)
-:_if91e
+:_if94e
 H 4C 8D 15 $regs ; v = regs[ra]
 H 4C 89 55 C8 ; v = regs[ra]
 H 4C 8B 55 E8 ; v = regs[ra]
@@ -3222,6 +3298,643 @@ H 4C 89 D0 ; return 0
 H 48 89 EC ; выход op_stq
 H 5D ; выход op_stq
 H C3 ; выход op_stq
+:vid_open
+H 55 ; кадр vid_open
+H 48 89 E5 ; кадр vid_open
+H 48 81 EC A0 00 00 00 ; кадр vid_open
+H 4C 8B 15 $hframes ; if hframes != 0
+H 4C 89 55 E8 ; if hframes != 0
+H 49 C7 C2 00 00 00 00 ; if hframes != 0
+H 4D 89 D3 ; if hframes != 0
+H 4C 8B 55 E8 ; if hframes != 0
+H 4D 39 DA ; if hframes != 0
+H 0F 84 $_if95e ; if hframes != 0
+H 49 C7 C2 00 00 00 00 ; return 0
+H 4C 89 D0 ; return 0
+H 48 89 EC ; выход vid_open
+H 5D ; выход vid_open
+H C3 ; выход vid_open
+:_if95e
+H 4C 8D 15 $fw1 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 89 55 D0 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 49 C7 C2 00 00 00 00 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 89 55 C8 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 8D 15 $w1 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 89 55 C0 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 49 C7 C2 02 00 00 00 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 89 55 E8 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 8B 15 $wlen ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4D 89 D3 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 8B 55 E8 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4D 0F AF D3 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 89 55 B8 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 48 8B 4D D0 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 48 8B 55 C8 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 8B 45 C0 ; copy_str(fw1, 0, w1, 2 * wlen)
+H 4C 8B 4D B8 ; copy_str(fw1, 0, w1, 2 * wlen)
+H E8 $copy_str ; copy_str(fw1, 0, w1, 2 * wlen)
+H 49 C7 C2 00 00 00 00 ; k = 0
+H 4C 89 55 F8 ; k = 0
+:_w96
+H 4C 8B 55 F8 ; while k < 7
+H 4C 89 55 E8 ; while k < 7
+H 49 C7 C2 07 00 00 00 ; while k < 7
+H 4D 89 D3 ; while k < 7
+H 4C 8B 55 E8 ; while k < 7
+H 4D 39 DA ; while k < 7
+H 0F 8D $_w96e ; while k < 7
+H 4C 8D 15 $s_frs ; c = getb(s_frs, k)
+H 4C 89 55 E8 ; c = getb(s_frs, k)
+H 4C 8B 55 F8 ; c = getb(s_frs, k)
+H 4D 89 D3 ; c = getb(s_frs, k)
+H 4C 8B 55 E8 ; c = getb(s_frs, k)
+H 47 0F B6 14 1A ; c = getb(s_frs, k)
+H 4C 89 55 F0 ; c = getb(s_frs, k)
+H 4C 8D 15 $fw1 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 89 55 B0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 49 C7 C2 02 00 00 00 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 89 55 E0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 15 $wlen ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 55 E0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4D 0F AF D3 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 89 55 E8 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 49 C7 C2 02 00 00 00 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 89 55 E0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 55 F8 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 55 E0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4D 0F AF D3 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 55 E8 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4D 01 DA ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 89 55 A8 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 55 F0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 89 55 A0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 55 B0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8B 5D A8 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 8A 45 A0 ; setb(fw1, 2 * wlen + 2 * k, c)
+H 43 88 04 1A ; setb(fw1, 2 * wlen + 2 * k, c)
+H 4C 8D 15 $fw1 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 89 55 B0 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 49 C7 C2 02 00 00 00 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 89 55 D8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 15 $wlen ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 55 D8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 0F AF D3 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 89 55 E0 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 49 C7 C2 02 00 00 00 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 89 55 D8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 55 F8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 55 D8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 0F AF D3 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 55 E0 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 01 DA ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 89 55 E8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 49 C7 C2 01 00 00 00 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 55 E8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4D 01 DA ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 89 55 A8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 49 C7 C2 00 00 00 00 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 89 55 A0 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 55 B0 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 5D A8 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 8A 45 A0 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 43 88 04 1A ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+H 4C 8B 55 F8 ; k = k + 1
+H 4C 89 55 E8 ; k = k + 1
+H 49 C7 C2 01 00 00 00 ; k = k + 1
+H 4D 89 D3 ; k = k + 1
+H 4C 8B 55 E8 ; k = k + 1
+H 4D 01 DA ; k = k + 1
+H 4C 89 55 F8 ; k = k + 1
+H E9 $_w96 ; while k < 7
+:_w96e
+H 4C 8D 15 $fw1 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 89 55 B0 ; setb(fw1, 2 * wlen + 14, 0)
+H 49 C7 C2 02 00 00 00 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 89 55 E0 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 8B 15 $wlen ; setb(fw1, 2 * wlen + 14, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 8B 55 E0 ; setb(fw1, 2 * wlen + 14, 0)
+H 4D 0F AF D3 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 89 55 E8 ; setb(fw1, 2 * wlen + 14, 0)
+H 49 C7 C2 0E 00 00 00 ; setb(fw1, 2 * wlen + 14, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 8B 55 E8 ; setb(fw1, 2 * wlen + 14, 0)
+H 4D 01 DA ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 89 55 A8 ; setb(fw1, 2 * wlen + 14, 0)
+H 49 C7 C2 00 00 00 00 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 89 55 A0 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 8B 55 B0 ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 8B 5D A8 ; setb(fw1, 2 * wlen + 14, 0)
+H 8A 45 A0 ; setb(fw1, 2 * wlen + 14, 0)
+H 43 88 04 1A ; setb(fw1, 2 * wlen + 14, 0)
+H 4C 8D 15 $fw1 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 89 55 B0 ; setb(fw1, 2 * wlen + 15, 0)
+H 49 C7 C2 02 00 00 00 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 89 55 E0 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 8B 15 $wlen ; setb(fw1, 2 * wlen + 15, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 8B 55 E0 ; setb(fw1, 2 * wlen + 15, 0)
+H 4D 0F AF D3 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 89 55 E8 ; setb(fw1, 2 * wlen + 15, 0)
+H 49 C7 C2 0F 00 00 00 ; setb(fw1, 2 * wlen + 15, 0)
+H 4D 89 D3 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 8B 55 E8 ; setb(fw1, 2 * wlen + 15, 0)
+H 4D 01 DA ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 89 55 A8 ; setb(fw1, 2 * wlen + 15, 0)
+H 49 C7 C2 00 00 00 00 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 89 55 A0 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 8B 55 B0 ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 8B 5D A8 ; setb(fw1, 2 * wlen + 15, 0)
+H 8A 45 A0 ; setb(fw1, 2 * wlen + 15, 0)
+H 43 88 04 1A ; setb(fw1, 2 * wlen + 15, 0)
+H 4C 8D 15 $fw1 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 55 D0 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 49 C7 C2 01 00 00 00 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 55 E8 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 49 C7 C2 1E 00 00 00 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4D 89 D3 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 8B 55 E8 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 D9 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 49 D3 E2 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 55 C8 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 49 C7 C2 00 00 00 00 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 55 C0 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 49 C7 C2 02 00 00 00 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 55 B8 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 49 C7 C2 00 00 00 00 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 55 98 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 48 8B 4D D0 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 48 8B 55 C8 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 8B 45 C0 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 8B 4D B8 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 8B 55 98 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 54 24 20 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H FF 15 $_iat_createfile2 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 49 89 C2 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 89 15 $hframes ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+H 4C 8B 15 $hframes ; if hframes == -1
+H 4C 89 55 E8 ; if hframes == -1
+H 49 C7 C2 01 00 00 00 ; if hframes == -1
+H 49 F7 DA ; if hframes == -1
+H 4D 89 D3 ; if hframes == -1
+H 4C 8B 55 E8 ; if hframes == -1
+H 4D 39 DA ; if hframes == -1
+H 0F 85 $_if97e ; if hframes == -1
+H 4C 8D 15 $s_ofr ; print_error(s_ofr, len(s_ofr), 4)
+H 4C 89 55 D0 ; print_error(s_ofr, len(s_ofr), 4)
+H 49 C7 C2 1C 00 00 00 ; print_error(s_ofr, len(s_ofr), 4)
+H 4C 89 55 C8 ; print_error(s_ofr, len(s_ofr), 4)
+H 49 C7 C2 04 00 00 00 ; print_error(s_ofr, len(s_ofr), 4)
+H 4C 89 55 C0 ; print_error(s_ofr, len(s_ofr), 4)
+H 48 8B 4D D0 ; print_error(s_ofr, len(s_ofr), 4)
+H 48 8B 55 C8 ; print_error(s_ofr, len(s_ofr), 4)
+H 4C 8B 45 C0 ; print_error(s_ofr, len(s_ofr), 4)
+H E8 $print_error ; print_error(s_ofr, len(s_ofr), 4)
+:_if97e
+H 49 C7 C2 00 00 00 00 ; return 0
+H 4C 89 D0 ; return 0
+H 48 89 EC ; выход vid_open
+H 5D ; выход vid_open
+H C3 ; выход vid_open
+:present
+H 55 ; кадр present
+H 48 89 E5 ; кадр present
+H 48 81 EC C0 00 00 00 ; кадр present
+H 4C 8D 15 $viddesc ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 A0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 49 C7 C2 00 00 00 00 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 A0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 47 0F B6 14 1A ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 A8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 49 C7 C2 00 01 00 00 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 A0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8D 15 $viddesc ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 98 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 49 C7 C2 01 00 00 00 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 98 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 47 0F B6 14 1A ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 A0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 0F AF D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 A8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 01 DA ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 B0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 49 C7 C2 00 00 01 00 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 A8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8D 15 $viddesc ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 A0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 49 C7 C2 02 00 00 00 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 A0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 47 0F B6 14 1A ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 A8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 0F AF D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 B0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 01 DA ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 B8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 49 C7 C2 00 00 00 01 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 B0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8D 15 $viddesc ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 A8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 49 C7 C2 03 00 00 00 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 A8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 47 0F B6 14 1A ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 B0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 0F AF D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 89 D3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8B 55 B8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4D 01 DA ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 89 55 F8 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+H 4C 8D 15 $viddesc ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 A0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 49 C7 C2 04 00 00 00 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 A0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 47 0F B6 14 1A ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 A8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 49 C7 C2 00 01 00 00 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 A0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8D 15 $viddesc ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 98 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 49 C7 C2 05 00 00 00 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 98 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 47 0F B6 14 1A ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 A0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 0F AF D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 A8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 01 DA ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 B0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 49 C7 C2 00 00 01 00 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 A8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8D 15 $viddesc ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 A0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 49 C7 C2 06 00 00 00 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 A0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 47 0F B6 14 1A ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 A8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 0F AF D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 B0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 01 DA ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 B8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 49 C7 C2 00 00 00 01 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 B0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8D 15 $viddesc ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 A8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 49 C7 C2 07 00 00 00 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 A8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 47 0F B6 14 1A ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 B0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 0F AF D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 89 D3 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8B 55 B8 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4D 01 DA ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 89 55 F0 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+H 4C 8D 15 $viddesc ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 A0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 49 C7 C2 08 00 00 00 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 A0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 47 0F B6 14 1A ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 A8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 49 C7 C2 00 01 00 00 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 A0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8D 15 $viddesc ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 98 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 49 C7 C2 09 00 00 00 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 98 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 47 0F B6 14 1A ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 A0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 0F AF D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 A8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 01 DA ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 B0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 49 C7 C2 00 00 01 00 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 A8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8D 15 $viddesc ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 A0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 49 C7 C2 0A 00 00 00 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 A0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 47 0F B6 14 1A ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 A8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 0F AF D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 B0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 01 DA ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 B8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 49 C7 C2 00 00 00 01 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 B0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8D 15 $viddesc ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 A8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 49 C7 C2 0B 00 00 00 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 A8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 47 0F B6 14 1A ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 B0 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 0F AF D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 89 D3 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8B 55 B8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4D 01 DA ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 89 55 E8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+H 4C 8D 15 $viddesc ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 A0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 49 C7 C2 0C 00 00 00 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 A0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 47 0F B6 14 1A ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 A8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 49 C7 C2 00 01 00 00 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 A0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8D 15 $viddesc ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 98 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 49 C7 C2 0D 00 00 00 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 98 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 47 0F B6 14 1A ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 A0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 0F AF D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 A8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 01 DA ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 B0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 49 C7 C2 00 00 01 00 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 A8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8D 15 $viddesc ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 A0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 49 C7 C2 0E 00 00 00 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 A0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 47 0F B6 14 1A ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 A8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 0F AF D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 B0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 01 DA ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 B8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 49 C7 C2 00 00 00 01 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 B0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8D 15 $viddesc ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 A8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 49 C7 C2 0F 00 00 00 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 A8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 47 0F B6 14 1A ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 B0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 0F AF D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 89 D3 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 B8 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4D 01 DA ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 89 55 E0 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+H 4C 8B 55 E8 ; addr = addr | (hi << 32)
+H 4C 89 55 B8 ; addr = addr | (hi << 32)
+H 4C 8B 55 E0 ; addr = addr | (hi << 32)
+H 4C 89 55 B0 ; addr = addr | (hi << 32)
+H 49 C7 C2 20 00 00 00 ; addr = addr | (hi << 32)
+H 4D 89 D3 ; addr = addr | (hi << 32)
+H 4C 8B 55 B0 ; addr = addr | (hi << 32)
+H 4C 89 D9 ; addr = addr | (hi << 32)
+H 49 D3 E2 ; addr = addr | (hi << 32)
+H 4D 89 D3 ; addr = addr | (hi << 32)
+H 4C 8B 55 B8 ; addr = addr | (hi << 32)
+H 4D 09 DA ; addr = addr | (hi << 32)
+H 4C 89 55 E8 ; addr = addr | (hi << 32)
+H 4C 8B 55 F8 ; if w == 0 || h == 0
+H 4C 89 55 B8 ; if w == 0 || h == 0
+H 49 C7 C2 00 00 00 00 ; if w == 0 || h == 0
+H 4D 89 D3 ; if w == 0 || h == 0
+H 4C 8B 55 B8 ; if w == 0 || h == 0
+H 4D 39 DA ; if w == 0 || h == 0
+H 0F 85 $_if98d2 ; if w == 0 || h == 0
+H E9 $_if98t ; if w == 0 || h == 0
+:_if98d2
+H 4C 8B 55 F0 ; if w == 0 || h == 0
+H 4C 89 55 B8 ; if w == 0 || h == 0
+H 49 C7 C2 00 00 00 00 ; if w == 0 || h == 0
+H 4D 89 D3 ; if w == 0 || h == 0
+H 4C 8B 55 B8 ; if w == 0 || h == 0
+H 4D 39 DA ; if w == 0 || h == 0
+H 0F 85 $_if98e ; if w == 0 || h == 0
+:_if98t
+H E8 $vid_open ; vid_open()
+H 4C 8B 55 F8 ; vh = w | (h << 32)
+H 4C 89 55 B8 ; vh = w | (h << 32)
+H 4C 8B 55 F0 ; vh = w | (h << 32)
+H 4C 89 55 B0 ; vh = w | (h << 32)
+H 49 C7 C2 20 00 00 00 ; vh = w | (h << 32)
+H 4D 89 D3 ; vh = w | (h << 32)
+H 4C 8B 55 B0 ; vh = w | (h << 32)
+H 4C 89 D9 ; vh = w | (h << 32)
+H 49 D3 E2 ; vh = w | (h << 32)
+H 4D 89 D3 ; vh = w | (h << 32)
+H 4C 8B 55 B8 ; vh = w | (h << 32)
+H 4D 09 DA ; vh = w | (h << 32)
+H 4C 89 55 C0 ; vh = w | (h << 32)
+H 49 C7 C2 00 00 00 00 ; written = 0
+H 4C 89 15 $written ; written = 0
+H 4C 8B 15 $hframes ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 55 90 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8D 55 C0 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 55 88 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 49 C7 C2 08 00 00 00 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 55 80 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8D 15 $written ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 95 78 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 49 C7 C2 00 00 00 00 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 95 58 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 48 8B 4D 90 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 48 8B 55 88 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8B 45 80 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8B 8D 78 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8B 95 58 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 54 24 20 ; WriteFile(hframes, &vh, 8, &written, 0)
+H FF 15 $_iat_writefile ; WriteFile(hframes, &vh, 8, &written, 0)
+H 49 C7 C2 00 00 00 00 ; return 0
+H 4C 89 D0 ; return 0
+H 48 89 EC ; выход present
+H 5D ; выход present
+H C3 ; выход present
+:_if98e
+H 4C 8B 55 F8 ; p = w * h
+H 4C 89 55 B8 ; p = w * h
+H 4C 8B 55 F0 ; p = w * h
+H 4D 89 D3 ; p = w * h
+H 4C 8B 55 B8 ; p = w * h
+H 4D 0F AF D3 ; p = w * h
+H 4C 89 55 D8 ; p = w * h
+H 4C 8B 55 D8 ; if (p >> 31) != 0
+H 4C 89 55 B0 ; if (p >> 31) != 0
+H 49 C7 C2 1F 00 00 00 ; if (p >> 31) != 0
+H 4D 89 D3 ; if (p >> 31) != 0
+H 4C 8B 55 B0 ; if (p >> 31) != 0
+H 4C 89 D9 ; if (p >> 31) != 0
+H 49 D3 EA ; if (p >> 31) != 0
+H 4C 89 55 B8 ; if (p >> 31) != 0
+H 49 C7 C2 00 00 00 00 ; if (p >> 31) != 0
+H 4D 89 D3 ; if (p >> 31) != 0
+H 4C 8B 55 B8 ; if (p >> 31) != 0
+H 4D 39 DA ; if (p >> 31) != 0
+H 0F 84 $_if99e ; if (p >> 31) != 0
+H 49 C7 C2 03 00 00 00 ; fail_trap(3)
+H 4C 89 55 90 ; fail_trap(3)
+H 48 8B 4D 90 ; fail_trap(3)
+H E8 $fail_trap ; fail_trap(3)
+:_if99e
+H 4C 8B 15 $memsize ; mem3 = memsize / 3
+H 4C 89 55 B8 ; mem3 = memsize / 3
+H 49 C7 C2 03 00 00 00 ; mem3 = memsize / 3
+H 4D 89 D3 ; mem3 = memsize / 3
+H 4C 8B 55 B8 ; mem3 = memsize / 3
+H 4C 89 D0 ; mem3 = memsize / 3
+H 48 99 ; mem3 = memsize / 3
+H 49 F7 FB ; mem3 = memsize / 3
+H 49 89 C2 ; mem3 = memsize / 3
+H 4C 89 55 D0 ; mem3 = memsize / 3
+H 4C 8B 55 D8 ; if p > mem3
+H 4C 89 55 B8 ; if p > mem3
+H 4C 8B 55 D0 ; if p > mem3
+H 4D 89 D3 ; if p > mem3
+H 4C 8B 55 B8 ; if p > mem3
+H 4D 39 DA ; if p > mem3
+H 0F 8E $_if100e ; if p > mem3
+H 49 C7 C2 03 00 00 00 ; fail_trap(3)
+H 4C 89 55 90 ; fail_trap(3)
+H 48 8B 4D 90 ; fail_trap(3)
+H E8 $fail_trap ; fail_trap(3)
+:_if100e
+H 4C 8B 55 E8 ; if (addr >> 31) != 0
+H 4C 89 55 B0 ; if (addr >> 31) != 0
+H 49 C7 C2 1F 00 00 00 ; if (addr >> 31) != 0
+H 4D 89 D3 ; if (addr >> 31) != 0
+H 4C 8B 55 B0 ; if (addr >> 31) != 0
+H 4C 89 D9 ; if (addr >> 31) != 0
+H 49 D3 EA ; if (addr >> 31) != 0
+H 4C 89 55 B8 ; if (addr >> 31) != 0
+H 49 C7 C2 00 00 00 00 ; if (addr >> 31) != 0
+H 4D 89 D3 ; if (addr >> 31) != 0
+H 4C 8B 55 B8 ; if (addr >> 31) != 0
+H 4D 39 DA ; if (addr >> 31) != 0
+H 0F 84 $_if101e ; if (addr >> 31) != 0
+H 49 C7 C2 03 00 00 00 ; fail_trap(3)
+H 4C 89 55 90 ; fail_trap(3)
+H 48 8B 4D 90 ; fail_trap(3)
+H E8 $fail_trap ; fail_trap(3)
+:_if101e
+H 4C 8B 55 D8 ; size = p * 3
+H 4C 89 55 B8 ; size = p * 3
+H 49 C7 C2 03 00 00 00 ; size = p * 3
+H 4D 89 D3 ; size = p * 3
+H 4C 8B 55 B8 ; size = p * 3
+H 4D 0F AF D3 ; size = p * 3
+H 4C 89 55 C8 ; size = p * 3
+H 4C 8B 55 E8 ; if addr + size > memsize
+H 4C 89 55 B0 ; if addr + size > memsize
+H 4C 8B 55 C8 ; if addr + size > memsize
+H 4D 89 D3 ; if addr + size > memsize
+H 4C 8B 55 B0 ; if addr + size > memsize
+H 4D 01 DA ; if addr + size > memsize
+H 4C 89 55 B8 ; if addr + size > memsize
+H 4C 8B 15 $memsize ; if addr + size > memsize
+H 4D 89 D3 ; if addr + size > memsize
+H 4C 8B 55 B8 ; if addr + size > memsize
+H 4D 39 DA ; if addr + size > memsize
+H 0F 8E $_if102e ; if addr + size > memsize
+H 49 C7 C2 03 00 00 00 ; fail_trap(3)
+H 4C 89 55 90 ; fail_trap(3)
+H 48 8B 4D 90 ; fail_trap(3)
+H E8 $fail_trap ; fail_trap(3)
+:_if102e
+H E8 $vid_open ; vid_open()
+H 4C 8B 55 F8 ; vh = w | (h << 32)
+H 4C 89 55 B8 ; vh = w | (h << 32)
+H 4C 8B 55 F0 ; vh = w | (h << 32)
+H 4C 89 55 B0 ; vh = w | (h << 32)
+H 49 C7 C2 20 00 00 00 ; vh = w | (h << 32)
+H 4D 89 D3 ; vh = w | (h << 32)
+H 4C 8B 55 B0 ; vh = w | (h << 32)
+H 4C 89 D9 ; vh = w | (h << 32)
+H 49 D3 E2 ; vh = w | (h << 32)
+H 4D 89 D3 ; vh = w | (h << 32)
+H 4C 8B 55 B8 ; vh = w | (h << 32)
+H 4D 09 DA ; vh = w | (h << 32)
+H 4C 89 55 C0 ; vh = w | (h << 32)
+H 49 C7 C2 00 00 00 00 ; written = 0
+H 4C 89 15 $written ; written = 0
+H 4C 8B 15 $hframes ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 55 90 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8D 55 C0 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 55 88 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 49 C7 C2 08 00 00 00 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 55 80 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8D 15 $written ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 95 78 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 49 C7 C2 00 00 00 00 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 95 58 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 48 8B 4D 90 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 48 8B 55 88 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8B 45 80 ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8B 8D 78 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 8B 95 58 FF FF FF ; WriteFile(hframes, &vh, 8, &written, 0)
+H 4C 89 54 24 20 ; WriteFile(hframes, &vh, 8, &written, 0)
+H FF 15 $_iat_writefile ; WriteFile(hframes, &vh, 8, &written, 0)
+H 49 C7 C2 00 00 00 00 ; written = 0
+H 4C 89 15 $written ; written = 0
+H 4C 8B 15 $hframes ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 89 55 90 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8B 15 $ram ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 89 55 B8 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8B 55 E8 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4D 89 D3 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8B 55 B8 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4D 01 DA ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 89 55 88 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8B 55 C8 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 89 55 80 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8D 15 $written ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 89 95 78 FF FF FF ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 49 C7 C2 00 00 00 00 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 89 95 58 FF FF FF ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 48 8B 4D 90 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 48 8B 55 88 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8B 45 80 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8B 8D 78 FF FF FF ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 8B 95 58 FF FF FF ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 4C 89 54 24 20 ; WriteFile(hframes, ram + addr, size, &written, 0)
+H FF 15 $_iat_writefile ; WriteFile(hframes, ram + addr, size, &written, 0)
+H 49 C7 C2 00 00 00 00 ; return 0
+H 4C 89 D0 ; return 0
+H 48 89 EC ; выход present
+H 5D ; выход present
+H C3 ; выход present
 :op_jmp
 H 55 ; кадр op_jmp
 H 48 89 E5 ; кадр op_jmp
@@ -3244,12 +3957,12 @@ H 49 C7 C2 00 00 00 00 ; if rd != 0
 H 4D 89 D3 ; if rd != 0
 H 4C 8B 55 E8 ; if rd != 0
 H 4D 39 DA ; if rd != 0
-H 0F 84 $_if92e ; if rd != 0
+H 0F 84 $_if103e ; if rd != 0
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 D8 ; fail_trap(1)
 H 48 8B 4D D8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if92e
+:_if103e
 H 4C 8B 15 $codebuf ; imm = rd32(codebuf, pc + 2)
 H 4C 89 55 D8 ; imm = rd32(codebuf, pc + 2)
 H 4C 8B 15 $pc ; imm = rd32(codebuf, pc + 2)
@@ -3300,12 +4013,12 @@ H 49 C7 C2 0F 00 00 00 ; if rd > 15
 H 4D 89 D3 ; if rd > 15
 H 4C 8B 55 E8 ; if rd > 15
 H 4D 39 DA ; if rd > 15
-H 0F 8E $_if93e ; if rd > 15
+H 0F 8E $_if104e ; if rd > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 D8 ; fail_trap(1)
 H 48 8B 4D D8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if93e
+:_if104e
 H 4C 8B 15 $codebuf ; imm = rd32(codebuf, pc + 2)
 H 4C 89 55 D8 ; imm = rd32(codebuf, pc + 2)
 H 4C 8B 15 $pc ; imm = rd32(codebuf, pc + 2)
@@ -3333,11 +4046,11 @@ H 49 C7 C2 00 00 00 00 ; if regs[rd] != 0
 H 4D 89 D3 ; if regs[rd] != 0
 H 4C 8B 55 E8 ; if regs[rd] != 0
 H 4D 39 DA ; if regs[rd] != 0
-H 0F 84 $_if94 ; if regs[rd] != 0
+H 0F 84 $_if105 ; if regs[rd] != 0
 H 4C 8B 55 F0 ; pc = imm
 H 4C 89 15 $pc ; pc = imm
-H E9 $_if94e ; if regs[rd] != 0
-:_if94
+H E9 $_if105e ; if regs[rd] != 0
+:_if105
 H 4C 8B 15 $pc ; pc = pc + 6
 H 4C 89 55 E8 ; pc = pc + 6
 H 49 C7 C2 06 00 00 00 ; pc = pc + 6
@@ -3345,7 +4058,7 @@ H 4D 89 D3 ; pc = pc + 6
 H 4C 8B 55 E8 ; pc = pc + 6
 H 4D 01 DA ; pc = pc + 6
 H 4C 89 15 $pc ; pc = pc + 6
-:_if94e
+:_if105e
 H 4C 8B 15 $steps ; steps = steps + 1
 H 4C 89 55 E8 ; steps = steps + 1
 H 49 C7 C2 01 00 00 00 ; steps = steps + 1
@@ -3383,7 +4096,7 @@ H 49 C7 C2 00 00 00 00 ; if (b ^ s) > 0
 H 4D 89 D3 ; if (b ^ s) > 0
 H 4C 8B 55 D0 ; if (b ^ s) > 0
 H 4D 39 DA ; if (b ^ s) > 0
-H 0F 8E $_if95e ; if (b ^ s) > 0
+H 0F 8E $_if106e ; if (b ^ s) > 0
 H 49 C7 C2 00 00 00 00 ; uq = 0
 H 4C 89 15 $uq ; uq = 0
 H 4C 8B 55 F8 ; ur = a
@@ -3404,7 +4117,7 @@ H 4D 31 DA ; if (a ^ s) >= (b ^ s)
 H 4D 89 D3 ; if (a ^ s) >= (b ^ s)
 H 4C 8B 55 D0 ; if (a ^ s) >= (b ^ s)
 H 4D 39 DA ; if (a ^ s) >= (b ^ s)
-H 0F 8C $_if96e ; if (a ^ s) >= (b ^ s)
+H 0F 8C $_if107e ; if (a ^ s) >= (b ^ s)
 H 49 C7 C2 01 00 00 00 ; uq = 1
 H 4C 89 15 $uq ; uq = 1
 H 4C 8B 55 F8 ; ur = a - b
@@ -3414,27 +4127,27 @@ H 4D 89 D3 ; ur = a - b
 H 4C 8B 55 D0 ; ur = a - b
 H 4D 29 DA ; ur = a - b
 H 4C 89 15 $ur ; ur = a - b
-:_if96e
+:_if107e
 H 49 C7 C2 00 00 00 00 ; return 0
 H 4C 89 D0 ; return 0
 H 48 89 EC ; выход udivmod
 H 5D ; выход udivmod
 H C3 ; выход udivmod
-:_if95e
+:_if106e
 H 49 C7 C2 00 00 00 00 ; uq = 0
 H 4C 89 15 $uq ; uq = 0
 H 49 C7 C2 00 00 00 00 ; r = 0
 H 4C 89 55 E0 ; r = 0
 H 49 C7 C2 3F 00 00 00 ; i = 63
 H 4C 89 55 E8 ; i = 63
-:_w97
+:_w108
 H 4C 8B 55 E8 ; while i >= 0
 H 4C 89 55 D0 ; while i >= 0
 H 49 C7 C2 00 00 00 00 ; while i >= 0
 H 4D 89 D3 ; while i >= 0
 H 4C 8B 55 D0 ; while i >= 0
 H 4D 39 DA ; while i >= 0
-H 0F 8C $_w97e ; while i >= 0
+H 0F 8C $_w108e ; while i >= 0
 H 4C 8B 55 E0 ; r = (r << 1) | ((a >> i) & 1)
 H 4C 89 55 C8 ; r = (r << 1) | ((a >> i) & 1)
 H 49 C7 C2 01 00 00 00 ; r = (r << 1) | ((a >> i) & 1)
@@ -3475,7 +4188,7 @@ H 4D 31 DA ; if (r ^ s) >= (b ^ s)
 H 4D 89 D3 ; if (r ^ s) >= (b ^ s)
 H 4C 8B 55 D0 ; if (r ^ s) >= (b ^ s)
 H 4D 39 DA ; if (r ^ s) >= (b ^ s)
-H 0F 8C $_if98e ; if (r ^ s) >= (b ^ s)
+H 0F 8C $_if109e ; if (r ^ s) >= (b ^ s)
 H 4C 8B 55 E0 ; r = r - b
 H 4C 89 55 D0 ; r = r - b
 H 4C 8B 55 F0 ; r = r - b
@@ -3496,7 +4209,7 @@ H 4D 89 D3 ; uq = uq | (1 << i)
 H 4C 8B 55 D0 ; uq = uq | (1 << i)
 H 4D 09 DA ; uq = uq | (1 << i)
 H 4C 89 15 $uq ; uq = uq | (1 << i)
-:_if98e
+:_if109e
 H 4C 8B 55 E8 ; i = i - 1
 H 4C 89 55 D0 ; i = i - 1
 H 49 C7 C2 01 00 00 00 ; i = i - 1
@@ -3504,8 +4217,8 @@ H 4D 89 D3 ; i = i - 1
 H 4C 8B 55 D0 ; i = i - 1
 H 4D 29 DA ; i = i - 1
 H 4C 89 55 E8 ; i = i - 1
-H E9 $_w97 ; while i >= 0
-:_w97e
+H E9 $_w108 ; while i >= 0
+:_w108e
 H 4C 8B 55 E0 ; ur = r
 H 4C 89 15 $ur ; ur = r
 H 49 C7 C2 00 00 00 00 ; return 0
@@ -3562,12 +4275,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if99e ; if b2 > 15
+H 0F 8E $_if110e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if99e
+:_if110e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] * regs[b2]
 H 4C 89 55 C0 ; regs[rd] = regs[ra] * regs[b2]
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] * regs[b2]
@@ -3667,12 +4380,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 C8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if100e ; if b2 > 15
+H 0F 8E $_if111e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 B8 ; fail_trap(1)
 H 48 8B 4D B8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if100e
+:_if111e
 H 4C 8D 15 $regs ; y = regs[b2]
 H 4C 89 55 C8 ; y = regs[b2]
 H 4C 8B 55 F0 ; y = regs[b2]
@@ -3688,12 +4401,12 @@ H 49 C7 C2 00 00 00 00 ; if y == 0
 H 4D 89 D3 ; if y == 0
 H 4C 8B 55 C8 ; if y == 0
 H 4D 39 DA ; if y == 0
-H 0F 85 $_if101e ; if y == 0
+H 0F 85 $_if112e ; if y == 0
 H 49 C7 C2 07 00 00 00 ; fail_trap(7)
 H 4C 89 55 B8 ; fail_trap(7)
 H 48 8B 4D B8 ; fail_trap(7)
 H E8 $fail_trap ; fail_trap(7)
-:_if101e
+:_if112e
 H 4C 8D 15 $regs ; x = regs[ra]
 H 4C 89 55 C8 ; x = regs[ra]
 H 4C 8B 55 E0 ; x = regs[ra]
@@ -3790,12 +4503,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 C8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if102e ; if b2 > 15
+H 0F 8E $_if113e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 B8 ; fail_trap(1)
 H 48 8B 4D B8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if102e
+:_if113e
 H 4C 8D 15 $regs ; y = regs[b2]
 H 4C 89 55 C8 ; y = regs[b2]
 H 4C 8B 55 F0 ; y = regs[b2]
@@ -3811,12 +4524,12 @@ H 49 C7 C2 00 00 00 00 ; if y == 0
 H 4D 89 D3 ; if y == 0
 H 4C 8B 55 C8 ; if y == 0
 H 4D 39 DA ; if y == 0
-H 0F 85 $_if103e ; if y == 0
+H 0F 85 $_if114e ; if y == 0
 H 49 C7 C2 07 00 00 00 ; fail_trap(7)
 H 4C 89 55 B8 ; fail_trap(7)
 H 48 8B 4D B8 ; fail_trap(7)
 H E8 $fail_trap ; fail_trap(7)
-:_if103e
+:_if114e
 H 4C 8D 15 $regs ; x = regs[ra]
 H 4C 89 55 C8 ; x = regs[ra]
 H 4C 8B 55 E0 ; x = regs[ra]
@@ -3913,12 +4626,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 C8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if104e ; if b2 > 15
+H 0F 8E $_if115e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 B0 ; fail_trap(1)
 H 48 8B 4D B0 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if104e
+:_if115e
 H 4C 8D 15 $regs ; v = regs[ra]
 H 4C 89 55 C8 ; v = regs[ra]
 H 4C 8B 55 E0 ; v = regs[ra]
@@ -3948,14 +4661,14 @@ H 49 C7 C2 00 00 00 00 ; if v < 0
 H 4D 89 D3 ; if v < 0
 H 4C 8B 55 C8 ; if v < 0
 H 4D 39 DA ; if v < 0
-H 0F 8D $_if105 ; if v < 0
+H 0F 8D $_if116 ; if v < 0
 H 4C 8B 55 D0 ; if n > 0
 H 4C 89 55 C8 ; if n > 0
 H 49 C7 C2 00 00 00 00 ; if n > 0
 H 4D 89 D3 ; if n > 0
 H 4C 8B 55 C8 ; if n > 0
 H 4D 39 DA ; if n > 0
-H 0F 8E $_if106e ; if n > 0
+H 0F 8E $_if117e ; if n > 0
 H 4C 8B 55 D8 ; v = (v >> n) | (-(1 << (64 - n)))
 H 4C 89 55 C0 ; v = (v >> n) | (-(1 << (64 - n)))
 H 4C 8B 55 D0 ; v = (v >> n) | (-(1 << (64 - n)))
@@ -3981,9 +4694,9 @@ H 4D 89 D3 ; v = (v >> n) | (-(1 << (64 - n)))
 H 4C 8B 55 C8 ; v = (v >> n) | (-(1 << (64 - n)))
 H 4D 09 DA ; v = (v >> n) | (-(1 << (64 - n)))
 H 4C 89 55 D8 ; v = (v >> n) | (-(1 << (64 - n)))
-:_if106e
-H E9 $_if105e ; if v < 0
-:_if105
+:_if117e
+H E9 $_if116e ; if v < 0
+:_if116
 H 4C 8B 55 D8 ; v = v >> n
 H 4C 89 55 C8 ; v = v >> n
 H 4C 8B 55 D0 ; v = v >> n
@@ -3992,7 +4705,7 @@ H 4C 8B 55 C8 ; v = v >> n
 H 4C 89 D9 ; v = v >> n
 H 49 D3 EA ; v = v >> n
 H 4C 89 55 D8 ; v = v >> n
-:_if105e
+:_if116e
 H 4C 8D 15 $regs ; regs[rd] = v
 H 4C 89 55 A8 ; regs[rd] = v
 H 4C 8B 55 E8 ; regs[rd] = v
@@ -4046,24 +4759,24 @@ H 49 C7 C2 00 00 00 00 ; if rd != 0
 H 4D 89 D3 ; if rd != 0
 H 4C 8B 55 E8 ; if rd != 0
 H 4D 39 DA ; if rd != 0
-H 0F 84 $_if107e ; if rd != 0
+H 0F 84 $_if118e ; if rd != 0
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 D8 ; fail_trap(1)
 H 48 8B 4D D8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if107e
+:_if118e
 H 4C 8B 15 $csp ; if csp >= 1024
 H 4C 89 55 E8 ; if csp >= 1024
 H 49 C7 C2 00 04 00 00 ; if csp >= 1024
 H 4D 89 D3 ; if csp >= 1024
 H 4C 8B 55 E8 ; if csp >= 1024
 H 4D 39 DA ; if csp >= 1024
-H 0F 8C $_if108e ; if csp >= 1024
+H 0F 8C $_if119e ; if csp >= 1024
 H 49 C7 C2 05 00 00 00 ; fail_trap(5)
 H 4C 89 55 D8 ; fail_trap(5)
 H 48 8B 4D D8 ; fail_trap(5)
 H E8 $fail_trap ; fail_trap(5)
-:_if108e
+:_if119e
 H 4C 8D 15 $cstack ; cstack[csp] = pc + 6
 H 4C 89 55 C8 ; cstack[csp] = pc + 6
 H 4C 8B 15 $csp ; cstack[csp] = pc + 6
@@ -4126,12 +4839,12 @@ H 49 C7 C2 00 00 00 00 ; if csp == 0
 H 4D 89 D3 ; if csp == 0
 H 4C 8B 55 F8 ; if csp == 0
 H 4D 39 DA ; if csp == 0
-H 0F 85 $_if109e ; if csp == 0
+H 0F 85 $_if120e ; if csp == 0
 H 49 C7 C2 05 00 00 00 ; fail_trap(5)
 H 4C 89 55 F0 ; fail_trap(5)
 H 48 8B 4D F0 ; fail_trap(5)
 H E8 $fail_trap ; fail_trap(5)
-:_if109e
+:_if120e
 H 4C 8B 15 $csp ; csp = csp - 1
 H 4C 89 55 F8 ; csp = csp - 1
 H 49 C7 C2 01 00 00 00 ; csp = csp - 1
@@ -4170,14 +4883,14 @@ H 4C 89 45 E8 ; кадр copy_str
 H 4C 89 4D E0 ; кадр copy_str
 H 49 C7 C2 00 00 00 00 ; j = 0
 H 4C 89 55 D8 ; j = 0
-:_w110
+:_w121
 H 4C 8B 55 D8 ; while j < n
 H 4C 89 55 C8 ; while j < n
 H 4C 8B 55 E0 ; while j < n
 H 4D 89 D3 ; while j < n
 H 4C 8B 55 C8 ; while j < n
 H 4D 39 DA ; while j < n
-H 0F 8D $_w110e ; while j < n
+H 0F 8D $_w121e ; while j < n
 H 4C 8B 55 E8 ; c = getb(src, j)
 H 4C 89 55 C8 ; c = getb(src, j)
 H 4C 8B 55 D8 ; c = getb(src, j)
@@ -4207,8 +4920,8 @@ H 4D 89 D3 ; j = j + 1
 H 4C 8B 55 C8 ; j = j + 1
 H 4D 01 DA ; j = j + 1
 H 4C 89 55 D8 ; j = j + 1
-H E9 $_w110 ; while j < n
-:_w110e
+H E9 $_w121 ; while j < n
+:_w121e
 H 4C 8B 55 F0 ; return k + n
 H 4C 89 55 C8 ; return k + n
 H 4C 8B 55 E0 ; return k + n
@@ -4234,7 +4947,7 @@ H 49 C7 C2 00 00 00 00 ; if v == 0
 H 4D 89 D3 ; if v == 0
 H 4C 8B 95 30 FF FF FF ; if v == 0
 H 4D 39 DA ; if v == 0
-H 0F 85 $_if111e ; if v == 0
+H 0F 85 $_if122e ; if v == 0
 H 4C 8B 55 F8 ; setb(dst, k, 48)
 H 4C 89 95 18 FF FF FF ; setb(dst, k, 48)
 H 4C 8B 55 F0 ; setb(dst, k, 48)
@@ -4255,15 +4968,15 @@ H 4C 89 D0 ; return k + 1
 H 48 89 EC ; выход out_dec
 H 5D ; выход out_dec
 H C3 ; выход out_dec
-:_if111e
-:_w112
+:_if122e
+:_w123
 H 4C 8B 55 E8 ; while v > 0
 H 4C 89 95 30 FF FF FF ; while v > 0
 H 49 C7 C2 00 00 00 00 ; while v > 0
 H 4D 89 D3 ; while v > 0
 H 4C 8B 95 30 FF FF FF ; while v > 0
 H 4D 39 DA ; while v > 0
-H 0F 8E $_w112e ; while v > 0
+H 0F 8E $_w123e ; while v > 0
 H 4C 8D 95 48 FF FF FF ; setb(t, n, 48 + v % 10)
 H 4C 89 95 18 FF FF FF ; setb(t, n, 48 + v % 10)
 H 4C 8B 95 38 FF FF FF ; setb(t, n, 48 + v % 10)
@@ -4304,18 +5017,18 @@ H 4D 89 D3 ; n = n + 1
 H 4C 8B 95 30 FF FF FF ; n = n + 1
 H 4D 01 DA ; n = n + 1
 H 4C 89 95 38 FF FF FF ; n = n + 1
-H E9 $_w112 ; while v > 0
-:_w112e
+H E9 $_w123 ; while v > 0
+:_w123e
 H 49 C7 C2 00 00 00 00 ; j = 0
 H 4C 89 95 40 FF FF FF ; j = 0
-:_w113
+:_w124
 H 4C 8B 95 40 FF FF FF ; while j < n
 H 4C 89 95 30 FF FF FF ; while j < n
 H 4C 8B 95 38 FF FF FF ; while j < n
 H 4D 89 D3 ; while j < n
 H 4C 8B 95 30 FF FF FF ; while j < n
 H 4D 39 DA ; while j < n
-H 0F 8D $_w113e ; while j < n
+H 0F 8D $_w124e ; while j < n
 H 4C 8B 55 F8 ; setb(dst, k + j, getb(t, n - 1 - j))
 H 4C 89 95 18 FF FF FF ; setb(dst, k + j, getb(t, n - 1 - j))
 H 4C 8B 55 F0 ; setb(dst, k + j, getb(t, n - 1 - j))
@@ -4353,8 +5066,8 @@ H 4D 89 D3 ; j = j + 1
 H 4C 8B 95 30 FF FF FF ; j = j + 1
 H 4D 01 DA ; j = j + 1
 H 4C 89 95 40 FF FF FF ; j = j + 1
-H E9 $_w113 ; while j < n
-:_w113e
+H E9 $_w124 ; while j < n
+:_w124e
 H 4C 8B 55 F0 ; return k + n
 H 4C 89 95 30 FF FF FF ; return k + n
 H 4C 8B 95 38 FF FF FF ; return k + n
@@ -4504,12 +5217,12 @@ H 49 C7 C2 00 00 00 00 ; if (b1 & 15) != 0
 H 4D 89 D3 ; if (b1 & 15) != 0
 H 4C 8B 55 E0 ; if (b1 & 15) != 0
 H 4D 39 DA ; if (b1 & 15) != 0
-H 0F 84 $_if114e ; if (b1 & 15) != 0
+H 0F 84 $_if125e ; if (b1 & 15) != 0
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 D0 ; fail_trap(1)
 H 48 8B 4D D0 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if114e
+:_if125e
 H 4C 8B 15 $codebuf ; imm = rd32(codebuf, pc + 2)
 H 4C 89 55 D0 ; imm = rd32(codebuf, pc + 2)
 H 4C 8B 15 $pc ; imm = rd32(codebuf, pc + 2)
@@ -4536,7 +5249,7 @@ H 49 C7 C2 01 00 00 00 ; if (imm >> 31) == 1
 H 4D 89 D3 ; if (imm >> 31) == 1
 H 4C 8B 55 E0 ; if (imm >> 31) == 1
 H 4D 39 DA ; if (imm >> 31) == 1
-H 0F 85 $_if115e ; if (imm >> 31) == 1
+H 0F 85 $_if126e ; if (imm >> 31) == 1
 H 4C 8B 55 E8 ; imm = imm - (1 << 32)
 H 4C 89 55 E0 ; imm = imm - (1 << 32)
 H 49 C7 C2 01 00 00 00 ; imm = imm - (1 << 32)
@@ -4550,7 +5263,7 @@ H 4D 89 D3 ; imm = imm - (1 << 32)
 H 4C 8B 55 E0 ; imm = imm - (1 << 32)
 H 4D 29 DA ; imm = imm - (1 << 32)
 H 4C 89 55 E8 ; imm = imm - (1 << 32)
-:_if115e
+:_if126e
 H 4C 8D 15 $regs ; regs[rd] = imm
 H 4C 89 55 C0 ; regs[rd] = imm
 H 4C 8B 55 F0 ; regs[rd] = imm
@@ -4631,12 +5344,12 @@ H 49 C7 C2 00 00 00 00 ; if b2 != 0
 H 4D 89 D3 ; if b2 != 0
 H 4C 8B 55 D8 ; if b2 != 0
 H 4D 39 DA ; if b2 != 0
-H 0F 84 $_if116e ; if b2 != 0
+H 0F 84 $_if127e ; if b2 != 0
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if116e
+:_if127e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra]
 H 4C 89 55 C0 ; regs[rd] = regs[ra]
 H 4C 8B 55 E8 ; regs[rd] = regs[ra]
@@ -4724,12 +5437,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if117e ; if b2 > 15
+H 0F 8E $_if128e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if117e
+:_if128e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] + regs[b2]
 H 4C 89 55 C0 ; regs[rd] = regs[ra] + regs[b2]
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] + regs[b2]
@@ -4829,12 +5542,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if118e ; if b2 > 15
+H 0F 8E $_if129e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if118e
+:_if129e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] - regs[b2]
 H 4C 89 55 C0 ; regs[rd] = regs[ra] - regs[b2]
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] - regs[b2]
@@ -4934,12 +5647,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if119e ; if b2 > 15
+H 0F 8E $_if130e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if119e
+:_if130e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] & regs[b2]
 H 4C 89 55 C0 ; regs[rd] = regs[ra] & regs[b2]
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] & regs[b2]
@@ -5039,12 +5752,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if120e ; if b2 > 15
+H 0F 8E $_if131e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if120e
+:_if131e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] | regs[b2]
 H 4C 89 55 C0 ; regs[rd] = regs[ra] | regs[b2]
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] | regs[b2]
@@ -5144,12 +5857,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if121e ; if b2 > 15
+H 0F 8E $_if132e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if121e
+:_if132e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] ^ regs[b2]
 H 4C 89 55 C0 ; regs[rd] = regs[ra] ^ regs[b2]
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] ^ regs[b2]
@@ -5249,12 +5962,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if122e ; if b2 > 15
+H 0F 8E $_if133e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C0 ; fail_trap(1)
 H 48 8B 4D C0 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if122e
+:_if133e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] << (regs[b2] & 63)
 H 4C 89 55 B8 ; regs[rd] = regs[ra] << (regs[b2] & 63)
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] << (regs[b2] & 63)
@@ -5360,12 +6073,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if123e ; if b2 > 15
+H 0F 8E $_if134e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C0 ; fail_trap(1)
 H 48 8B 4D C0 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if123e
+:_if134e
 H 4C 8D 15 $regs ; regs[rd] = regs[ra] >> (regs[b2] & 63)
 H 4C 89 55 B8 ; regs[rd] = regs[ra] >> (regs[b2] & 63)
 H 4C 8B 55 E8 ; regs[rd] = regs[ra] >> (regs[b2] & 63)
@@ -5471,12 +6184,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if124e ; if b2 > 15
+H 0F 8E $_if135e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if124e
+:_if135e
 H 4C 8D 15 $regs ; if regs[ra] < regs[b2]
 H 4C 89 55 D0 ; if regs[ra] < regs[b2]
 H 4C 8B 55 E0 ; if regs[ra] < regs[b2]
@@ -5497,7 +6210,7 @@ H 4D 8B 12 ; if regs[ra] < regs[b2]
 H 4D 89 D3 ; if regs[ra] < regs[b2]
 H 4C 8B 55 D8 ; if regs[ra] < regs[b2]
 H 4D 39 DA ; if regs[ra] < regs[b2]
-H 0F 8D $_if125 ; if regs[ra] < regs[b2]
+H 0F 8D $_if136 ; if regs[ra] < regs[b2]
 H 4C 8D 15 $regs ; regs[rd] = 1
 H 4C 89 55 C0 ; regs[rd] = 1
 H 4C 8B 55 E8 ; regs[rd] = 1
@@ -5510,8 +6223,8 @@ H 49 C1 E3 03 ; regs[rd] = 1
 H 4D 01 DA ; regs[rd] = 1
 H 4C 8B 5D B0 ; regs[rd] = 1
 H 4D 89 1A ; regs[rd] = 1
-H E9 $_if125e ; if regs[ra] < regs[b2]
-:_if125
+H E9 $_if136e ; if regs[ra] < regs[b2]
+:_if136
 H 4C 8D 15 $regs ; regs[rd] = 0
 H 4C 89 55 C0 ; regs[rd] = 0
 H 4C 8B 55 E8 ; regs[rd] = 0
@@ -5524,7 +6237,7 @@ H 49 C1 E3 03 ; regs[rd] = 0
 H 4D 01 DA ; regs[rd] = 0
 H 4C 8B 5D B0 ; regs[rd] = 0
 H 4D 89 1A ; regs[rd] = 0
-:_if125e
+:_if136e
 H 4C 8B 15 $pc ; pc = pc + 3
 H 4C 89 55 D8 ; pc = pc + 3
 H 49 C7 C2 03 00 00 00 ; pc = pc + 3
@@ -5593,12 +6306,12 @@ H 49 C7 C2 0F 00 00 00 ; if b2 > 15
 H 4D 89 D3 ; if b2 > 15
 H 4C 8B 55 D8 ; if b2 > 15
 H 4D 39 DA ; if b2 > 15
-H 0F 8E $_if126e ; if b2 > 15
+H 0F 8E $_if137e ; if b2 > 15
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 C8 ; fail_trap(1)
 H 48 8B 4D C8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if126e
+:_if137e
 H 4C 8D 15 $regs ; if regs[ra] == regs[b2]
 H 4C 89 55 D0 ; if regs[ra] == regs[b2]
 H 4C 8B 55 E0 ; if regs[ra] == regs[b2]
@@ -5619,7 +6332,7 @@ H 4D 8B 12 ; if regs[ra] == regs[b2]
 H 4D 89 D3 ; if regs[ra] == regs[b2]
 H 4C 8B 55 D8 ; if regs[ra] == regs[b2]
 H 4D 39 DA ; if regs[ra] == regs[b2]
-H 0F 85 $_if127 ; if regs[ra] == regs[b2]
+H 0F 85 $_if138 ; if regs[ra] == regs[b2]
 H 4C 8D 15 $regs ; regs[rd] = 1
 H 4C 89 55 C0 ; regs[rd] = 1
 H 4C 8B 55 E8 ; regs[rd] = 1
@@ -5632,8 +6345,8 @@ H 49 C1 E3 03 ; regs[rd] = 1
 H 4D 01 DA ; regs[rd] = 1
 H 4C 8B 5D B0 ; regs[rd] = 1
 H 4D 89 1A ; regs[rd] = 1
-H E9 $_if127e ; if regs[ra] == regs[b2]
-:_if127
+H E9 $_if138e ; if regs[ra] == regs[b2]
+:_if138
 H 4C 8D 15 $regs ; regs[rd] = 0
 H 4C 89 55 C0 ; regs[rd] = 0
 H 4C 8B 55 E8 ; regs[rd] = 0
@@ -5646,7 +6359,7 @@ H 49 C1 E3 03 ; regs[rd] = 0
 H 4D 01 DA ; regs[rd] = 0
 H 4C 8B 5D B0 ; regs[rd] = 0
 H 4D 89 1A ; regs[rd] = 0
-:_if127e
+:_if138e
 H 4C 8B 15 $pc ; pc = pc + 3
 H 4C 89 55 D8 ; pc = pc + 3
 H 49 C7 C2 03 00 00 00 ; pc = pc + 3
@@ -5688,12 +6401,12 @@ H 49 C7 C2 00 00 00 00 ; if rd != 0
 H 4D 89 D3 ; if rd != 0
 H 4C 8B 55 E8 ; if rd != 0
 H 4D 39 DA ; if rd != 0
-H 0F 84 $_if128e ; if rd != 0
+H 0F 84 $_if139e ; if rd != 0
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 D8 ; fail_trap(1)
 H 48 8B 4D D8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if128e
+:_if139e
 H 4C 8B 15 $codebuf ; imm = rd32(codebuf, pc + 2)
 H 4C 89 55 D8 ; imm = rd32(codebuf, pc + 2)
 H 4C 8B 15 $pc ; imm = rd32(codebuf, pc + 2)
@@ -5730,38 +6443,38 @@ H 48 89 E5 ; кадр interp
 H 48 83 EC 60 ; кадр interp
 H 49 C7 C2 01 00 00 00 ; go = 1
 H 4C 89 55 F0 ; go = 1
-:_w129
+:_w140
 H 4C 8B 55 F0 ; while go == 1
 H 4C 89 55 E8 ; while go == 1
 H 49 C7 C2 01 00 00 00 ; while go == 1
 H 4D 89 D3 ; while go == 1
 H 4C 8B 55 E8 ; while go == 1
 H 4D 39 DA ; while go == 1
-H 0F 85 $_w129e ; while go == 1
+H 0F 85 $_w140e ; while go == 1
 H 4C 8B 15 $steps ; if steps >= steplim
 H 4C 89 55 E8 ; if steps >= steplim
 H 4C 8B 15 $steplim ; if steps >= steplim
 H 4D 89 D3 ; if steps >= steplim
 H 4C 8B 55 E8 ; if steps >= steplim
 H 4D 39 DA ; if steps >= steplim
-H 0F 8C $_if130e ; if steps >= steplim
+H 0F 8C $_if141e ; if steps >= steplim
 H 49 C7 C2 06 00 00 00 ; fail_trap(6)
 H 4C 89 55 D8 ; fail_trap(6)
 H 48 8B 4D D8 ; fail_trap(6)
 H E8 $fail_trap ; fail_trap(6)
-:_if130e
+:_if141e
 H 4C 8B 15 $pc ; if pc >= codesize
 H 4C 89 55 E8 ; if pc >= codesize
 H 4C 8B 15 $codesize ; if pc >= codesize
 H 4D 89 D3 ; if pc >= codesize
 H 4C 8B 55 E8 ; if pc >= codesize
 H 4D 39 DA ; if pc >= codesize
-H 0F 8C $_if131e ; if pc >= codesize
+H 0F 8C $_if142e ; if pc >= codesize
 H 49 C7 C2 02 00 00 00 ; fail_trap(2)
 H 4C 89 55 D8 ; fail_trap(2)
 H 48 8B 4D D8 ; fail_trap(2)
 H E8 $fail_trap ; fail_trap(2)
-:_if131e
+:_if142e
 H 4C 8B 15 $codebuf ; op = getb(codebuf, pc)
 H 4C 89 55 E8 ; op = getb(codebuf, pc)
 H 4C 8B 15 $pc ; op = getb(codebuf, pc)
@@ -5775,60 +6488,60 @@ H 49 C7 C2 01 00 00 00 ; if op < 1 || op > 24
 H 4D 89 D3 ; if op < 1 || op > 24
 H 4C 8B 55 E8 ; if op < 1 || op > 24
 H 4D 39 DA ; if op < 1 || op > 24
-H 0F 8D $_if132d2 ; if op < 1 || op > 24
-H E9 $_if132t ; if op < 1 || op > 24
-:_if132d2
+H 0F 8D $_if143d2 ; if op < 1 || op > 24
+H E9 $_if143t ; if op < 1 || op > 24
+:_if143d2
 H 4C 8B 55 F8 ; if op < 1 || op > 24
 H 4C 89 55 E8 ; if op < 1 || op > 24
 H 49 C7 C2 18 00 00 00 ; if op < 1 || op > 24
 H 4D 89 D3 ; if op < 1 || op > 24
 H 4C 8B 55 E8 ; if op < 1 || op > 24
 H 4D 39 DA ; if op < 1 || op > 24
-H 0F 8E $_if132e ; if op < 1 || op > 24
-:_if132t
+H 0F 8E $_if143e ; if op < 1 || op > 24
+:_if143t
 H 49 C7 C2 01 00 00 00 ; fail_trap(1)
 H 4C 89 55 D8 ; fail_trap(1)
 H 48 8B 4D D8 ; fail_trap(1)
 H E8 $fail_trap ; fail_trap(1)
-:_if132e
+:_if143e
 H 4C 8B 55 F8 ; if op != 24
 H 4C 89 55 E8 ; if op != 24
 H 49 C7 C2 18 00 00 00 ; if op != 24
 H 4D 89 D3 ; if op != 24
 H 4C 8B 55 E8 ; if op != 24
 H 4D 39 DA ; if op != 24
-H 0F 84 $_if133e ; if op != 24
+H 0F 84 $_if144e ; if op != 24
 H 4C 8B 55 F8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 89 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 49 C7 C2 02 00 00 00 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 89 D3 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 8B 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 39 DA ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-H 0F 8C $_if134d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+H 0F 8C $_if145d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 8B 55 F8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 89 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 49 C7 C2 0B 00 00 00 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 89 D3 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 8B 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 39 DA ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-H 0F 8F $_if134d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-H E9 $_if134t ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if134d2
+H 0F 8F $_if145d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+H E9 $_if145t ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if145d2
 H 4C 8B 55 F8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 89 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 49 C7 C2 13 00 00 00 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 89 D3 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 8B 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 39 DA ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-H 0F 8C $_if134 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+H 0F 8C $_if145 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 8B 55 F8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 89 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 49 C7 C2 16 00 00 00 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 89 D3 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4C 8B 55 E8 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 H 4D 39 DA ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-H 0F 8F $_if134 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if134t
+H 0F 8F $_if145 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if145t
 H 4C 8B 15 $pc ; if pc + 3 > codesize
 H 4C 89 55 E0 ; if pc + 3 > codesize
 H 49 C7 C2 03 00 00 00 ; if pc + 3 > codesize
@@ -5840,14 +6553,14 @@ H 4C 8B 15 $codesize ; if pc + 3 > codesize
 H 4D 89 D3 ; if pc + 3 > codesize
 H 4C 8B 55 E8 ; if pc + 3 > codesize
 H 4D 39 DA ; if pc + 3 > codesize
-H 0F 8E $_if135e ; if pc + 3 > codesize
+H 0F 8E $_if146e ; if pc + 3 > codesize
 H 49 C7 C2 02 00 00 00 ; fail_trap(2)
 H 4C 89 55 D8 ; fail_trap(2)
 H 48 8B 4D D8 ; fail_trap(2)
 H E8 $fail_trap ; fail_trap(2)
-:_if135e
-H E9 $_if134e ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if134
+:_if146e
+H E9 $_if145e ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if145
 H 4C 8B 15 $pc ; if pc + 6 > codesize
 H 4C 89 55 E0 ; if pc + 6 > codesize
 H 49 C7 C2 06 00 00 00 ; if pc + 6 > codesize
@@ -5859,254 +6572,254 @@ H 4C 8B 15 $codesize ; if pc + 6 > codesize
 H 4D 89 D3 ; if pc + 6 > codesize
 H 4C 8B 55 E8 ; if pc + 6 > codesize
 H 4D 39 DA ; if pc + 6 > codesize
-H 0F 8E $_if136e ; if pc + 6 > codesize
+H 0F 8E $_if147e ; if pc + 6 > codesize
 H 49 C7 C2 02 00 00 00 ; fail_trap(2)
 H 4C 89 55 D8 ; fail_trap(2)
 H 48 8B 4D D8 ; fail_trap(2)
 H E8 $fail_trap ; fail_trap(2)
-:_if136e
-:_if134e
-:_if133e
+:_if147e
+:_if145e
+:_if144e
 H 4C 8B 55 F8 ; if op == 1
 H 4C 89 55 E8 ; if op == 1
 H 49 C7 C2 01 00 00 00 ; if op == 1
 H 4D 89 D3 ; if op == 1
 H 4C 8B 55 E8 ; if op == 1
 H 4D 39 DA ; if op == 1
-H 0F 85 $_if137e ; if op == 1
+H 0F 85 $_if148e ; if op == 1
 H E8 $op_const ; op_const()
-H E9 $_w129 ; continue
-:_if137e
+H E9 $_w140 ; continue
+:_if148e
 H 4C 8B 55 F8 ; if op == 2
 H 4C 89 55 E8 ; if op == 2
 H 49 C7 C2 02 00 00 00 ; if op == 2
 H 4D 89 D3 ; if op == 2
 H 4C 8B 55 E8 ; if op == 2
 H 4D 39 DA ; if op == 2
-H 0F 85 $_if138e ; if op == 2
+H 0F 85 $_if149e ; if op == 2
 H E8 $op_mov ; op_mov()
-H E9 $_w129 ; continue
-:_if138e
+H E9 $_w140 ; continue
+:_if149e
 H 4C 8B 55 F8 ; if op == 3
 H 4C 89 55 E8 ; if op == 3
 H 49 C7 C2 03 00 00 00 ; if op == 3
 H 4D 89 D3 ; if op == 3
 H 4C 8B 55 E8 ; if op == 3
 H 4D 39 DA ; if op == 3
-H 0F 85 $_if139e ; if op == 3
+H 0F 85 $_if150e ; if op == 3
 H E8 $op_add ; op_add()
-H E9 $_w129 ; continue
-:_if139e
+H E9 $_w140 ; continue
+:_if150e
 H 4C 8B 55 F8 ; if op == 4
 H 4C 89 55 E8 ; if op == 4
 H 49 C7 C2 04 00 00 00 ; if op == 4
 H 4D 89 D3 ; if op == 4
 H 4C 8B 55 E8 ; if op == 4
 H 4D 39 DA ; if op == 4
-H 0F 85 $_if140e ; if op == 4
+H 0F 85 $_if151e ; if op == 4
 H E8 $op_sub ; op_sub()
-H E9 $_w129 ; continue
-:_if140e
+H E9 $_w140 ; continue
+:_if151e
 H 4C 8B 55 F8 ; if op == 5
 H 4C 89 55 E8 ; if op == 5
 H 49 C7 C2 05 00 00 00 ; if op == 5
 H 4D 89 D3 ; if op == 5
 H 4C 8B 55 E8 ; if op == 5
 H 4D 39 DA ; if op == 5
-H 0F 85 $_if141e ; if op == 5
+H 0F 85 $_if152e ; if op == 5
 H E8 $op_and ; op_and()
-H E9 $_w129 ; continue
-:_if141e
+H E9 $_w140 ; continue
+:_if152e
 H 4C 8B 55 F8 ; if op == 6
 H 4C 89 55 E8 ; if op == 6
 H 49 C7 C2 06 00 00 00 ; if op == 6
 H 4D 89 D3 ; if op == 6
 H 4C 8B 55 E8 ; if op == 6
 H 4D 39 DA ; if op == 6
-H 0F 85 $_if142e ; if op == 6
+H 0F 85 $_if153e ; if op == 6
 H E8 $op_or ; op_or()
-H E9 $_w129 ; continue
-:_if142e
+H E9 $_w140 ; continue
+:_if153e
 H 4C 8B 55 F8 ; if op == 7
 H 4C 89 55 E8 ; if op == 7
 H 49 C7 C2 07 00 00 00 ; if op == 7
 H 4D 89 D3 ; if op == 7
 H 4C 8B 55 E8 ; if op == 7
 H 4D 39 DA ; if op == 7
-H 0F 85 $_if143e ; if op == 7
+H 0F 85 $_if154e ; if op == 7
 H E8 $op_xor ; op_xor()
-H E9 $_w129 ; continue
-:_if143e
+H E9 $_w140 ; continue
+:_if154e
 H 4C 8B 55 F8 ; if op == 8
 H 4C 89 55 E8 ; if op == 8
 H 49 C7 C2 08 00 00 00 ; if op == 8
 H 4D 89 D3 ; if op == 8
 H 4C 8B 55 E8 ; if op == 8
 H 4D 39 DA ; if op == 8
-H 0F 85 $_if144e ; if op == 8
+H 0F 85 $_if155e ; if op == 8
 H E8 $op_shl ; op_shl()
-H E9 $_w129 ; continue
-:_if144e
+H E9 $_w140 ; continue
+:_if155e
 H 4C 8B 55 F8 ; if op == 9
 H 4C 89 55 E8 ; if op == 9
 H 49 C7 C2 09 00 00 00 ; if op == 9
 H 4D 89 D3 ; if op == 9
 H 4C 8B 55 E8 ; if op == 9
 H 4D 39 DA ; if op == 9
-H 0F 85 $_if145e ; if op == 9
+H 0F 85 $_if156e ; if op == 9
 H E8 $op_shr ; op_shr()
-H E9 $_w129 ; continue
-:_if145e
+H E9 $_w140 ; continue
+:_if156e
 H 4C 8B 55 F8 ; if op == 10
 H 4C 89 55 E8 ; if op == 10
 H 49 C7 C2 0A 00 00 00 ; if op == 10
 H 4D 89 D3 ; if op == 10
 H 4C 8B 55 E8 ; if op == 10
 H 4D 39 DA ; if op == 10
-H 0F 85 $_if146e ; if op == 10
+H 0F 85 $_if157e ; if op == 10
 H E8 $op_lt ; op_lt()
-H E9 $_w129 ; continue
-:_if146e
+H E9 $_w140 ; continue
+:_if157e
 H 4C 8B 55 F8 ; if op == 11
 H 4C 89 55 E8 ; if op == 11
 H 49 C7 C2 0B 00 00 00 ; if op == 11
 H 4D 89 D3 ; if op == 11
 H 4C 8B 55 E8 ; if op == 11
 H 4D 39 DA ; if op == 11
-H 0F 85 $_if147e ; if op == 11
+H 0F 85 $_if158e ; if op == 11
 H E8 $op_eq ; op_eq()
-H E9 $_w129 ; continue
-:_if147e
+H E9 $_w140 ; continue
+:_if158e
 H 4C 8B 55 F8 ; if op == 12
 H 4C 89 55 E8 ; if op == 12
 H 49 C7 C2 0C 00 00 00 ; if op == 12
 H 4D 89 D3 ; if op == 12
 H 4C 8B 55 E8 ; if op == 12
 H 4D 39 DA ; if op == 12
-H 0F 85 $_if148e ; if op == 12
+H 0F 85 $_if159e ; if op == 12
 H E8 $op_ldb ; op_ldb()
-H E9 $_w129 ; continue
-:_if148e
+H E9 $_w140 ; continue
+:_if159e
 H 4C 8B 55 F8 ; if op == 13
 H 4C 89 55 E8 ; if op == 13
 H 49 C7 C2 0D 00 00 00 ; if op == 13
 H 4D 89 D3 ; if op == 13
 H 4C 8B 55 E8 ; if op == 13
 H 4D 39 DA ; if op == 13
-H 0F 85 $_if149e ; if op == 13
+H 0F 85 $_if160e ; if op == 13
 H E8 $op_stb ; op_stb()
-H E9 $_w129 ; continue
-:_if149e
+H E9 $_w140 ; continue
+:_if160e
 H 4C 8B 55 F8 ; if op == 14
 H 4C 89 55 E8 ; if op == 14
 H 49 C7 C2 0E 00 00 00 ; if op == 14
 H 4D 89 D3 ; if op == 14
 H 4C 8B 55 E8 ; if op == 14
 H 4D 39 DA ; if op == 14
-H 0F 85 $_if150e ; if op == 14
+H 0F 85 $_if161e ; if op == 14
 H E8 $op_ldq ; op_ldq()
-H E9 $_w129 ; continue
-:_if150e
+H E9 $_w140 ; continue
+:_if161e
 H 4C 8B 55 F8 ; if op == 15
 H 4C 89 55 E8 ; if op == 15
 H 49 C7 C2 0F 00 00 00 ; if op == 15
 H 4D 89 D3 ; if op == 15
 H 4C 8B 55 E8 ; if op == 15
 H 4D 39 DA ; if op == 15
-H 0F 85 $_if151e ; if op == 15
+H 0F 85 $_if162e ; if op == 15
 H E8 $op_stq ; op_stq()
-H E9 $_w129 ; continue
-:_if151e
+H E9 $_w140 ; continue
+:_if162e
 H 4C 8B 55 F8 ; if op == 16
 H 4C 89 55 E8 ; if op == 16
 H 49 C7 C2 10 00 00 00 ; if op == 16
 H 4D 89 D3 ; if op == 16
 H 4C 8B 55 E8 ; if op == 16
 H 4D 39 DA ; if op == 16
-H 0F 85 $_if152e ; if op == 16
+H 0F 85 $_if163e ; if op == 16
 H E8 $op_jmp ; op_jmp()
-H E9 $_w129 ; continue
-:_if152e
+H E9 $_w140 ; continue
+:_if163e
 H 4C 8B 55 F8 ; if op == 17
 H 4C 89 55 E8 ; if op == 17
 H 49 C7 C2 11 00 00 00 ; if op == 17
 H 4D 89 D3 ; if op == 17
 H 4C 8B 55 E8 ; if op == 17
 H 4D 39 DA ; if op == 17
-H 0F 85 $_if153e ; if op == 17
+H 0F 85 $_if164e ; if op == 17
 H E8 $op_jnz ; op_jnz()
-H E9 $_w129 ; continue
-:_if153e
+H E9 $_w140 ; continue
+:_if164e
 H 4C 8B 55 F8 ; if op == 18
 H 4C 89 55 E8 ; if op == 18
 H 49 C7 C2 12 00 00 00 ; if op == 18
 H 4D 89 D3 ; if op == 18
 H 4C 8B 55 E8 ; if op == 18
 H 4D 39 DA ; if op == 18
-H 0F 85 $_if154e ; if op == 18
+H 0F 85 $_if165e ; if op == 18
 H E8 $op_halt ; op_halt()
-:_if154e
+:_if165e
 H 4C 8B 55 F8 ; if op == 19
 H 4C 89 55 E8 ; if op == 19
 H 49 C7 C2 13 00 00 00 ; if op == 19
 H 4D 89 D3 ; if op == 19
 H 4C 8B 55 E8 ; if op == 19
 H 4D 39 DA ; if op == 19
-H 0F 85 $_if155e ; if op == 19
+H 0F 85 $_if166e ; if op == 19
 H E8 $op_mul ; op_mul()
-H E9 $_w129 ; continue
-:_if155e
+H E9 $_w140 ; continue
+:_if166e
 H 4C 8B 55 F8 ; if op == 20
 H 4C 89 55 E8 ; if op == 20
 H 49 C7 C2 14 00 00 00 ; if op == 20
 H 4D 89 D3 ; if op == 20
 H 4C 8B 55 E8 ; if op == 20
 H 4D 39 DA ; if op == 20
-H 0F 85 $_if156e ; if op == 20
+H 0F 85 $_if167e ; if op == 20
 H E8 $op_div ; op_div()
-H E9 $_w129 ; continue
-:_if156e
+H E9 $_w140 ; continue
+:_if167e
 H 4C 8B 55 F8 ; if op == 21
 H 4C 89 55 E8 ; if op == 21
 H 49 C7 C2 15 00 00 00 ; if op == 21
 H 4D 89 D3 ; if op == 21
 H 4C 8B 55 E8 ; if op == 21
 H 4D 39 DA ; if op == 21
-H 0F 85 $_if157e ; if op == 21
+H 0F 85 $_if168e ; if op == 21
 H E8 $op_mod ; op_mod()
-H E9 $_w129 ; continue
-:_if157e
+H E9 $_w140 ; continue
+:_if168e
 H 4C 8B 55 F8 ; if op == 22
 H 4C 89 55 E8 ; if op == 22
 H 49 C7 C2 16 00 00 00 ; if op == 22
 H 4D 89 D3 ; if op == 22
 H 4C 8B 55 E8 ; if op == 22
 H 4D 39 DA ; if op == 22
-H 0F 85 $_if158e ; if op == 22
+H 0F 85 $_if169e ; if op == 22
 H E8 $op_sra ; op_sra()
-:_if158e
+:_if169e
 H 4C 8B 55 F8 ; if op == 23
 H 4C 89 55 E8 ; if op == 23
 H 49 C7 C2 17 00 00 00 ; if op == 23
 H 4D 89 D3 ; if op == 23
 H 4C 8B 55 E8 ; if op == 23
 H 4D 39 DA ; if op == 23
-H 0F 85 $_if159e ; if op == 23
+H 0F 85 $_if170e ; if op == 23
 H E8 $op_call ; op_call()
-H E9 $_w129 ; continue
-:_if159e
+H E9 $_w140 ; continue
+:_if170e
 H 4C 8B 55 F8 ; if op == 24
 H 4C 89 55 E8 ; if op == 24
 H 49 C7 C2 18 00 00 00 ; if op == 24
 H 4D 89 D3 ; if op == 24
 H 4C 8B 55 E8 ; if op == 24
 H 4D 39 DA ; if op == 24
-H 0F 85 $_if160e ; if op == 24
+H 0F 85 $_if171e ; if op == 24
 H E8 $op_ret ; op_ret()
-H E9 $_w129 ; continue
-:_if160e
-H E9 $_w129 ; while go == 1
-:_w129e
+H E9 $_w140 ; continue
+:_if171e
+H E9 $_w140 ; while go == 1
+:_w140e
 H 49 C7 C2 00 00 00 00 ; return 0
 H 4C 89 D0 ; return 0
 H 48 89 EC ; выход interp
@@ -6191,7 +6904,7 @@ H 49 F7 DA ; if fh == -1
 H 4D 89 D3 ; if fh == -1
 H 4C 8B 55 E8 ; if fh == -1
 H 4D 39 DA ; if fh == -1
-H 0F 85 $_if161e ; if fh == -1
+H 0F 85 $_if172e ; if fh == -1
 H 4C 8D 15 $s_oup ; print_error(s_oup, len(s_oup), 4)
 H 4C 89 55 E0 ; print_error(s_oup, len(s_oup), 4)
 H 49 C7 C2 18 00 00 00 ; print_error(s_oup, len(s_oup), 4)
@@ -6202,7 +6915,7 @@ H 48 8B 4D E0 ; print_error(s_oup, len(s_oup), 4)
 H 48 8B 55 D8 ; print_error(s_oup, len(s_oup), 4)
 H 4C 8B 45 D0 ; print_error(s_oup, len(s_oup), 4)
 H E8 $print_error ; print_error(s_oup, len(s_oup), 4)
-:_if161e
+:_if172e
 H 4C 8B 55 F0 ; read_up(fh)
 H 4C 89 55 E0 ; read_up(fh)
 H 48 8B 4D E0 ; read_up(fh)
@@ -6256,6 +6969,11 @@ DB 55 2D 4C 33 2D 55 4E 49 56 4D 20 54 52 41 50 3D ; str s_trap = 'U-L3-UNIVM TR
 DB 20 53 54 45 50 53 3D ; str s_steps = ' STEPS='
 :s_crlf
 DB 0D 0A ; str s_crlf = '\r\n'
+:s_frs
+DB 2E 66 72 61 6D 65 73 ; str s_frs = '.frames'
+:s_ofr
+DB 55 2D 4C 33 2D 55 4E 49 56 4D 20 45 52 52 3D 4F ; str s_ofr = 'U-L3-UNIVM ERR=OPEN FRAMES\r\n'
+DB 50 45 4E 20 46 52 41 4D 45 53 0D 0A ; str s_ofr = 'U-L3-UNIVM ERR=OPEN FRAMES\r\n'
 ; --- данные: глобальные переменные (нулевые ячейки) ---
 :hstdout
 DZ 8 ; var hstdout
@@ -6271,6 +6989,10 @@ DZ 8 ; var wlen
 DZ 200 ; var arg1[64]
 :w1
 DZ 200 ; var w1[64]
+:viddesc
+DZ 10 ; var viddesc[2]
+:fw1
+DZ 200 ; var fw1[64]
 :hdrbuf
 DZ 40 ; var hdrbuf[8]
 :codebuf
@@ -6307,3 +7029,5 @@ DZ 8 ; var got
 DZ 180 ; var trapbuf[48]
 :cstack
 DZ 2000 ; var cstack[1024]
+:hframes
+DZ 8 ; var hframes

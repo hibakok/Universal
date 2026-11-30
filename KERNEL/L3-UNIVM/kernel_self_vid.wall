@@ -1,0 +1,129 @@
+; kernel_self_vid.wall — видео-устройство окна UNIVM в ядре (E10.5-2)
+; Паспорт: KERNEL/L3-UNIVM/kernel_self_vid.wall | слой: L3 (исходник —
+; WALL, L2) | роль: ветвь D ядра — ПОРТ ВИДЕО SPEC/12 п. 6 (истина
+; семантики — оракул E10.5-1: lab_dev.py _present; диффтест T-E7-39):
+; K3-D001 vid_open (ленивое открытие файла кадров) и K3-D002 present
+; (захват кадра PRESENT). Вызовы — из K3-M102 op_stb (окно+16..+31 —
+; байт дескриптора в глобали viddesc[2] пишет сама op_stb; окно+32 —
+; present); ldb видео-регистров — 0 (op_stb/op_ldb ветви M).
+;
+; ФАЙЛ КАДРОВ (формат SPEC/12 п. 6 «Наблюдаемость»): имя = путь
+; программы (глобаль w1 — UTF-16LE от widen, 2*wlen байт) + ".frames"
+; (s_frs); кадр = W u32 LE + H u32 LE + W*H*3 байт RGB; пустой кадр —
+; только заголовок 8 Б; захваченного кадра не было — файла НЕТ
+; (ленивое vid_open; программы без PRESENT ничего не создают —
+; обратная совместимость, прецедент клавиатуры E10.2-2). Пиксели —
+; WriteFile(hframes, ram+addr, size): снимок в момент записи (ядро
+; однопоточно — позднейшие записи в RAM снятое не меняют, как у
+; оракула-списка frames). Отказ открытия — ERR=OPEN FRAMES (код 4,
+; категория «файл не открыт» SPEC/13 п. 4); в эмуляторе LAB CreateFile2
+; disp=2 всегда создаёт VFile виртуальной ФС — путь на реальном
+; Windows (диск_read-only/нет прав), там же — проверяем вручную.
+;
+; Порядок проверок present (SPEC/12 п. 7, как оракул _present; ловушка
+; — fail_trap(3) из op_stb ДО pc+=6/steps+1: stb-инициатор шагом НЕ
+; считается, кадр НЕ захватывается):
+; (1) W=0 или H=0 — ПУСТОЙ кадр: без чтения RAM и без ловушки;
+; (2) p = W*H — ТОЧНОЕ произведение (оба множителя < 2^32 -> p < 2^64,
+;     без заворота); кадр 3*p байт обязан ЦЕЛИКОМ лежать в RAM: p >= 2^31
+;     (фильтр p >> 31 — логический сдвиг, до знаковых сравнений, как у
+;     адресов ветви M) ИЛИ p > mem3 (= memsize / 3) — ловушка 3;
+;     эквивалентность оракулу: 3*p > memsize <=> p > floor(memsize/3)
+;     (m = 3k+r: p >= k+1 -> 3p >= m-r+3 > m; обратно 3p <= m -> p <= k),
+;     p >= 2^31 > 2^26 >= memsize — тот же вердикт, что addr+3p >
+;     memsize оракула при ЛЮБОМ addr;
+; (3) ADDR (u64, собран из байтов 8..15): addr >= 2^31 (фильтр addr >>
+;     31) — ловушка 3 (addr > memsize >= size); иначе size = 3*p <=
+;     memsize <= 2^26, addr < 2^31 — сумма addr+size < 2^32 без
+;     заворота, знаковое сравнение addr+size > memsize ТОЧНО
+;     (эквивалентно беззнаковому — оба < 2^63);
+; (4) захват: vid_open; заголовок vh = w | (h << 32) одним WriteFile
+;     (8 Б из локали — кадр LE u32+u32); пиксели — WriteFile из RAM.
+; Ловушки PRESENT не меняют счётчик шагов и pc — контракт
+; «TRAP=3 STEPS=<до PRESENT>» == оракулу (T-E7-38/T-E7-39).
+;
+; Литерали > 2^31-1 в WALL нет (SPEC/11): ADDR собирается из двух
+; dword-половин (старшая — сдвигом hi << 32), множители 256/65536/
+; 16777216 (< 2^31) — как rd32 ветви U. hframes = 0 — файл ещё не
+; открыт; -1 — отказ CreateFile2 (валидные хэндлы ненулевые).
+
+; ленивое открытие файла кадров (вызов — из present при ПЕРВОМ
+; захвате): fw1 = w1 (UTF-16LE пути, 2*wlen байт — copy_str) +
+; ".frames" (7 ANSI-символов s_frs -> по байту+нулевому) + терминатор
+; u16; CreateFile2(fw1, GENERIC_WRITE, 0, CREATE_ALWAYS, 0) —
+; hframes; отказ — ERR=OPEN FRAMES и код 4
+func vid_open
+  var k
+  var c
+  if hframes != 0
+    return 0
+  end
+  copy_str(fw1, 0, w1, 2 * wlen)
+  k = 0
+  while k < 7
+    c = getb(s_frs, k)
+    setb(fw1, 2 * wlen + 2 * k, c)
+    setb(fw1, 2 * wlen + 2 * k + 1, 0)
+    k = k + 1
+  end
+  setb(fw1, 2 * wlen + 14, 0)
+  setb(fw1, 2 * wlen + 15, 0)
+  hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+  if hframes == -1
+    print_error(s_ofr, len(s_ofr), 4)
+  end
+  return 0
+end
+
+; захват кадра PRESENT (вызов — из op_stb при записи в окно+32):
+; дескриптор — глобали-байты viddesc (W байты 0..3, H байты 4..7,
+; ADDR байты 8..15, все LE; пишет их op_stb); границы — ловушка 3;
+; вывод — заголовок + пиксели в файл кадров hframes
+func present
+  var w
+  var h
+  var addr
+  var hi
+  var p
+  var mem3
+  var size
+  var vh
+  w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+  h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+  addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+  hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+  addr = addr | (hi << 32)
+  ; (1) пустой кадр — заголовок W/H без пикселей (без чтения RAM)
+  if w == 0 || h == 0
+    vid_open()
+    vh = w | (h << 32)
+    written = 0
+    WriteFile(hframes, &vh, 8, &written, 0)
+    return 0
+  end
+  ; (2) кадр в RAM? p = W*H — точное; фильтр p >> 31 и сравнение с mem3
+  p = w * h
+  if (p >> 31) != 0
+    fail_trap(3)
+  end
+  mem3 = memsize / 3
+  if p > mem3
+    fail_trap(3)
+  end
+  ; (3) ADDR: фильтр + точная сумма; ловушка 3 — как у оракула
+  if (addr >> 31) != 0
+    fail_trap(3)
+  end
+  size = p * 3
+  if addr + size > memsize
+    fail_trap(3)
+  end
+  ; (4) захват: заголовок 8 Б + пиксели size Б из RAM одним WriteFile
+  vid_open()
+  vh = w | (h << 32)
+  written = 0
+  WriteFile(hframes, &vh, 8, &written, 0)
+  written = 0
+  WriteFile(hframes, ram + addr, size, &written, 0)
+  return 0
+end

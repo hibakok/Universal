@@ -47,6 +47,17 @@ inp оракулу и stdin ядру (эмулятор LAB: как kernel.exe < 
 якорными шагами, запись-игнор, состояние без потребления, конец
 потока) + граница окна при вводе (резерв/ловушка 3 — регресс
 среза E7.2-3). Пустой вход = v0-резерв (обратная совместимость).
+Срез E10.5-2: ВИДЕО — порт кадров хозяину (SPEC/12 п. 6; ветвь D
+ядра K3-D001 vid_open + K3-D002 present: файл <путь>.frames; кадр
+= W u32 LE + H u32 LE + W*H*3 байт RGB из RAM одним WriteFile;
+ловушка 3 кадра вне RAM — до pc/steps). Диффтест T-E7-39 — кадры
+файла == RunResult.frames оракула (корпус VID_* — единый свидетель
+с T-E7-38). Сессия 108 — по лимиту 500 строк Т-E7-37/T-E7-39
+ВЫНЕСЕНЫ в делегаты (прецедент 16-H): lab_t_kernel_in.py (секция
+14-K) и lab_t_kernel_vid.py (секция 14-V) — вызываются в конце
+run(); импорт делегатов ЛЕНИВЫЙ (внутри run — на момент вызова
+модуль-родитель уже инициализирован целиком, нообход цикла
+импортов).
 Корпуса программ — lab_t_kernel_corpus.py (данные; лимит 500 строк)
 и lab_t_kernel_corpus_v1.py (ISA v1: ALU + call/ret; выделен по
 тому же лимиту; FACT_VM — переиспользование корпуса оракула).
@@ -60,28 +71,10 @@ import lab_run
 import lab_vm
 import lab_t_kernel_corpus as corpus
 import lab_t_kernel_corpus_v1 as corpus_v1
-import lab_t_vm_corpus as vm_corpus   # KEY_* — клавиатура (T-E7-37)
 
 S_USE = b"U-L3-UNIVM CMDS: KERNEL <FILE.UP> [STEPS]\r\n"
 S_LONG = b"U-L3-UNIVM ERR=LONG NAME\r\n"
 S_OUP = b"U-L3-UNIVM ERR=OPEN UP\r\n"
-
-# резерв окна и граница при активном вводе (T-E7-37): чтение окна+3 —
-# 0 (резерв), запись окна+3 — игнор, ldb за окном (memsize+4096) —
-# ловушка 3; перед этим байт из stdin потреблён (эхо в консоль —
-# ввод активен, границы среза E7.2-3 не задеты портом E10.2-2)
-_KEYB_VM = """\
-; UNIVERSAL / UNIVM v0 / клавиатура: резерв окна + граница при вводе.
-.mem 4096
-const r1, 4096
-ldb r2, r1+1         ; 'A' = 65 — ввод активен (потребление)
-stb r1+0, r2         ; эхо
-ldb r3, r1+3         ; резерв: 0
-stb r1+3, r3         ; запись резерва — игнор
-const r4, 8192
-ldb r5, r4+0         ; memsize+4096 — за окном: ловушка 3
-halt 0
-"""
 
 
 def _up(mem, code, ver=1, res=0, tail=b"", sig=b"UP01", sig_pad=b""):
@@ -472,34 +465,16 @@ def run(check, kpath, kfile, kernel_host):
                  + len(corpus_v1.CALL_LIM) + 1),
               not bad, "; ".join(bad[:2]))
 
-        # T-E7-37: КЛАВИАТУРА (E10.2-2 — порт stdin в ядре): окно+1
-        # данные (ldb потребляет байт stdin, ReadFile(hstdin, 1)),
-        # окно+2 состояние (1/0, БЕЗ потребления; пробное чтение не
-        # теряет байт), запись в +1/+2 игнорируется, конец потока —
-        # данные 0 и состояние 0, НЕ ловушка, NUL — обычный байт.
-        # Эхо KEY_VM (корпус оракула T-E7-36, единый свидетель) на
-        # 3 входах с якорными шагами 16/26/6; мини-программы KEYW/
-        # KEYS/KEYE; пустой вход = v0-резерв (обратная совместимость);
-        # ловушка 3 на границе окна остаётся. Программы — корпус
-        # lab_t_vm_corpus.py (KEY_*); _diff подаёт inp оракулу и
-        # stdin ядру (как kernel.exe < input.txt).
-        bad = []
-        for inp, tag in ((b"AB", "AB"), (b"A\x00\x80B", "NUL+0x80"),
-                         (b"", "пусто")):
-            _diff(bad, kexe, "эхо KEY_VM [%s]" % tag,
-                  lab_vm.assemble(vm_corpus.KEY_VM), inp=inp)
-        _diff(bad, kexe, "запись игнор (KEYW)", 
-              lab_vm.assemble(vm_corpus.KEYW_VM))
-        _diff(bad, kexe, "состояние без потребления (KEYS)",
-              lab_vm.assemble(vm_corpus.KEYS_VM), inp=b"XY")
-        _diff(bad, kexe, "конец: данные 0 (KEYE)",
-              lab_vm.assemble(vm_corpus.KEYE_VM), inp=b"A")
-        # граница окна при вводе: резерв (окно+3..4095) — чтение 0 и
-        # запись игнор, ldb ЗА окном — ловушка 3 (регресс границ
-        # среза E7.2-3 при активном вводе; inp = b"A")
-        _diff(bad, kexe, "резерв окна + граница при вводе",
-              lab_vm.assemble(_KEYB_VM), inp=b"A")
-        check("T-E7-37 клавиатура: окно+1/+2 stdin == оракулу (%d)"
-              % 7, not bad, "; ".join(bad[:2]))
+        # T-E7-37: клавиатура — порт stdin (E10.2-2) — делегировано в
+        # lab_t_kernel_in.py (секция 14-K; лимит 500 строк, сессия 108 —
+        # прецедент 16-H; импорт ЛЕНИВЫЙ: к моменту вызова настоящий
+        # модуль инициализирован целиком — цикл импортов не возникает)
+        import lab_t_kernel_in as tkin
+        tkin.run(check, kexe)
+
+        # T-E7-39: видео — порт кадров хозяину (E10.5-2) — делегировано
+        # в lab_t_kernel_vid.py (секция 14-V; тот же прецедент)
+        import lab_t_kernel_vid as tkvid
+        tkvid.run(check, kexe)
     finally:
         os.unlink(kexe)

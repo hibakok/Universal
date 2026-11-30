@@ -61,6 +61,20 @@
 ; существующие программы не затронуты (обратная совместимость,
 ; как inp="" оракула). Ассемблер uva.exe НЕ меняется: адресация
 ; устройств — существующие const+ldb.
+; Срез E10.5-2: ПОРТ ВИДЕО В ЯДРЕ (истина семантики — оракул E10.5-1,
+; сессия 107; SPEC/12 п. 6): окно+16..+31 — ДЕСКРИПТОР кадра (байты
+; W u32 LE / H u32 LE / ADDR u64 LE — глобали-байты viddesc[2]; запись
+; stb — любой байт, чтение 0 — регистры записи), окно+32 — PRESENT:
+; любая запись — ЗАХВАТ КАДРА (K3-D002 present, НОВАЯ ветвь D — файл
+; kernel_self_vid.wall): пустой кадр W*H = 0 — без чтения RAM; кадр
+; вне RAM — ловушка 3 (stb-инициатор шагом не считается — fail_trap
+; ДО pc/steps, как оракул _present). Вывод кадров хозяину — ФАЙЛ
+; <путь_программы>.frames (K3-D001 vid_open — ленивое открытие при
+; первом захваченном кадре; кадр = W u32 LE + H u32 LE + W*H*3 байт
+; RGB прямо из ram+addr одним WriteFile; отказ открытия — ERR=OPEN
+; FRAMES, код 4). Программы без PRESENT кадров не дают и файла не
+; создают — существующие программы не затронуты (обратная
+; совместимость, как клавиатура E10.2-2 с пустым входом).
 ; Контракт ядра (строки/коды/диагностика ловушек) — SPEC/13 п. 4,
 ; карточка CARD.md, тесты TESTS/T-L3-UNIVM.md (T-E7-09+).
 ; Сборка (полный круг, инструменты ядра; обёртка — kernel.peg):
@@ -87,6 +101,8 @@ var written
 var wlen
 var arg1[64]
 var w1[64]
+var viddesc[2]
+var fw1[64]
 var hdrbuf[8]
 var codebuf
 var codesize
@@ -105,6 +121,7 @@ var regs[16]
 var got
 var trapbuf[48]
 var cstack[1024]
+var hframes
 
 str s_use = 'U-L3-UNIVM CMDS: KERNEL <FILE.UP> [STEPS]\r\n'
 str s_long = 'U-L3-UNIVM ERR=LONG NAME\r\n'
@@ -120,10 +137,13 @@ str s_data = 'U-L3-UNIVM ERR=DATA\r\n'
 str s_trap = 'U-L3-UNIVM TRAP='
 str s_steps = ' STEPS='
 str s_crlf = '\r\n'
+str s_frs = '.frames'
+str s_ofr = 'U-L3-UNIVM ERR=OPEN FRAMES\r\n'
 
 !include kernel_self_c.wall
 !include kernel_self_up.wall
 !include kernel_self_mem.wall
+!include kernel_self_vid.wall
 !include kernel_self_j.wall
 !include kernel_self_alu.wall
 !include kernel_self_call.wall

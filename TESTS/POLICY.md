@@ -60,7 +60,7 @@ rol al, порядок проверок copy_word). Все ошибки E1/E2 п
 | M1-SPLICE | `TESTS/T-L1-SPLICE.md` | T-E6-12 .. T-E6-18 |
 | WALL v1 (оракул + инструмент + v2) | `TESTS/T-L2-WALL.md` | T-E6-19 .. T-E6-35 |
 | UNIVM (оракул) | `TESTS/T-L3-UNIVM.md` | T-E7-01 .. T-E7-08, 26..31, 36, 38 |
-| M3-UNIVM (ядро) | `TESTS/T-L3-UNIVM.md` | T-E7-09 .. T-E7-18, 32..34, 37 |
+| M3-UNIVM (ядро) | `TESTS/T-L3-UNIVM.md` | T-E7-09 .. T-E7-18, 32..34, 37, 39 |
 | M3-UVA (ассемблер) | `TESTS/T-L3-UVA.md` | T-E7-19 .. T-E7-25, 35 |
 | M4-LIB (библиотека) | `TESTS/T-L4-LIB.md` | T-E8-01 .. T-E8-29 |
 | M4-LIB, ЧАСТЬ 2 (рост LIB-1) | `TESTS/T-L4-LIB2.md` | T-E8-30 .. T-E8-44 |

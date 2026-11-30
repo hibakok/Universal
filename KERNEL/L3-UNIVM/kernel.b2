@@ -1,5 +1,5 @@
 ; UNIVERSAL / WALL v2 / сгенерировано компилятором WALL (SPEC/11)
-; исходник: 1662 строк; функций: 41; ext: 8; str: 14; глобальных var: 25
+; исходник: 1832 строк; функций: 43; ext: 8; str: 16; глобальных var: 28
 ; --- импорты: фиксированная область 0x200 байт (SPEC/11) ---
 :_idt
 DD $_intt 0 0 $_dll $_iat ; описатель импорта kernel32
@@ -2493,7 +2493,7 @@ M mov r10, [rip+$memsize] ; if a == memsize
 M mov r11, r10 ; if a == memsize
 M mov r10, [rbp-38] ; if a == memsize
 M cmp r10, r11 ; if a == memsize
-M jne $_if85e ; if a == memsize
+M jne $_if85 ; if a == memsize
 M lea r10, [rbp-30] ; setb(&ob, 0, regs[ra] & 255)
 M mov [rbp-68], r10 ; setb(&ob, 0, regs[ra] & 255)
 M mov r10, 0 ; setb(&ob, 0, regs[ra] & 255)
@@ -2535,6 +2535,82 @@ M mov r9, [rbp-60] ; WriteFile(hstdout, &ob, 1, &written, 0)
 M mov r10, [rbp-80] ; WriteFile(hstdout, &ob, 1, &written, 0)
 M mov [rsp+20], r10 ; WriteFile(hstdout, &ob, 1, &written, 0)
 M call [rip+$_iat_writefile] ; WriteFile(hstdout, &ob, 1, &written, 0)
+M jmp $_if85e ; if a == memsize
+:_if85
+M mov r10, [rbp-28] ; if a == memsize + 32
+M mov [rbp-38], r10 ; if a == memsize + 32
+M mov r10, [rip+$memsize] ; if a == memsize + 32
+M mov [rbp-40], r10 ; if a == memsize + 32
+M mov r10, 20 ; if a == memsize + 32
+M mov r11, r10 ; if a == memsize + 32
+M mov r10, [rbp-40] ; if a == memsize + 32
+M add r10, r11 ; if a == memsize + 32
+M mov r11, r10 ; if a == memsize + 32
+M mov r10, [rbp-38] ; if a == memsize + 32
+M cmp r10, r11 ; if a == memsize + 32
+M jne $_if86 ; if a == memsize + 32
+M call $present ; present()
+M jmp $_if86e ; if a == memsize + 32
+:_if86
+M mov r10, [rbp-28] ; if a >= memsize + 16
+M mov [rbp-38], r10 ; if a >= memsize + 16
+M mov r10, [rip+$memsize] ; if a >= memsize + 16
+M mov [rbp-40], r10 ; if a >= memsize + 16
+M mov r10, 10 ; if a >= memsize + 16
+M mov r11, r10 ; if a >= memsize + 16
+M mov r10, [rbp-40] ; if a >= memsize + 16
+M add r10, r11 ; if a >= memsize + 16
+M mov r11, r10 ; if a >= memsize + 16
+M mov r10, [rbp-38] ; if a >= memsize + 16
+M cmp r10, r11 ; if a >= memsize + 16
+M jl $_if87e ; if a >= memsize + 16
+M mov r10, [rbp-28] ; if a < memsize + 32
+M mov [rbp-38], r10 ; if a < memsize + 32
+M mov r10, [rip+$memsize] ; if a < memsize + 32
+M mov [rbp-40], r10 ; if a < memsize + 32
+M mov r10, 20 ; if a < memsize + 32
+M mov r11, r10 ; if a < memsize + 32
+M mov r10, [rbp-40] ; if a < memsize + 32
+M add r10, r11 ; if a < memsize + 32
+M mov r11, r10 ; if a < memsize + 32
+M mov r10, [rbp-38] ; if a < memsize + 32
+M cmp r10, r11 ; if a < memsize + 32
+M jge $_if88e ; if a < memsize + 32
+M lea r10, [rip+$viddesc] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [rbp-68], r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rbp-28] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [rbp-40], r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rip+$memsize] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r11, r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rbp-40] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M sub r10, r11 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [rbp-38], r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, 10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r11, r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rbp-38] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M sub r10, r11 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [rbp-70], r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M lea r10, [rip+$regs] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [rbp-40], r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rbp-18] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M shl r10, 3 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r11, r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rbp-40] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M add r10, r11 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [r10] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [rbp-38], r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, FF ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r11, r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rbp-38] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M and r10, r11 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [rbp-78], r10 ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r10, [rbp-68] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov r11, [rbp-70] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov al, [rbp-78] ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+M mov [r10+r11], al ; setb(viddesc, a - memsize - 16, regs[ra] & 255)
+:_if88e
+:_if87e
+:_if86e
 :_if85e
 :_if84e
 M mov r10, [rip+$pc] ; pc = pc + 6
@@ -2613,7 +2689,7 @@ M mov r10, 1 ; if (imm >> 31) == 1
 M mov r11, r10 ; if (imm >> 31) == 1
 M mov r10, [rbp-38] ; if (imm >> 31) == 1
 M cmp r10, r11 ; if (imm >> 31) == 1
-M jne $_if86e ; if (imm >> 31) == 1
+M jne $_if89e ; if (imm >> 31) == 1
 M mov r10, [rbp-20] ; imm = imm - (1 << 32)
 M mov [rbp-38], r10 ; imm = imm - (1 << 32)
 M mov r10, 1 ; imm = imm - (1 << 32)
@@ -2627,7 +2703,7 @@ M mov r11, r10 ; imm = imm - (1 << 32)
 M mov r10, [rbp-38] ; imm = imm - (1 << 32)
 M sub r10, r11 ; imm = imm - (1 << 32)
 M mov [rbp-20], r10 ; imm = imm - (1 << 32)
-:_if86e
+:_if89e
 M lea r10, [rip+$regs] ; a = regs[ra] + imm
 M mov [rbp-40], r10 ; a = regs[ra] + imm
 M mov r10, [rbp-18] ; a = regs[ra] + imm
@@ -2654,12 +2730,12 @@ M mov r10, 0 ; if a >> 31 != 0
 M mov r11, r10 ; if a >> 31 != 0
 M mov r10, [rbp-38] ; if a >> 31 != 0
 M cmp r10, r11 ; if a >> 31 != 0
-M je $_if87e ; if a >> 31 != 0
+M je $_if90e ; if a >> 31 != 0
 M mov r10, 3 ; fail_trap(3)
 M mov [rbp-58], r10 ; fail_trap(3)
 M mov rcx, [rbp-58] ; fail_trap(3)
 M call $fail_trap ; fail_trap(3)
-:_if87e
+:_if90e
 M mov r10, [rbp-28] ; if a + 8 > memsize
 M mov [rbp-40], r10 ; if a + 8 > memsize
 M mov r10, 8 ; if a + 8 > memsize
@@ -2671,12 +2747,12 @@ M mov r10, [rip+$memsize] ; if a + 8 > memsize
 M mov r11, r10 ; if a + 8 > memsize
 M mov r10, [rbp-38] ; if a + 8 > memsize
 M cmp r10, r11 ; if a + 8 > memsize
-M jle $_if88e ; if a + 8 > memsize
+M jle $_if91e ; if a + 8 > memsize
 M mov r10, 3 ; fail_trap(3)
 M mov [rbp-58], r10 ; fail_trap(3)
 M mov rcx, [rbp-58] ; fail_trap(3)
 M call $fail_trap ; fail_trap(3)
-:_if88e
+:_if91e
 M mov r10, [rip+$ram] ; q = getb(ram, a)
 M mov [rbp-38], r10 ; q = getb(ram, a)
 M mov r10, [rbp-28] ; q = getb(ram, a)
@@ -2933,7 +3009,7 @@ M mov r10, 1 ; if (imm >> 31) == 1
 M mov r11, r10 ; if (imm >> 31) == 1
 M mov r10, [rbp-38] ; if (imm >> 31) == 1
 M cmp r10, r11 ; if (imm >> 31) == 1
-M jne $_if89e ; if (imm >> 31) == 1
+M jne $_if92e ; if (imm >> 31) == 1
 M mov r10, [rbp-20] ; imm = imm - (1 << 32)
 M mov [rbp-38], r10 ; imm = imm - (1 << 32)
 M mov r10, 1 ; imm = imm - (1 << 32)
@@ -2947,7 +3023,7 @@ M mov r11, r10 ; imm = imm - (1 << 32)
 M mov r10, [rbp-38] ; imm = imm - (1 << 32)
 M sub r10, r11 ; imm = imm - (1 << 32)
 M mov [rbp-20], r10 ; imm = imm - (1 << 32)
-:_if89e
+:_if92e
 M lea r10, [rip+$regs] ; a = regs[rd] + imm
 M mov [rbp-40], r10 ; a = regs[rd] + imm
 M mov r10, [rbp-10] ; a = regs[rd] + imm
@@ -2974,12 +3050,12 @@ M mov r10, 0 ; if a >> 31 != 0
 M mov r11, r10 ; if a >> 31 != 0
 M mov r10, [rbp-38] ; if a >> 31 != 0
 M cmp r10, r11 ; if a >> 31 != 0
-M je $_if90e ; if a >> 31 != 0
+M je $_if93e ; if a >> 31 != 0
 M mov r10, 4 ; fail_trap(4)
 M mov [rbp-48], r10 ; fail_trap(4)
 M mov rcx, [rbp-48] ; fail_trap(4)
 M call $fail_trap ; fail_trap(4)
-:_if90e
+:_if93e
 M mov r10, [rbp-28] ; if a + 8 > memsize
 M mov [rbp-40], r10 ; if a + 8 > memsize
 M mov r10, 8 ; if a + 8 > memsize
@@ -2991,12 +3067,12 @@ M mov r10, [rip+$memsize] ; if a + 8 > memsize
 M mov r11, r10 ; if a + 8 > memsize
 M mov r10, [rbp-38] ; if a + 8 > memsize
 M cmp r10, r11 ; if a + 8 > memsize
-M jle $_if91e ; if a + 8 > memsize
+M jle $_if94e ; if a + 8 > memsize
 M mov r10, 4 ; fail_trap(4)
 M mov [rbp-48], r10 ; fail_trap(4)
 M mov rcx, [rbp-48] ; fail_trap(4)
 M call $fail_trap ; fail_trap(4)
-:_if91e
+:_if94e
 M lea r10, [rip+$regs] ; v = regs[ra]
 M mov [rbp-38], r10 ; v = regs[ra]
 M mov r10, [rbp-18] ; v = regs[ra]
@@ -3222,6 +3298,643 @@ M mov rax, r10 ; return 0
 M mov rsp, rbp ; выход op_stq
 M pop rbp ; выход op_stq
 M ret ; выход op_stq
+:vid_open
+M push rbp ; кадр vid_open
+M mov rbp, rsp ; кадр vid_open
+M sub rsp, A0 ; кадр vid_open
+M mov r10, [rip+$hframes] ; if hframes != 0
+M mov [rbp-18], r10 ; if hframes != 0
+M mov r10, 0 ; if hframes != 0
+M mov r11, r10 ; if hframes != 0
+M mov r10, [rbp-18] ; if hframes != 0
+M cmp r10, r11 ; if hframes != 0
+M je $_if95e ; if hframes != 0
+M mov r10, 0 ; return 0
+M mov rax, r10 ; return 0
+M mov rsp, rbp ; выход vid_open
+M pop rbp ; выход vid_open
+M ret ; выход vid_open
+:_if95e
+M lea r10, [rip+$fw1] ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov [rbp-30], r10 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r10, 0 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov [rbp-38], r10 ; copy_str(fw1, 0, w1, 2 * wlen)
+M lea r10, [rip+$w1] ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov [rbp-40], r10 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r10, 2 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov [rbp-18], r10 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r10, [rip+$wlen] ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r11, r10 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r10, [rbp-18] ; copy_str(fw1, 0, w1, 2 * wlen)
+M imul r10, r11 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov [rbp-48], r10 ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov rcx, [rbp-30] ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov rdx, [rbp-38] ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r8, [rbp-40] ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r9, [rbp-48] ; copy_str(fw1, 0, w1, 2 * wlen)
+M call $copy_str ; copy_str(fw1, 0, w1, 2 * wlen)
+M mov r10, 0 ; k = 0
+M mov [rbp-8], r10 ; k = 0
+:_w96
+M mov r10, [rbp-8] ; while k < 7
+M mov [rbp-18], r10 ; while k < 7
+M mov r10, 7 ; while k < 7
+M mov r11, r10 ; while k < 7
+M mov r10, [rbp-18] ; while k < 7
+M cmp r10, r11 ; while k < 7
+M jge $_w96e ; while k < 7
+M lea r10, [rip+$s_frs] ; c = getb(s_frs, k)
+M mov [rbp-18], r10 ; c = getb(s_frs, k)
+M mov r10, [rbp-8] ; c = getb(s_frs, k)
+M mov r11, r10 ; c = getb(s_frs, k)
+M mov r10, [rbp-18] ; c = getb(s_frs, k)
+M movzx r10d, byte [r10+r11] ; c = getb(s_frs, k)
+M mov [rbp-10], r10 ; c = getb(s_frs, k)
+M lea r10, [rip+$fw1] ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov [rbp-50], r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, 2 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov [rbp-20], r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, [rip+$wlen] ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, [rbp-20] ; setb(fw1, 2 * wlen + 2 * k, c)
+M imul r10, r11 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov [rbp-18], r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, 2 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov [rbp-20], r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, [rbp-8] ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, [rbp-20] ; setb(fw1, 2 * wlen + 2 * k, c)
+M imul r10, r11 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, [rbp-18] ; setb(fw1, 2 * wlen + 2 * k, c)
+M add r10, r11 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov [rbp-58], r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, [rbp-10] ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov [rbp-60], r10 ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r10, [rbp-50] ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov r11, [rbp-58] ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov al, [rbp-60] ; setb(fw1, 2 * wlen + 2 * k, c)
+M mov [r10+r11], al ; setb(fw1, 2 * wlen + 2 * k, c)
+M lea r10, [rip+$fw1] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [rbp-50], r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, 2 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [rbp-28], r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rip+$wlen] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rbp-28] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M imul r10, r11 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [rbp-20], r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, 2 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [rbp-28], r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rbp-8] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rbp-28] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M imul r10, r11 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rbp-20] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M add r10, r11 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [rbp-18], r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, 1 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rbp-18] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M add r10, r11 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [rbp-58], r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, 0 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [rbp-60], r10 ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rbp-50] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r11, [rbp-58] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov al, [rbp-60] ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov [r10+r11], al ; setb(fw1, 2 * wlen + 2 * k + 1, 0)
+M mov r10, [rbp-8] ; k = k + 1
+M mov [rbp-18], r10 ; k = k + 1
+M mov r10, 1 ; k = k + 1
+M mov r11, r10 ; k = k + 1
+M mov r10, [rbp-18] ; k = k + 1
+M add r10, r11 ; k = k + 1
+M mov [rbp-8], r10 ; k = k + 1
+M jmp $_w96 ; while k < 7
+:_w96e
+M lea r10, [rip+$fw1] ; setb(fw1, 2 * wlen + 14, 0)
+M mov [rbp-50], r10 ; setb(fw1, 2 * wlen + 14, 0)
+M mov r10, 2 ; setb(fw1, 2 * wlen + 14, 0)
+M mov [rbp-20], r10 ; setb(fw1, 2 * wlen + 14, 0)
+M mov r10, [rip+$wlen] ; setb(fw1, 2 * wlen + 14, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 14, 0)
+M mov r10, [rbp-20] ; setb(fw1, 2 * wlen + 14, 0)
+M imul r10, r11 ; setb(fw1, 2 * wlen + 14, 0)
+M mov [rbp-18], r10 ; setb(fw1, 2 * wlen + 14, 0)
+M mov r10, E ; setb(fw1, 2 * wlen + 14, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 14, 0)
+M mov r10, [rbp-18] ; setb(fw1, 2 * wlen + 14, 0)
+M add r10, r11 ; setb(fw1, 2 * wlen + 14, 0)
+M mov [rbp-58], r10 ; setb(fw1, 2 * wlen + 14, 0)
+M mov r10, 0 ; setb(fw1, 2 * wlen + 14, 0)
+M mov [rbp-60], r10 ; setb(fw1, 2 * wlen + 14, 0)
+M mov r10, [rbp-50] ; setb(fw1, 2 * wlen + 14, 0)
+M mov r11, [rbp-58] ; setb(fw1, 2 * wlen + 14, 0)
+M mov al, [rbp-60] ; setb(fw1, 2 * wlen + 14, 0)
+M mov [r10+r11], al ; setb(fw1, 2 * wlen + 14, 0)
+M lea r10, [rip+$fw1] ; setb(fw1, 2 * wlen + 15, 0)
+M mov [rbp-50], r10 ; setb(fw1, 2 * wlen + 15, 0)
+M mov r10, 2 ; setb(fw1, 2 * wlen + 15, 0)
+M mov [rbp-20], r10 ; setb(fw1, 2 * wlen + 15, 0)
+M mov r10, [rip+$wlen] ; setb(fw1, 2 * wlen + 15, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 15, 0)
+M mov r10, [rbp-20] ; setb(fw1, 2 * wlen + 15, 0)
+M imul r10, r11 ; setb(fw1, 2 * wlen + 15, 0)
+M mov [rbp-18], r10 ; setb(fw1, 2 * wlen + 15, 0)
+M mov r10, F ; setb(fw1, 2 * wlen + 15, 0)
+M mov r11, r10 ; setb(fw1, 2 * wlen + 15, 0)
+M mov r10, [rbp-18] ; setb(fw1, 2 * wlen + 15, 0)
+M add r10, r11 ; setb(fw1, 2 * wlen + 15, 0)
+M mov [rbp-58], r10 ; setb(fw1, 2 * wlen + 15, 0)
+M mov r10, 0 ; setb(fw1, 2 * wlen + 15, 0)
+M mov [rbp-60], r10 ; setb(fw1, 2 * wlen + 15, 0)
+M mov r10, [rbp-50] ; setb(fw1, 2 * wlen + 15, 0)
+M mov r11, [rbp-58] ; setb(fw1, 2 * wlen + 15, 0)
+M mov al, [rbp-60] ; setb(fw1, 2 * wlen + 15, 0)
+M mov [r10+r11], al ; setb(fw1, 2 * wlen + 15, 0)
+M lea r10, [rip+$fw1] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rbp-30], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, 1 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rbp-18], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, 1E ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r11, r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, [rbp-18] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov rcx, r11 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M shl r10, cl ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rbp-38], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, 0 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rbp-40], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, 2 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rbp-48], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, 0 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rbp-68], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov rcx, [rbp-30] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov rdx, [rbp-38] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r8, [rbp-40] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r9, [rbp-48] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, [rbp-68] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rsp+20], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M call [rip+$_iat_createfile2] ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, rax ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov [rip+$hframes], r10 ; hframes = CreateFile2(fw1, 1 << 30, 0, 2, 0)
+M mov r10, [rip+$hframes] ; if hframes == -1
+M mov [rbp-18], r10 ; if hframes == -1
+M mov r10, 1 ; if hframes == -1
+M neg r10 ; if hframes == -1
+M mov r11, r10 ; if hframes == -1
+M mov r10, [rbp-18] ; if hframes == -1
+M cmp r10, r11 ; if hframes == -1
+M jne $_if97e ; if hframes == -1
+M lea r10, [rip+$s_ofr] ; print_error(s_ofr, len(s_ofr), 4)
+M mov [rbp-30], r10 ; print_error(s_ofr, len(s_ofr), 4)
+M mov r10, 1C ; print_error(s_ofr, len(s_ofr), 4)
+M mov [rbp-38], r10 ; print_error(s_ofr, len(s_ofr), 4)
+M mov r10, 4 ; print_error(s_ofr, len(s_ofr), 4)
+M mov [rbp-40], r10 ; print_error(s_ofr, len(s_ofr), 4)
+M mov rcx, [rbp-30] ; print_error(s_ofr, len(s_ofr), 4)
+M mov rdx, [rbp-38] ; print_error(s_ofr, len(s_ofr), 4)
+M mov r8, [rbp-40] ; print_error(s_ofr, len(s_ofr), 4)
+M call $print_error ; print_error(s_ofr, len(s_ofr), 4)
+:_if97e
+M mov r10, 0 ; return 0
+M mov rax, r10 ; return 0
+M mov rsp, rbp ; выход vid_open
+M pop rbp ; выход vid_open
+M ret ; выход vid_open
+:present
+M push rbp ; кадр present
+M mov rbp, rsp ; кадр present
+M sub rsp, C0 ; кадр present
+M lea r10, [rip+$viddesc] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-60], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, 0 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-60] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M movzx r10d, byte [r10+r11] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-58], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, 100 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-60], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M lea r10, [rip+$viddesc] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-68], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, 1 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-68] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M movzx r10d, byte [r10+r11] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-60] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M imul r10, r11 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-58] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M add r10, r11 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-50], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, 10000 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-58], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M lea r10, [rip+$viddesc] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-60], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, 2 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-60] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M movzx r10d, byte [r10+r11] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-58] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M imul r10, r11 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-50] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M add r10, r11 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-48], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, 1000000 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-50], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M lea r10, [rip+$viddesc] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-58], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, 3 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-58] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M movzx r10d, byte [r10+r11] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-50] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M imul r10, r11 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r11, r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov r10, [rbp-48] ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M add r10, r11 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M mov [rbp-8], r10 ; w = getb(viddesc, 0) + 256 * getb(viddesc, 1) + 65536 * getb(viddesc, 2) + 16777216 * getb(viddesc, 3)
+M lea r10, [rip+$viddesc] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-60], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, 4 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-60] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M movzx r10d, byte [r10+r11] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-58], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, 100 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-60], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M lea r10, [rip+$viddesc] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-68], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, 5 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-68] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M movzx r10d, byte [r10+r11] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-60] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M imul r10, r11 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-58] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M add r10, r11 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-50], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, 10000 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-58], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M lea r10, [rip+$viddesc] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-60], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, 6 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-60] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M movzx r10d, byte [r10+r11] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-58] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M imul r10, r11 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-50] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M add r10, r11 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-48], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, 1000000 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-50], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M lea r10, [rip+$viddesc] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-58], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, 7 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-58] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M movzx r10d, byte [r10+r11] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-50] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M imul r10, r11 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r11, r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov r10, [rbp-48] ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M add r10, r11 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M mov [rbp-10], r10 ; h = getb(viddesc, 4) + 256 * getb(viddesc, 5) + 65536 * getb(viddesc, 6) + 16777216 * getb(viddesc, 7)
+M lea r10, [rip+$viddesc] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-60], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, 8 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-60] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M movzx r10d, byte [r10+r11] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-58], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, 100 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-60], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M lea r10, [rip+$viddesc] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-68], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, 9 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-68] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M movzx r10d, byte [r10+r11] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-60] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M imul r10, r11 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-58] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M add r10, r11 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-50], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, 10000 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-58], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M lea r10, [rip+$viddesc] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-60], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, A ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-60] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M movzx r10d, byte [r10+r11] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-58] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M imul r10, r11 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-50] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M add r10, r11 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-48], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, 1000000 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-50], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M lea r10, [rip+$viddesc] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-58], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, B ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-58] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M movzx r10d, byte [r10+r11] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-50] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M imul r10, r11 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r11, r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov r10, [rbp-48] ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M add r10, r11 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M mov [rbp-18], r10 ; addr = getb(viddesc, 8) + 256 * getb(viddesc, 9) + 65536 * getb(viddesc, 10) + 16777216 * getb(viddesc, 11)
+M lea r10, [rip+$viddesc] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-60], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, C ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-60] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M movzx r10d, byte [r10+r11] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-58], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, 100 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-60], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M lea r10, [rip+$viddesc] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-68], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, D ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-68] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M movzx r10d, byte [r10+r11] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-60] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M imul r10, r11 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-58] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M add r10, r11 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-50], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, 10000 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-58], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M lea r10, [rip+$viddesc] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-60], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, E ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-60] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M movzx r10d, byte [r10+r11] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-58] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M imul r10, r11 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-50] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M add r10, r11 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-48], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, 1000000 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-50], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M lea r10, [rip+$viddesc] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-58], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, F ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-58] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M movzx r10d, byte [r10+r11] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-50] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M imul r10, r11 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r11, r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-48] ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M add r10, r11 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov [rbp-20], r10 ; hi = getb(viddesc, 12) + 256 * getb(viddesc, 13) + 65536 * getb(viddesc, 14) + 16777216 * getb(viddesc, 15)
+M mov r10, [rbp-18] ; addr = addr | (hi << 32)
+M mov [rbp-48], r10 ; addr = addr | (hi << 32)
+M mov r10, [rbp-20] ; addr = addr | (hi << 32)
+M mov [rbp-50], r10 ; addr = addr | (hi << 32)
+M mov r10, 20 ; addr = addr | (hi << 32)
+M mov r11, r10 ; addr = addr | (hi << 32)
+M mov r10, [rbp-50] ; addr = addr | (hi << 32)
+M mov rcx, r11 ; addr = addr | (hi << 32)
+M shl r10, cl ; addr = addr | (hi << 32)
+M mov r11, r10 ; addr = addr | (hi << 32)
+M mov r10, [rbp-48] ; addr = addr | (hi << 32)
+M or r10, r11 ; addr = addr | (hi << 32)
+M mov [rbp-18], r10 ; addr = addr | (hi << 32)
+M mov r10, [rbp-8] ; if w == 0 || h == 0
+M mov [rbp-48], r10 ; if w == 0 || h == 0
+M mov r10, 0 ; if w == 0 || h == 0
+M mov r11, r10 ; if w == 0 || h == 0
+M mov r10, [rbp-48] ; if w == 0 || h == 0
+M cmp r10, r11 ; if w == 0 || h == 0
+M jne $_if98d2 ; if w == 0 || h == 0
+M jmp $_if98t ; if w == 0 || h == 0
+:_if98d2
+M mov r10, [rbp-10] ; if w == 0 || h == 0
+M mov [rbp-48], r10 ; if w == 0 || h == 0
+M mov r10, 0 ; if w == 0 || h == 0
+M mov r11, r10 ; if w == 0 || h == 0
+M mov r10, [rbp-48] ; if w == 0 || h == 0
+M cmp r10, r11 ; if w == 0 || h == 0
+M jne $_if98e ; if w == 0 || h == 0
+:_if98t
+M call $vid_open ; vid_open()
+M mov r10, [rbp-8] ; vh = w | (h << 32)
+M mov [rbp-48], r10 ; vh = w | (h << 32)
+M mov r10, [rbp-10] ; vh = w | (h << 32)
+M mov [rbp-50], r10 ; vh = w | (h << 32)
+M mov r10, 20 ; vh = w | (h << 32)
+M mov r11, r10 ; vh = w | (h << 32)
+M mov r10, [rbp-50] ; vh = w | (h << 32)
+M mov rcx, r11 ; vh = w | (h << 32)
+M shl r10, cl ; vh = w | (h << 32)
+M mov r11, r10 ; vh = w | (h << 32)
+M mov r10, [rbp-48] ; vh = w | (h << 32)
+M or r10, r11 ; vh = w | (h << 32)
+M mov [rbp-40], r10 ; vh = w | (h << 32)
+M mov r10, 0 ; written = 0
+M mov [rip+$written], r10 ; written = 0
+M mov r10, [rip+$hframes] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-70], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M lea r10, [rbp-40] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-78], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, 8 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-80], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M lea r10, [rip+$written] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-88], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, 0 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-A8], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov rcx, [rbp-70] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov rdx, [rbp-78] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r8, [rbp-80] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r9, [rbp-88] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, [rbp-A8] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rsp+20], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M call [rip+$_iat_writefile] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, 0 ; return 0
+M mov rax, r10 ; return 0
+M mov rsp, rbp ; выход present
+M pop rbp ; выход present
+M ret ; выход present
+:_if98e
+M mov r10, [rbp-8] ; p = w * h
+M mov [rbp-48], r10 ; p = w * h
+M mov r10, [rbp-10] ; p = w * h
+M mov r11, r10 ; p = w * h
+M mov r10, [rbp-48] ; p = w * h
+M imul r10, r11 ; p = w * h
+M mov [rbp-28], r10 ; p = w * h
+M mov r10, [rbp-28] ; if (p >> 31) != 0
+M mov [rbp-50], r10 ; if (p >> 31) != 0
+M mov r10, 1F ; if (p >> 31) != 0
+M mov r11, r10 ; if (p >> 31) != 0
+M mov r10, [rbp-50] ; if (p >> 31) != 0
+M mov rcx, r11 ; if (p >> 31) != 0
+M shr r10, cl ; if (p >> 31) != 0
+M mov [rbp-48], r10 ; if (p >> 31) != 0
+M mov r10, 0 ; if (p >> 31) != 0
+M mov r11, r10 ; if (p >> 31) != 0
+M mov r10, [rbp-48] ; if (p >> 31) != 0
+M cmp r10, r11 ; if (p >> 31) != 0
+M je $_if99e ; if (p >> 31) != 0
+M mov r10, 3 ; fail_trap(3)
+M mov [rbp-70], r10 ; fail_trap(3)
+M mov rcx, [rbp-70] ; fail_trap(3)
+M call $fail_trap ; fail_trap(3)
+:_if99e
+M mov r10, [rip+$memsize] ; mem3 = memsize / 3
+M mov [rbp-48], r10 ; mem3 = memsize / 3
+M mov r10, 3 ; mem3 = memsize / 3
+M mov r11, r10 ; mem3 = memsize / 3
+M mov r10, [rbp-48] ; mem3 = memsize / 3
+M mov rax, r10 ; mem3 = memsize / 3
+M cqo ; mem3 = memsize / 3
+M idiv r11 ; mem3 = memsize / 3
+M mov r10, rax ; mem3 = memsize / 3
+M mov [rbp-30], r10 ; mem3 = memsize / 3
+M mov r10, [rbp-28] ; if p > mem3
+M mov [rbp-48], r10 ; if p > mem3
+M mov r10, [rbp-30] ; if p > mem3
+M mov r11, r10 ; if p > mem3
+M mov r10, [rbp-48] ; if p > mem3
+M cmp r10, r11 ; if p > mem3
+M jle $_if100e ; if p > mem3
+M mov r10, 3 ; fail_trap(3)
+M mov [rbp-70], r10 ; fail_trap(3)
+M mov rcx, [rbp-70] ; fail_trap(3)
+M call $fail_trap ; fail_trap(3)
+:_if100e
+M mov r10, [rbp-18] ; if (addr >> 31) != 0
+M mov [rbp-50], r10 ; if (addr >> 31) != 0
+M mov r10, 1F ; if (addr >> 31) != 0
+M mov r11, r10 ; if (addr >> 31) != 0
+M mov r10, [rbp-50] ; if (addr >> 31) != 0
+M mov rcx, r11 ; if (addr >> 31) != 0
+M shr r10, cl ; if (addr >> 31) != 0
+M mov [rbp-48], r10 ; if (addr >> 31) != 0
+M mov r10, 0 ; if (addr >> 31) != 0
+M mov r11, r10 ; if (addr >> 31) != 0
+M mov r10, [rbp-48] ; if (addr >> 31) != 0
+M cmp r10, r11 ; if (addr >> 31) != 0
+M je $_if101e ; if (addr >> 31) != 0
+M mov r10, 3 ; fail_trap(3)
+M mov [rbp-70], r10 ; fail_trap(3)
+M mov rcx, [rbp-70] ; fail_trap(3)
+M call $fail_trap ; fail_trap(3)
+:_if101e
+M mov r10, [rbp-28] ; size = p * 3
+M mov [rbp-48], r10 ; size = p * 3
+M mov r10, 3 ; size = p * 3
+M mov r11, r10 ; size = p * 3
+M mov r10, [rbp-48] ; size = p * 3
+M imul r10, r11 ; size = p * 3
+M mov [rbp-38], r10 ; size = p * 3
+M mov r10, [rbp-18] ; if addr + size > memsize
+M mov [rbp-50], r10 ; if addr + size > memsize
+M mov r10, [rbp-38] ; if addr + size > memsize
+M mov r11, r10 ; if addr + size > memsize
+M mov r10, [rbp-50] ; if addr + size > memsize
+M add r10, r11 ; if addr + size > memsize
+M mov [rbp-48], r10 ; if addr + size > memsize
+M mov r10, [rip+$memsize] ; if addr + size > memsize
+M mov r11, r10 ; if addr + size > memsize
+M mov r10, [rbp-48] ; if addr + size > memsize
+M cmp r10, r11 ; if addr + size > memsize
+M jle $_if102e ; if addr + size > memsize
+M mov r10, 3 ; fail_trap(3)
+M mov [rbp-70], r10 ; fail_trap(3)
+M mov rcx, [rbp-70] ; fail_trap(3)
+M call $fail_trap ; fail_trap(3)
+:_if102e
+M call $vid_open ; vid_open()
+M mov r10, [rbp-8] ; vh = w | (h << 32)
+M mov [rbp-48], r10 ; vh = w | (h << 32)
+M mov r10, [rbp-10] ; vh = w | (h << 32)
+M mov [rbp-50], r10 ; vh = w | (h << 32)
+M mov r10, 20 ; vh = w | (h << 32)
+M mov r11, r10 ; vh = w | (h << 32)
+M mov r10, [rbp-50] ; vh = w | (h << 32)
+M mov rcx, r11 ; vh = w | (h << 32)
+M shl r10, cl ; vh = w | (h << 32)
+M mov r11, r10 ; vh = w | (h << 32)
+M mov r10, [rbp-48] ; vh = w | (h << 32)
+M or r10, r11 ; vh = w | (h << 32)
+M mov [rbp-40], r10 ; vh = w | (h << 32)
+M mov r10, 0 ; written = 0
+M mov [rip+$written], r10 ; written = 0
+M mov r10, [rip+$hframes] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-70], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M lea r10, [rbp-40] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-78], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, 8 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-80], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M lea r10, [rip+$written] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-88], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, 0 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rbp-A8], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov rcx, [rbp-70] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov rdx, [rbp-78] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r8, [rbp-80] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r9, [rbp-88] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, [rbp-A8] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov [rsp+20], r10 ; WriteFile(hframes, &vh, 8, &written, 0)
+M call [rip+$_iat_writefile] ; WriteFile(hframes, &vh, 8, &written, 0)
+M mov r10, 0 ; written = 0
+M mov [rip+$written], r10 ; written = 0
+M mov r10, [rip+$hframes] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov [rbp-70], r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r10, [rip+$ram] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov [rbp-48], r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r10, [rbp-18] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r11, r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r10, [rbp-48] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M add r10, r11 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov [rbp-78], r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r10, [rbp-38] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov [rbp-80], r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M lea r10, [rip+$written] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov [rbp-88], r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r10, 0 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov [rbp-A8], r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov rcx, [rbp-70] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov rdx, [rbp-78] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r8, [rbp-80] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r9, [rbp-88] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r10, [rbp-A8] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov [rsp+20], r10 ; WriteFile(hframes, ram + addr, size, &written, 0)
+M call [rip+$_iat_writefile] ; WriteFile(hframes, ram + addr, size, &written, 0)
+M mov r10, 0 ; return 0
+M mov rax, r10 ; return 0
+M mov rsp, rbp ; выход present
+M pop rbp ; выход present
+M ret ; выход present
 :op_jmp
 M push rbp ; кадр op_jmp
 M mov rbp, rsp ; кадр op_jmp
@@ -3244,12 +3957,12 @@ M mov r10, 0 ; if rd != 0
 M mov r11, r10 ; if rd != 0
 M mov r10, [rbp-18] ; if rd != 0
 M cmp r10, r11 ; if rd != 0
-M je $_if92e ; if rd != 0
+M je $_if103e ; if rd != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if92e
+:_if103e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-28], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -3300,12 +4013,12 @@ M mov r10, F ; if rd > 15
 M mov r11, r10 ; if rd > 15
 M mov r10, [rbp-18] ; if rd > 15
 M cmp r10, r11 ; if rd > 15
-M jle $_if93e ; if rd > 15
+M jle $_if104e ; if rd > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if93e
+:_if104e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-28], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -3333,11 +4046,11 @@ M mov r10, 0 ; if regs[rd] != 0
 M mov r11, r10 ; if regs[rd] != 0
 M mov r10, [rbp-18] ; if regs[rd] != 0
 M cmp r10, r11 ; if regs[rd] != 0
-M je $_if94 ; if regs[rd] != 0
+M je $_if105 ; if regs[rd] != 0
 M mov r10, [rbp-10] ; pc = imm
 M mov [rip+$pc], r10 ; pc = imm
-M jmp $_if94e ; if regs[rd] != 0
-:_if94
+M jmp $_if105e ; if regs[rd] != 0
+:_if105
 M mov r10, [rip+$pc] ; pc = pc + 6
 M mov [rbp-18], r10 ; pc = pc + 6
 M mov r10, 6 ; pc = pc + 6
@@ -3345,7 +4058,7 @@ M mov r11, r10 ; pc = pc + 6
 M mov r10, [rbp-18] ; pc = pc + 6
 M add r10, r11 ; pc = pc + 6
 M mov [rip+$pc], r10 ; pc = pc + 6
-:_if94e
+:_if105e
 M mov r10, [rip+$steps] ; steps = steps + 1
 M mov [rbp-18], r10 ; steps = steps + 1
 M mov r10, 1 ; steps = steps + 1
@@ -3383,7 +4096,7 @@ M mov r10, 0 ; if (b ^ s) > 0
 M mov r11, r10 ; if (b ^ s) > 0
 M mov r10, [rbp-30] ; if (b ^ s) > 0
 M cmp r10, r11 ; if (b ^ s) > 0
-M jle $_if95e ; if (b ^ s) > 0
+M jle $_if106e ; if (b ^ s) > 0
 M mov r10, 0 ; uq = 0
 M mov [rip+$uq], r10 ; uq = 0
 M mov r10, [rbp-8] ; ur = a
@@ -3404,7 +4117,7 @@ M xor r10, r11 ; if (a ^ s) >= (b ^ s)
 M mov r11, r10 ; if (a ^ s) >= (b ^ s)
 M mov r10, [rbp-30] ; if (a ^ s) >= (b ^ s)
 M cmp r10, r11 ; if (a ^ s) >= (b ^ s)
-M jl $_if96e ; if (a ^ s) >= (b ^ s)
+M jl $_if107e ; if (a ^ s) >= (b ^ s)
 M mov r10, 1 ; uq = 1
 M mov [rip+$uq], r10 ; uq = 1
 M mov r10, [rbp-8] ; ur = a - b
@@ -3414,27 +4127,27 @@ M mov r11, r10 ; ur = a - b
 M mov r10, [rbp-30] ; ur = a - b
 M sub r10, r11 ; ur = a - b
 M mov [rip+$ur], r10 ; ur = a - b
-:_if96e
+:_if107e
 M mov r10, 0 ; return 0
 M mov rax, r10 ; return 0
 M mov rsp, rbp ; выход udivmod
 M pop rbp ; выход udivmod
 M ret ; выход udivmod
-:_if95e
+:_if106e
 M mov r10, 0 ; uq = 0
 M mov [rip+$uq], r10 ; uq = 0
 M mov r10, 0 ; r = 0
 M mov [rbp-20], r10 ; r = 0
 M mov r10, 3F ; i = 63
 M mov [rbp-18], r10 ; i = 63
-:_w97
+:_w108
 M mov r10, [rbp-18] ; while i >= 0
 M mov [rbp-30], r10 ; while i >= 0
 M mov r10, 0 ; while i >= 0
 M mov r11, r10 ; while i >= 0
 M mov r10, [rbp-30] ; while i >= 0
 M cmp r10, r11 ; while i >= 0
-M jl $_w97e ; while i >= 0
+M jl $_w108e ; while i >= 0
 M mov r10, [rbp-20] ; r = (r << 1) | ((a >> i) & 1)
 M mov [rbp-38], r10 ; r = (r << 1) | ((a >> i) & 1)
 M mov r10, 1 ; r = (r << 1) | ((a >> i) & 1)
@@ -3475,7 +4188,7 @@ M xor r10, r11 ; if (r ^ s) >= (b ^ s)
 M mov r11, r10 ; if (r ^ s) >= (b ^ s)
 M mov r10, [rbp-30] ; if (r ^ s) >= (b ^ s)
 M cmp r10, r11 ; if (r ^ s) >= (b ^ s)
-M jl $_if98e ; if (r ^ s) >= (b ^ s)
+M jl $_if109e ; if (r ^ s) >= (b ^ s)
 M mov r10, [rbp-20] ; r = r - b
 M mov [rbp-30], r10 ; r = r - b
 M mov r10, [rbp-10] ; r = r - b
@@ -3496,7 +4209,7 @@ M mov r11, r10 ; uq = uq | (1 << i)
 M mov r10, [rbp-30] ; uq = uq | (1 << i)
 M or r10, r11 ; uq = uq | (1 << i)
 M mov [rip+$uq], r10 ; uq = uq | (1 << i)
-:_if98e
+:_if109e
 M mov r10, [rbp-18] ; i = i - 1
 M mov [rbp-30], r10 ; i = i - 1
 M mov r10, 1 ; i = i - 1
@@ -3504,8 +4217,8 @@ M mov r11, r10 ; i = i - 1
 M mov r10, [rbp-30] ; i = i - 1
 M sub r10, r11 ; i = i - 1
 M mov [rbp-18], r10 ; i = i - 1
-M jmp $_w97 ; while i >= 0
-:_w97e
+M jmp $_w108 ; while i >= 0
+:_w108e
 M mov r10, [rbp-20] ; ur = r
 M mov [rip+$ur], r10 ; ur = r
 M mov r10, 0 ; return 0
@@ -3562,12 +4275,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if99e ; if b2 > 15
+M jle $_if110e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if99e
+:_if110e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] * regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] * regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] * regs[b2]
@@ -3667,12 +4380,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-38] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if100e ; if b2 > 15
+M jle $_if111e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-48], r10 ; fail_trap(1)
 M mov rcx, [rbp-48] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if100e
+:_if111e
 M lea r10, [rip+$regs] ; y = regs[b2]
 M mov [rbp-38], r10 ; y = regs[b2]
 M mov r10, [rbp-10] ; y = regs[b2]
@@ -3688,12 +4401,12 @@ M mov r10, 0 ; if y == 0
 M mov r11, r10 ; if y == 0
 M mov r10, [rbp-38] ; if y == 0
 M cmp r10, r11 ; if y == 0
-M jne $_if101e ; if y == 0
+M jne $_if112e ; if y == 0
 M mov r10, 7 ; fail_trap(7)
 M mov [rbp-48], r10 ; fail_trap(7)
 M mov rcx, [rbp-48] ; fail_trap(7)
 M call $fail_trap ; fail_trap(7)
-:_if101e
+:_if112e
 M lea r10, [rip+$regs] ; x = regs[ra]
 M mov [rbp-38], r10 ; x = regs[ra]
 M mov r10, [rbp-20] ; x = regs[ra]
@@ -3790,12 +4503,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-38] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if102e ; if b2 > 15
+M jle $_if113e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-48], r10 ; fail_trap(1)
 M mov rcx, [rbp-48] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if102e
+:_if113e
 M lea r10, [rip+$regs] ; y = regs[b2]
 M mov [rbp-38], r10 ; y = regs[b2]
 M mov r10, [rbp-10] ; y = regs[b2]
@@ -3811,12 +4524,12 @@ M mov r10, 0 ; if y == 0
 M mov r11, r10 ; if y == 0
 M mov r10, [rbp-38] ; if y == 0
 M cmp r10, r11 ; if y == 0
-M jne $_if103e ; if y == 0
+M jne $_if114e ; if y == 0
 M mov r10, 7 ; fail_trap(7)
 M mov [rbp-48], r10 ; fail_trap(7)
 M mov rcx, [rbp-48] ; fail_trap(7)
 M call $fail_trap ; fail_trap(7)
-:_if103e
+:_if114e
 M lea r10, [rip+$regs] ; x = regs[ra]
 M mov [rbp-38], r10 ; x = regs[ra]
 M mov r10, [rbp-20] ; x = regs[ra]
@@ -3913,12 +4626,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-38] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if104e ; if b2 > 15
+M jle $_if115e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-50], r10 ; fail_trap(1)
 M mov rcx, [rbp-50] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if104e
+:_if115e
 M lea r10, [rip+$regs] ; v = regs[ra]
 M mov [rbp-38], r10 ; v = regs[ra]
 M mov r10, [rbp-20] ; v = regs[ra]
@@ -3948,14 +4661,14 @@ M mov r10, 0 ; if v < 0
 M mov r11, r10 ; if v < 0
 M mov r10, [rbp-38] ; if v < 0
 M cmp r10, r11 ; if v < 0
-M jge $_if105 ; if v < 0
+M jge $_if116 ; if v < 0
 M mov r10, [rbp-30] ; if n > 0
 M mov [rbp-38], r10 ; if n > 0
 M mov r10, 0 ; if n > 0
 M mov r11, r10 ; if n > 0
 M mov r10, [rbp-38] ; if n > 0
 M cmp r10, r11 ; if n > 0
-M jle $_if106e ; if n > 0
+M jle $_if117e ; if n > 0
 M mov r10, [rbp-28] ; v = (v >> n) | (-(1 << (64 - n)))
 M mov [rbp-40], r10 ; v = (v >> n) | (-(1 << (64 - n)))
 M mov r10, [rbp-30] ; v = (v >> n) | (-(1 << (64 - n)))
@@ -3981,9 +4694,9 @@ M mov r11, r10 ; v = (v >> n) | (-(1 << (64 - n)))
 M mov r10, [rbp-38] ; v = (v >> n) | (-(1 << (64 - n)))
 M or r10, r11 ; v = (v >> n) | (-(1 << (64 - n)))
 M mov [rbp-28], r10 ; v = (v >> n) | (-(1 << (64 - n)))
-:_if106e
-M jmp $_if105e ; if v < 0
-:_if105
+:_if117e
+M jmp $_if116e ; if v < 0
+:_if116
 M mov r10, [rbp-28] ; v = v >> n
 M mov [rbp-38], r10 ; v = v >> n
 M mov r10, [rbp-30] ; v = v >> n
@@ -3992,7 +4705,7 @@ M mov r10, [rbp-38] ; v = v >> n
 M mov rcx, r11 ; v = v >> n
 M shr r10, cl ; v = v >> n
 M mov [rbp-28], r10 ; v = v >> n
-:_if105e
+:_if116e
 M lea r10, [rip+$regs] ; regs[rd] = v
 M mov [rbp-58], r10 ; regs[rd] = v
 M mov r10, [rbp-18] ; regs[rd] = v
@@ -4046,24 +4759,24 @@ M mov r10, 0 ; if rd != 0
 M mov r11, r10 ; if rd != 0
 M mov r10, [rbp-18] ; if rd != 0
 M cmp r10, r11 ; if rd != 0
-M je $_if107e ; if rd != 0
+M je $_if118e ; if rd != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if107e
+:_if118e
 M mov r10, [rip+$csp] ; if csp >= 1024
 M mov [rbp-18], r10 ; if csp >= 1024
 M mov r10, 400 ; if csp >= 1024
 M mov r11, r10 ; if csp >= 1024
 M mov r10, [rbp-18] ; if csp >= 1024
 M cmp r10, r11 ; if csp >= 1024
-M jl $_if108e ; if csp >= 1024
+M jl $_if119e ; if csp >= 1024
 M mov r10, 5 ; fail_trap(5)
 M mov [rbp-28], r10 ; fail_trap(5)
 M mov rcx, [rbp-28] ; fail_trap(5)
 M call $fail_trap ; fail_trap(5)
-:_if108e
+:_if119e
 M lea r10, [rip+$cstack] ; cstack[csp] = pc + 6
 M mov [rbp-38], r10 ; cstack[csp] = pc + 6
 M mov r10, [rip+$csp] ; cstack[csp] = pc + 6
@@ -4126,12 +4839,12 @@ M mov r10, 0 ; if csp == 0
 M mov r11, r10 ; if csp == 0
 M mov r10, [rbp-8] ; if csp == 0
 M cmp r10, r11 ; if csp == 0
-M jne $_if109e ; if csp == 0
+M jne $_if120e ; if csp == 0
 M mov r10, 5 ; fail_trap(5)
 M mov [rbp-10], r10 ; fail_trap(5)
 M mov rcx, [rbp-10] ; fail_trap(5)
 M call $fail_trap ; fail_trap(5)
-:_if109e
+:_if120e
 M mov r10, [rip+$csp] ; csp = csp - 1
 M mov [rbp-8], r10 ; csp = csp - 1
 M mov r10, 1 ; csp = csp - 1
@@ -4170,14 +4883,14 @@ M mov [rbp-18], r8 ; кадр copy_str
 M mov [rbp-20], r9 ; кадр copy_str
 M mov r10, 0 ; j = 0
 M mov [rbp-28], r10 ; j = 0
-:_w110
+:_w121
 M mov r10, [rbp-28] ; while j < n
 M mov [rbp-38], r10 ; while j < n
 M mov r10, [rbp-20] ; while j < n
 M mov r11, r10 ; while j < n
 M mov r10, [rbp-38] ; while j < n
 M cmp r10, r11 ; while j < n
-M jge $_w110e ; while j < n
+M jge $_w121e ; while j < n
 M mov r10, [rbp-18] ; c = getb(src, j)
 M mov [rbp-38], r10 ; c = getb(src, j)
 M mov r10, [rbp-28] ; c = getb(src, j)
@@ -4207,8 +4920,8 @@ M mov r11, r10 ; j = j + 1
 M mov r10, [rbp-38] ; j = j + 1
 M add r10, r11 ; j = j + 1
 M mov [rbp-28], r10 ; j = j + 1
-M jmp $_w110 ; while j < n
-:_w110e
+M jmp $_w121 ; while j < n
+:_w121e
 M mov r10, [rbp-10] ; return k + n
 M mov [rbp-38], r10 ; return k + n
 M mov r10, [rbp-20] ; return k + n
@@ -4234,7 +4947,7 @@ M mov r10, 0 ; if v == 0
 M mov r11, r10 ; if v == 0
 M mov r10, [rbp-D0] ; if v == 0
 M cmp r10, r11 ; if v == 0
-M jne $_if111e ; if v == 0
+M jne $_if122e ; if v == 0
 M mov r10, [rbp-8] ; setb(dst, k, 48)
 M mov [rbp-E8], r10 ; setb(dst, k, 48)
 M mov r10, [rbp-10] ; setb(dst, k, 48)
@@ -4255,15 +4968,15 @@ M mov rax, r10 ; return k + 1
 M mov rsp, rbp ; выход out_dec
 M pop rbp ; выход out_dec
 M ret ; выход out_dec
-:_if111e
-:_w112
+:_if122e
+:_w123
 M mov r10, [rbp-18] ; while v > 0
 M mov [rbp-D0], r10 ; while v > 0
 M mov r10, 0 ; while v > 0
 M mov r11, r10 ; while v > 0
 M mov r10, [rbp-D0] ; while v > 0
 M cmp r10, r11 ; while v > 0
-M jle $_w112e ; while v > 0
+M jle $_w123e ; while v > 0
 M lea r10, [rbp-B8] ; setb(t, n, 48 + v % 10)
 M mov [rbp-E8], r10 ; setb(t, n, 48 + v % 10)
 M mov r10, [rbp-C8] ; setb(t, n, 48 + v % 10)
@@ -4304,18 +5017,18 @@ M mov r11, r10 ; n = n + 1
 M mov r10, [rbp-D0] ; n = n + 1
 M add r10, r11 ; n = n + 1
 M mov [rbp-C8], r10 ; n = n + 1
-M jmp $_w112 ; while v > 0
-:_w112e
+M jmp $_w123 ; while v > 0
+:_w123e
 M mov r10, 0 ; j = 0
 M mov [rbp-C0], r10 ; j = 0
-:_w113
+:_w124
 M mov r10, [rbp-C0] ; while j < n
 M mov [rbp-D0], r10 ; while j < n
 M mov r10, [rbp-C8] ; while j < n
 M mov r11, r10 ; while j < n
 M mov r10, [rbp-D0] ; while j < n
 M cmp r10, r11 ; while j < n
-M jge $_w113e ; while j < n
+M jge $_w124e ; while j < n
 M mov r10, [rbp-8] ; setb(dst, k + j, getb(t, n - 1 - j))
 M mov [rbp-E8], r10 ; setb(dst, k + j, getb(t, n - 1 - j))
 M mov r10, [rbp-10] ; setb(dst, k + j, getb(t, n - 1 - j))
@@ -4353,8 +5066,8 @@ M mov r11, r10 ; j = j + 1
 M mov r10, [rbp-D0] ; j = j + 1
 M add r10, r11 ; j = j + 1
 M mov [rbp-C0], r10 ; j = j + 1
-M jmp $_w113 ; while j < n
-:_w113e
+M jmp $_w124 ; while j < n
+:_w124e
 M mov r10, [rbp-10] ; return k + n
 M mov [rbp-D0], r10 ; return k + n
 M mov r10, [rbp-C8] ; return k + n
@@ -4504,12 +5217,12 @@ M mov r10, 0 ; if (b1 & 15) != 0
 M mov r11, r10 ; if (b1 & 15) != 0
 M mov r10, [rbp-20] ; if (b1 & 15) != 0
 M cmp r10, r11 ; if (b1 & 15) != 0
-M je $_if114e ; if (b1 & 15) != 0
+M je $_if125e ; if (b1 & 15) != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-30], r10 ; fail_trap(1)
 M mov rcx, [rbp-30] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if114e
+:_if125e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-30], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -4536,7 +5249,7 @@ M mov r10, 1 ; if (imm >> 31) == 1
 M mov r11, r10 ; if (imm >> 31) == 1
 M mov r10, [rbp-20] ; if (imm >> 31) == 1
 M cmp r10, r11 ; if (imm >> 31) == 1
-M jne $_if115e ; if (imm >> 31) == 1
+M jne $_if126e ; if (imm >> 31) == 1
 M mov r10, [rbp-18] ; imm = imm - (1 << 32)
 M mov [rbp-20], r10 ; imm = imm - (1 << 32)
 M mov r10, 1 ; imm = imm - (1 << 32)
@@ -4550,7 +5263,7 @@ M mov r11, r10 ; imm = imm - (1 << 32)
 M mov r10, [rbp-20] ; imm = imm - (1 << 32)
 M sub r10, r11 ; imm = imm - (1 << 32)
 M mov [rbp-18], r10 ; imm = imm - (1 << 32)
-:_if115e
+:_if126e
 M lea r10, [rip+$regs] ; regs[rd] = imm
 M mov [rbp-40], r10 ; regs[rd] = imm
 M mov r10, [rbp-10] ; regs[rd] = imm
@@ -4631,12 +5344,12 @@ M mov r10, 0 ; if b2 != 0
 M mov r11, r10 ; if b2 != 0
 M mov r10, [rbp-28] ; if b2 != 0
 M cmp r10, r11 ; if b2 != 0
-M je $_if116e ; if b2 != 0
+M je $_if127e ; if b2 != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if116e
+:_if127e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra]
@@ -4724,12 +5437,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if117e ; if b2 > 15
+M jle $_if128e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if117e
+:_if128e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] + regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] + regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] + regs[b2]
@@ -4829,12 +5542,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if118e ; if b2 > 15
+M jle $_if129e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if118e
+:_if129e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] - regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] - regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] - regs[b2]
@@ -4934,12 +5647,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if119e ; if b2 > 15
+M jle $_if130e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if119e
+:_if130e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] & regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] & regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] & regs[b2]
@@ -5039,12 +5752,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if120e ; if b2 > 15
+M jle $_if131e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if120e
+:_if131e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] | regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] | regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] | regs[b2]
@@ -5144,12 +5857,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if121e ; if b2 > 15
+M jle $_if132e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if121e
+:_if132e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] ^ regs[b2]
 M mov [rbp-40], r10 ; regs[rd] = regs[ra] ^ regs[b2]
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] ^ regs[b2]
@@ -5249,12 +5962,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if122e ; if b2 > 15
+M jle $_if133e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-40], r10 ; fail_trap(1)
 M mov rcx, [rbp-40] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if122e
+:_if133e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] << (regs[b2] & 63)
 M mov [rbp-48], r10 ; regs[rd] = regs[ra] << (regs[b2] & 63)
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] << (regs[b2] & 63)
@@ -5360,12 +6073,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if123e ; if b2 > 15
+M jle $_if134e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-40], r10 ; fail_trap(1)
 M mov rcx, [rbp-40] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if123e
+:_if134e
 M lea r10, [rip+$regs] ; regs[rd] = regs[ra] >> (regs[b2] & 63)
 M mov [rbp-48], r10 ; regs[rd] = regs[ra] >> (regs[b2] & 63)
 M mov r10, [rbp-18] ; regs[rd] = regs[ra] >> (regs[b2] & 63)
@@ -5471,12 +6184,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if124e ; if b2 > 15
+M jle $_if135e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if124e
+:_if135e
 M lea r10, [rip+$regs] ; if regs[ra] < regs[b2]
 M mov [rbp-30], r10 ; if regs[ra] < regs[b2]
 M mov r10, [rbp-20] ; if regs[ra] < regs[b2]
@@ -5497,7 +6210,7 @@ M mov r10, [r10] ; if regs[ra] < regs[b2]
 M mov r11, r10 ; if regs[ra] < regs[b2]
 M mov r10, [rbp-28] ; if regs[ra] < regs[b2]
 M cmp r10, r11 ; if regs[ra] < regs[b2]
-M jge $_if125 ; if regs[ra] < regs[b2]
+M jge $_if136 ; if regs[ra] < regs[b2]
 M lea r10, [rip+$regs] ; regs[rd] = 1
 M mov [rbp-40], r10 ; regs[rd] = 1
 M mov r10, [rbp-18] ; regs[rd] = 1
@@ -5510,8 +6223,8 @@ M shl r11, 3 ; regs[rd] = 1
 M add r10, r11 ; regs[rd] = 1
 M mov r11, [rbp-50] ; regs[rd] = 1
 M mov [r10], r11 ; regs[rd] = 1
-M jmp $_if125e ; if regs[ra] < regs[b2]
-:_if125
+M jmp $_if136e ; if regs[ra] < regs[b2]
+:_if136
 M lea r10, [rip+$regs] ; regs[rd] = 0
 M mov [rbp-40], r10 ; regs[rd] = 0
 M mov r10, [rbp-18] ; regs[rd] = 0
@@ -5524,7 +6237,7 @@ M shl r11, 3 ; regs[rd] = 0
 M add r10, r11 ; regs[rd] = 0
 M mov r11, [rbp-50] ; regs[rd] = 0
 M mov [r10], r11 ; regs[rd] = 0
-:_if125e
+:_if136e
 M mov r10, [rip+$pc] ; pc = pc + 3
 M mov [rbp-28], r10 ; pc = pc + 3
 M mov r10, 3 ; pc = pc + 3
@@ -5593,12 +6306,12 @@ M mov r10, F ; if b2 > 15
 M mov r11, r10 ; if b2 > 15
 M mov r10, [rbp-28] ; if b2 > 15
 M cmp r10, r11 ; if b2 > 15
-M jle $_if126e ; if b2 > 15
+M jle $_if137e ; if b2 > 15
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-38], r10 ; fail_trap(1)
 M mov rcx, [rbp-38] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if126e
+:_if137e
 M lea r10, [rip+$regs] ; if regs[ra] == regs[b2]
 M mov [rbp-30], r10 ; if regs[ra] == regs[b2]
 M mov r10, [rbp-20] ; if regs[ra] == regs[b2]
@@ -5619,7 +6332,7 @@ M mov r10, [r10] ; if regs[ra] == regs[b2]
 M mov r11, r10 ; if regs[ra] == regs[b2]
 M mov r10, [rbp-28] ; if regs[ra] == regs[b2]
 M cmp r10, r11 ; if regs[ra] == regs[b2]
-M jne $_if127 ; if regs[ra] == regs[b2]
+M jne $_if138 ; if regs[ra] == regs[b2]
 M lea r10, [rip+$regs] ; regs[rd] = 1
 M mov [rbp-40], r10 ; regs[rd] = 1
 M mov r10, [rbp-18] ; regs[rd] = 1
@@ -5632,8 +6345,8 @@ M shl r11, 3 ; regs[rd] = 1
 M add r10, r11 ; regs[rd] = 1
 M mov r11, [rbp-50] ; regs[rd] = 1
 M mov [r10], r11 ; regs[rd] = 1
-M jmp $_if127e ; if regs[ra] == regs[b2]
-:_if127
+M jmp $_if138e ; if regs[ra] == regs[b2]
+:_if138
 M lea r10, [rip+$regs] ; regs[rd] = 0
 M mov [rbp-40], r10 ; regs[rd] = 0
 M mov r10, [rbp-18] ; regs[rd] = 0
@@ -5646,7 +6359,7 @@ M shl r11, 3 ; regs[rd] = 0
 M add r10, r11 ; regs[rd] = 0
 M mov r11, [rbp-50] ; regs[rd] = 0
 M mov [r10], r11 ; regs[rd] = 0
-:_if127e
+:_if138e
 M mov r10, [rip+$pc] ; pc = pc + 3
 M mov [rbp-28], r10 ; pc = pc + 3
 M mov r10, 3 ; pc = pc + 3
@@ -5688,12 +6401,12 @@ M mov r10, 0 ; if rd != 0
 M mov r11, r10 ; if rd != 0
 M mov r10, [rbp-18] ; if rd != 0
 M cmp r10, r11 ; if rd != 0
-M je $_if128e ; if rd != 0
+M je $_if139e ; if rd != 0
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if128e
+:_if139e
 M mov r10, [rip+$codebuf] ; imm = rd32(codebuf, pc + 2)
 M mov [rbp-28], r10 ; imm = rd32(codebuf, pc + 2)
 M mov r10, [rip+$pc] ; imm = rd32(codebuf, pc + 2)
@@ -5730,38 +6443,38 @@ M mov rbp, rsp ; кадр interp
 M sub rsp, 60 ; кадр interp
 M mov r10, 1 ; go = 1
 M mov [rbp-10], r10 ; go = 1
-:_w129
+:_w140
 M mov r10, [rbp-10] ; while go == 1
 M mov [rbp-18], r10 ; while go == 1
 M mov r10, 1 ; while go == 1
 M mov r11, r10 ; while go == 1
 M mov r10, [rbp-18] ; while go == 1
 M cmp r10, r11 ; while go == 1
-M jne $_w129e ; while go == 1
+M jne $_w140e ; while go == 1
 M mov r10, [rip+$steps] ; if steps >= steplim
 M mov [rbp-18], r10 ; if steps >= steplim
 M mov r10, [rip+$steplim] ; if steps >= steplim
 M mov r11, r10 ; if steps >= steplim
 M mov r10, [rbp-18] ; if steps >= steplim
 M cmp r10, r11 ; if steps >= steplim
-M jl $_if130e ; if steps >= steplim
+M jl $_if141e ; if steps >= steplim
 M mov r10, 6 ; fail_trap(6)
 M mov [rbp-28], r10 ; fail_trap(6)
 M mov rcx, [rbp-28] ; fail_trap(6)
 M call $fail_trap ; fail_trap(6)
-:_if130e
+:_if141e
 M mov r10, [rip+$pc] ; if pc >= codesize
 M mov [rbp-18], r10 ; if pc >= codesize
 M mov r10, [rip+$codesize] ; if pc >= codesize
 M mov r11, r10 ; if pc >= codesize
 M mov r10, [rbp-18] ; if pc >= codesize
 M cmp r10, r11 ; if pc >= codesize
-M jl $_if131e ; if pc >= codesize
+M jl $_if142e ; if pc >= codesize
 M mov r10, 2 ; fail_trap(2)
 M mov [rbp-28], r10 ; fail_trap(2)
 M mov rcx, [rbp-28] ; fail_trap(2)
 M call $fail_trap ; fail_trap(2)
-:_if131e
+:_if142e
 M mov r10, [rip+$codebuf] ; op = getb(codebuf, pc)
 M mov [rbp-18], r10 ; op = getb(codebuf, pc)
 M mov r10, [rip+$pc] ; op = getb(codebuf, pc)
@@ -5775,60 +6488,60 @@ M mov r10, 1 ; if op < 1 || op > 24
 M mov r11, r10 ; if op < 1 || op > 24
 M mov r10, [rbp-18] ; if op < 1 || op > 24
 M cmp r10, r11 ; if op < 1 || op > 24
-M jge $_if132d2 ; if op < 1 || op > 24
-M jmp $_if132t ; if op < 1 || op > 24
-:_if132d2
+M jge $_if143d2 ; if op < 1 || op > 24
+M jmp $_if143t ; if op < 1 || op > 24
+:_if143d2
 M mov r10, [rbp-8] ; if op < 1 || op > 24
 M mov [rbp-18], r10 ; if op < 1 || op > 24
 M mov r10, 18 ; if op < 1 || op > 24
 M mov r11, r10 ; if op < 1 || op > 24
 M mov r10, [rbp-18] ; if op < 1 || op > 24
 M cmp r10, r11 ; if op < 1 || op > 24
-M jle $_if132e ; if op < 1 || op > 24
-:_if132t
+M jle $_if143e ; if op < 1 || op > 24
+:_if143t
 M mov r10, 1 ; fail_trap(1)
 M mov [rbp-28], r10 ; fail_trap(1)
 M mov rcx, [rbp-28] ; fail_trap(1)
 M call $fail_trap ; fail_trap(1)
-:_if132e
+:_if143e
 M mov r10, [rbp-8] ; if op != 24
 M mov [rbp-18], r10 ; if op != 24
 M mov r10, 18 ; if op != 24
 M mov r11, r10 ; if op != 24
 M mov r10, [rbp-18] ; if op != 24
 M cmp r10, r11 ; if op != 24
-M je $_if133e ; if op != 24
+M je $_if144e ; if op != 24
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, 2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jl $_if134d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+M jl $_if145d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, B ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jg $_if134d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jmp $_if134t ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if134d2
+M jg $_if145d2 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+M jmp $_if145t ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if145d2
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, 13 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jl $_if134 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+M jl $_if145 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-8] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov [rbp-18], r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, 16 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r11, r10 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M mov r10, [rbp-18] ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
 M cmp r10, r11 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-M jg $_if134 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if134t
+M jg $_if145 ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if145t
 M mov r10, [rip+$pc] ; if pc + 3 > codesize
 M mov [rbp-20], r10 ; if pc + 3 > codesize
 M mov r10, 3 ; if pc + 3 > codesize
@@ -5840,14 +6553,14 @@ M mov r10, [rip+$codesize] ; if pc + 3 > codesize
 M mov r11, r10 ; if pc + 3 > codesize
 M mov r10, [rbp-18] ; if pc + 3 > codesize
 M cmp r10, r11 ; if pc + 3 > codesize
-M jle $_if135e ; if pc + 3 > codesize
+M jle $_if146e ; if pc + 3 > codesize
 M mov r10, 2 ; fail_trap(2)
 M mov [rbp-28], r10 ; fail_trap(2)
 M mov rcx, [rbp-28] ; fail_trap(2)
 M call $fail_trap ; fail_trap(2)
-:_if135e
-M jmp $_if134e ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
-:_if134
+:_if146e
+M jmp $_if145e ; if op >= 2 && op <= 11 || op >= 19 && op <= 22
+:_if145
 M mov r10, [rip+$pc] ; if pc + 6 > codesize
 M mov [rbp-20], r10 ; if pc + 6 > codesize
 M mov r10, 6 ; if pc + 6 > codesize
@@ -5859,254 +6572,254 @@ M mov r10, [rip+$codesize] ; if pc + 6 > codesize
 M mov r11, r10 ; if pc + 6 > codesize
 M mov r10, [rbp-18] ; if pc + 6 > codesize
 M cmp r10, r11 ; if pc + 6 > codesize
-M jle $_if136e ; if pc + 6 > codesize
+M jle $_if147e ; if pc + 6 > codesize
 M mov r10, 2 ; fail_trap(2)
 M mov [rbp-28], r10 ; fail_trap(2)
 M mov rcx, [rbp-28] ; fail_trap(2)
 M call $fail_trap ; fail_trap(2)
-:_if136e
-:_if134e
-:_if133e
+:_if147e
+:_if145e
+:_if144e
 M mov r10, [rbp-8] ; if op == 1
 M mov [rbp-18], r10 ; if op == 1
 M mov r10, 1 ; if op == 1
 M mov r11, r10 ; if op == 1
 M mov r10, [rbp-18] ; if op == 1
 M cmp r10, r11 ; if op == 1
-M jne $_if137e ; if op == 1
+M jne $_if148e ; if op == 1
 M call $op_const ; op_const()
-M jmp $_w129 ; continue
-:_if137e
+M jmp $_w140 ; continue
+:_if148e
 M mov r10, [rbp-8] ; if op == 2
 M mov [rbp-18], r10 ; if op == 2
 M mov r10, 2 ; if op == 2
 M mov r11, r10 ; if op == 2
 M mov r10, [rbp-18] ; if op == 2
 M cmp r10, r11 ; if op == 2
-M jne $_if138e ; if op == 2
+M jne $_if149e ; if op == 2
 M call $op_mov ; op_mov()
-M jmp $_w129 ; continue
-:_if138e
+M jmp $_w140 ; continue
+:_if149e
 M mov r10, [rbp-8] ; if op == 3
 M mov [rbp-18], r10 ; if op == 3
 M mov r10, 3 ; if op == 3
 M mov r11, r10 ; if op == 3
 M mov r10, [rbp-18] ; if op == 3
 M cmp r10, r11 ; if op == 3
-M jne $_if139e ; if op == 3
+M jne $_if150e ; if op == 3
 M call $op_add ; op_add()
-M jmp $_w129 ; continue
-:_if139e
+M jmp $_w140 ; continue
+:_if150e
 M mov r10, [rbp-8] ; if op == 4
 M mov [rbp-18], r10 ; if op == 4
 M mov r10, 4 ; if op == 4
 M mov r11, r10 ; if op == 4
 M mov r10, [rbp-18] ; if op == 4
 M cmp r10, r11 ; if op == 4
-M jne $_if140e ; if op == 4
+M jne $_if151e ; if op == 4
 M call $op_sub ; op_sub()
-M jmp $_w129 ; continue
-:_if140e
+M jmp $_w140 ; continue
+:_if151e
 M mov r10, [rbp-8] ; if op == 5
 M mov [rbp-18], r10 ; if op == 5
 M mov r10, 5 ; if op == 5
 M mov r11, r10 ; if op == 5
 M mov r10, [rbp-18] ; if op == 5
 M cmp r10, r11 ; if op == 5
-M jne $_if141e ; if op == 5
+M jne $_if152e ; if op == 5
 M call $op_and ; op_and()
-M jmp $_w129 ; continue
-:_if141e
+M jmp $_w140 ; continue
+:_if152e
 M mov r10, [rbp-8] ; if op == 6
 M mov [rbp-18], r10 ; if op == 6
 M mov r10, 6 ; if op == 6
 M mov r11, r10 ; if op == 6
 M mov r10, [rbp-18] ; if op == 6
 M cmp r10, r11 ; if op == 6
-M jne $_if142e ; if op == 6
+M jne $_if153e ; if op == 6
 M call $op_or ; op_or()
-M jmp $_w129 ; continue
-:_if142e
+M jmp $_w140 ; continue
+:_if153e
 M mov r10, [rbp-8] ; if op == 7
 M mov [rbp-18], r10 ; if op == 7
 M mov r10, 7 ; if op == 7
 M mov r11, r10 ; if op == 7
 M mov r10, [rbp-18] ; if op == 7
 M cmp r10, r11 ; if op == 7
-M jne $_if143e ; if op == 7
+M jne $_if154e ; if op == 7
 M call $op_xor ; op_xor()
-M jmp $_w129 ; continue
-:_if143e
+M jmp $_w140 ; continue
+:_if154e
 M mov r10, [rbp-8] ; if op == 8
 M mov [rbp-18], r10 ; if op == 8
 M mov r10, 8 ; if op == 8
 M mov r11, r10 ; if op == 8
 M mov r10, [rbp-18] ; if op == 8
 M cmp r10, r11 ; if op == 8
-M jne $_if144e ; if op == 8
+M jne $_if155e ; if op == 8
 M call $op_shl ; op_shl()
-M jmp $_w129 ; continue
-:_if144e
+M jmp $_w140 ; continue
+:_if155e
 M mov r10, [rbp-8] ; if op == 9
 M mov [rbp-18], r10 ; if op == 9
 M mov r10, 9 ; if op == 9
 M mov r11, r10 ; if op == 9
 M mov r10, [rbp-18] ; if op == 9
 M cmp r10, r11 ; if op == 9
-M jne $_if145e ; if op == 9
+M jne $_if156e ; if op == 9
 M call $op_shr ; op_shr()
-M jmp $_w129 ; continue
-:_if145e
+M jmp $_w140 ; continue
+:_if156e
 M mov r10, [rbp-8] ; if op == 10
 M mov [rbp-18], r10 ; if op == 10
 M mov r10, A ; if op == 10
 M mov r11, r10 ; if op == 10
 M mov r10, [rbp-18] ; if op == 10
 M cmp r10, r11 ; if op == 10
-M jne $_if146e ; if op == 10
+M jne $_if157e ; if op == 10
 M call $op_lt ; op_lt()
-M jmp $_w129 ; continue
-:_if146e
+M jmp $_w140 ; continue
+:_if157e
 M mov r10, [rbp-8] ; if op == 11
 M mov [rbp-18], r10 ; if op == 11
 M mov r10, B ; if op == 11
 M mov r11, r10 ; if op == 11
 M mov r10, [rbp-18] ; if op == 11
 M cmp r10, r11 ; if op == 11
-M jne $_if147e ; if op == 11
+M jne $_if158e ; if op == 11
 M call $op_eq ; op_eq()
-M jmp $_w129 ; continue
-:_if147e
+M jmp $_w140 ; continue
+:_if158e
 M mov r10, [rbp-8] ; if op == 12
 M mov [rbp-18], r10 ; if op == 12
 M mov r10, C ; if op == 12
 M mov r11, r10 ; if op == 12
 M mov r10, [rbp-18] ; if op == 12
 M cmp r10, r11 ; if op == 12
-M jne $_if148e ; if op == 12
+M jne $_if159e ; if op == 12
 M call $op_ldb ; op_ldb()
-M jmp $_w129 ; continue
-:_if148e
+M jmp $_w140 ; continue
+:_if159e
 M mov r10, [rbp-8] ; if op == 13
 M mov [rbp-18], r10 ; if op == 13
 M mov r10, D ; if op == 13
 M mov r11, r10 ; if op == 13
 M mov r10, [rbp-18] ; if op == 13
 M cmp r10, r11 ; if op == 13
-M jne $_if149e ; if op == 13
+M jne $_if160e ; if op == 13
 M call $op_stb ; op_stb()
-M jmp $_w129 ; continue
-:_if149e
+M jmp $_w140 ; continue
+:_if160e
 M mov r10, [rbp-8] ; if op == 14
 M mov [rbp-18], r10 ; if op == 14
 M mov r10, E ; if op == 14
 M mov r11, r10 ; if op == 14
 M mov r10, [rbp-18] ; if op == 14
 M cmp r10, r11 ; if op == 14
-M jne $_if150e ; if op == 14
+M jne $_if161e ; if op == 14
 M call $op_ldq ; op_ldq()
-M jmp $_w129 ; continue
-:_if150e
+M jmp $_w140 ; continue
+:_if161e
 M mov r10, [rbp-8] ; if op == 15
 M mov [rbp-18], r10 ; if op == 15
 M mov r10, F ; if op == 15
 M mov r11, r10 ; if op == 15
 M mov r10, [rbp-18] ; if op == 15
 M cmp r10, r11 ; if op == 15
-M jne $_if151e ; if op == 15
+M jne $_if162e ; if op == 15
 M call $op_stq ; op_stq()
-M jmp $_w129 ; continue
-:_if151e
+M jmp $_w140 ; continue
+:_if162e
 M mov r10, [rbp-8] ; if op == 16
 M mov [rbp-18], r10 ; if op == 16
 M mov r10, 10 ; if op == 16
 M mov r11, r10 ; if op == 16
 M mov r10, [rbp-18] ; if op == 16
 M cmp r10, r11 ; if op == 16
-M jne $_if152e ; if op == 16
+M jne $_if163e ; if op == 16
 M call $op_jmp ; op_jmp()
-M jmp $_w129 ; continue
-:_if152e
+M jmp $_w140 ; continue
+:_if163e
 M mov r10, [rbp-8] ; if op == 17
 M mov [rbp-18], r10 ; if op == 17
 M mov r10, 11 ; if op == 17
 M mov r11, r10 ; if op == 17
 M mov r10, [rbp-18] ; if op == 17
 M cmp r10, r11 ; if op == 17
-M jne $_if153e ; if op == 17
+M jne $_if164e ; if op == 17
 M call $op_jnz ; op_jnz()
-M jmp $_w129 ; continue
-:_if153e
+M jmp $_w140 ; continue
+:_if164e
 M mov r10, [rbp-8] ; if op == 18
 M mov [rbp-18], r10 ; if op == 18
 M mov r10, 12 ; if op == 18
 M mov r11, r10 ; if op == 18
 M mov r10, [rbp-18] ; if op == 18
 M cmp r10, r11 ; if op == 18
-M jne $_if154e ; if op == 18
+M jne $_if165e ; if op == 18
 M call $op_halt ; op_halt()
-:_if154e
+:_if165e
 M mov r10, [rbp-8] ; if op == 19
 M mov [rbp-18], r10 ; if op == 19
 M mov r10, 13 ; if op == 19
 M mov r11, r10 ; if op == 19
 M mov r10, [rbp-18] ; if op == 19
 M cmp r10, r11 ; if op == 19
-M jne $_if155e ; if op == 19
+M jne $_if166e ; if op == 19
 M call $op_mul ; op_mul()
-M jmp $_w129 ; continue
-:_if155e
+M jmp $_w140 ; continue
+:_if166e
 M mov r10, [rbp-8] ; if op == 20
 M mov [rbp-18], r10 ; if op == 20
 M mov r10, 14 ; if op == 20
 M mov r11, r10 ; if op == 20
 M mov r10, [rbp-18] ; if op == 20
 M cmp r10, r11 ; if op == 20
-M jne $_if156e ; if op == 20
+M jne $_if167e ; if op == 20
 M call $op_div ; op_div()
-M jmp $_w129 ; continue
-:_if156e
+M jmp $_w140 ; continue
+:_if167e
 M mov r10, [rbp-8] ; if op == 21
 M mov [rbp-18], r10 ; if op == 21
 M mov r10, 15 ; if op == 21
 M mov r11, r10 ; if op == 21
 M mov r10, [rbp-18] ; if op == 21
 M cmp r10, r11 ; if op == 21
-M jne $_if157e ; if op == 21
+M jne $_if168e ; if op == 21
 M call $op_mod ; op_mod()
-M jmp $_w129 ; continue
-:_if157e
+M jmp $_w140 ; continue
+:_if168e
 M mov r10, [rbp-8] ; if op == 22
 M mov [rbp-18], r10 ; if op == 22
 M mov r10, 16 ; if op == 22
 M mov r11, r10 ; if op == 22
 M mov r10, [rbp-18] ; if op == 22
 M cmp r10, r11 ; if op == 22
-M jne $_if158e ; if op == 22
+M jne $_if169e ; if op == 22
 M call $op_sra ; op_sra()
-:_if158e
+:_if169e
 M mov r10, [rbp-8] ; if op == 23
 M mov [rbp-18], r10 ; if op == 23
 M mov r10, 17 ; if op == 23
 M mov r11, r10 ; if op == 23
 M mov r10, [rbp-18] ; if op == 23
 M cmp r10, r11 ; if op == 23
-M jne $_if159e ; if op == 23
+M jne $_if170e ; if op == 23
 M call $op_call ; op_call()
-M jmp $_w129 ; continue
-:_if159e
+M jmp $_w140 ; continue
+:_if170e
 M mov r10, [rbp-8] ; if op == 24
 M mov [rbp-18], r10 ; if op == 24
 M mov r10, 18 ; if op == 24
 M mov r11, r10 ; if op == 24
 M mov r10, [rbp-18] ; if op == 24
 M cmp r10, r11 ; if op == 24
-M jne $_if160e ; if op == 24
+M jne $_if171e ; if op == 24
 M call $op_ret ; op_ret()
-M jmp $_w129 ; continue
-:_if160e
-M jmp $_w129 ; while go == 1
-:_w129e
+M jmp $_w140 ; continue
+:_if171e
+M jmp $_w140 ; while go == 1
+:_w140e
 M mov r10, 0 ; return 0
 M mov rax, r10 ; return 0
 M mov rsp, rbp ; выход interp
@@ -6191,7 +6904,7 @@ M neg r10 ; if fh == -1
 M mov r11, r10 ; if fh == -1
 M mov r10, [rbp-18] ; if fh == -1
 M cmp r10, r11 ; if fh == -1
-M jne $_if161e ; if fh == -1
+M jne $_if172e ; if fh == -1
 M lea r10, [rip+$s_oup] ; print_error(s_oup, len(s_oup), 4)
 M mov [rbp-20], r10 ; print_error(s_oup, len(s_oup), 4)
 M mov r10, 18 ; print_error(s_oup, len(s_oup), 4)
@@ -6202,7 +6915,7 @@ M mov rcx, [rbp-20] ; print_error(s_oup, len(s_oup), 4)
 M mov rdx, [rbp-28] ; print_error(s_oup, len(s_oup), 4)
 M mov r8, [rbp-30] ; print_error(s_oup, len(s_oup), 4)
 M call $print_error ; print_error(s_oup, len(s_oup), 4)
-:_if161e
+:_if172e
 M mov r10, [rbp-10] ; read_up(fh)
 M mov [rbp-20], r10 ; read_up(fh)
 M mov rcx, [rbp-20] ; read_up(fh)
@@ -6256,6 +6969,11 @@ DB 55 2D 4C 33 2D 55 4E 49 56 4D 20 54 52 41 50 3D ; str s_trap = 'U-L3-UNIVM TR
 DB 20 53 54 45 50 53 3D ; str s_steps = ' STEPS='
 :s_crlf
 DB 0D 0A ; str s_crlf = '\r\n'
+:s_frs
+DB 2E 66 72 61 6D 65 73 ; str s_frs = '.frames'
+:s_ofr
+DB 55 2D 4C 33 2D 55 4E 49 56 4D 20 45 52 52 3D 4F ; str s_ofr = 'U-L3-UNIVM ERR=OPEN FRAMES\r\n'
+DB 50 45 4E 20 46 52 41 4D 45 53 0D 0A ; str s_ofr = 'U-L3-UNIVM ERR=OPEN FRAMES\r\n'
 ; --- данные: глобальные переменные (нулевые ячейки) ---
 :hstdout
 DZ 8 ; var hstdout
@@ -6271,6 +6989,10 @@ DZ 8 ; var wlen
 DZ 200 ; var arg1[64]
 :w1
 DZ 200 ; var w1[64]
+:viddesc
+DZ 10 ; var viddesc[2]
+:fw1
+DZ 200 ; var fw1[64]
 :hdrbuf
 DZ 40 ; var hdrbuf[8]
 :codebuf
@@ -6307,3 +7029,5 @@ DZ 8 ; var got
 DZ 180 ; var trapbuf[48]
 :cstack
 DZ 2000 ; var cstack[1024]
+:hframes
+DZ 8 ; var hframes
